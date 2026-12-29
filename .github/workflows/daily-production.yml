@@ -11,11 +11,6 @@ on:
         required: false
         default: ''
         type: string
-      languages:
-        description: 'Comma-separated languages to produce (en,hi,ta)'
-        required: false
-        default: 'en,hi,ta'
-        type: string
       publish:
         description: 'Publish live to YouTube Shorts & Instagram Reels (keep false for QA preview)'
         required: false
@@ -39,67 +34,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  produce-and-publish:
+  select:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-    env:
-      EPISODE_ID: ${{ github.event.inputs.episode_id || '' }}
-      LANGUAGES: ${{ github.event.inputs.languages || 'en,hi,ta' }}
-      PUBLISH: ${{ github.event_name == 'schedule' && 'true' || (github.event.inputs.publish || 'false') }}
-      YT_PRIVACY: ${{ github.event.inputs.youtube_privacy || 'public' }}
-      # Shared YouTube OAuth App credentials
-      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-      YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
-      YT_REFRESH_TOKEN_HI: ${{ secrets.YT_REFRESH_TOKEN_HI }}
-      YT_REFRESH_TOKEN_TA: ${{ secrets.YT_REFRESH_TOKEN_TA }}
-      # Isolated Instagram Graph API accounts
-      IG_USER_ID_EN: ${{ secrets.IG_USER_ID_EN }}
-      IG_USER_ID_HI: ${{ secrets.IG_USER_ID_HI }}
-      IG_USER_ID_TA: ${{ secrets.IG_USER_ID_TA }}
-      IG_ACCESS_TOKEN_EN: ${{ secrets.IG_ACCESS_TOKEN_EN }}
-      IG_ACCESS_TOKEN_HI: ${{ secrets.IG_ACCESS_TOKEN_HI }}
-      IG_ACCESS_TOKEN_TA: ${{ secrets.IG_ACCESS_TOKEN_TA }}
-      META_SYSTEM_USER_TOKEN: ${{ secrets.META_SYSTEM_USER_TOKEN }}
-      # Optional free-tier LLM keys for infinite topic generation after curated queue finishes
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-
+    outputs:
+      episode_path: ${{ steps.pick.outputs.episode_path }}
+      episode_id: ${{ steps.pick.outputs.episode_id }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-          cache: 'pip'
-
-      - name: Set up Node.js 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      - name: Install system tools (ffmpeg & Noto Indic fonts)
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-ui-core
-          fc-cache -f
-
       - name: Install Python dependencies
         run: pip install -r requirements.txt
-
-      - name: Install Remotion renderer dependencies
-        working-directory: renderer
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
-
       - name: Select episode (or auto-generate if curated queue finished)
         id: pick
+        env:
+          EPISODE_ID: ${{ github.event.inputs.episode_id || '' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
           set -euo pipefail
           if [ -n "$EPISODE_ID" ]; then
@@ -120,101 +72,140 @@ jobs:
           echo "episode_id=$EP_NAME" >> "$GITHUB_OUTPUT"
           echo "SELECTED_EPISODE=$EP_PATH"
 
-      - name: Build TTS audio, render 9:16 videos & pass HARD QA gate
+  render:
+    needs: select
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [en, hi, ta]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install ffmpeg & Noto Indic fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-ui-core
+          fc-cache -f
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+      - name: Install Remotion renderer dependencies
+        working-directory: renderer
+        run: npm install --no-audit --no-fund
+      - name: Build TTS audio, render 9:16 video & run HARD QA gate
         run: |
           set -euo pipefail
           mkdir -p output
-          IFS=',' read -ra LANG_ARR <<< "$LANGUAGES"
-          for raw_lang in "${LANG_ARR[@]}"; do
-            lang=$(echo "$raw_lang" | xargs)
-            echo "=== PRODUCING [$lang] ==="
-            work_dir="output/work-${lang}"
-            python -u scripts/build_episode.py \
-              --episode "${{ steps.pick.outputs.episode_path }}" \
-              --lang "$lang" \
-              --out-dir "$work_dir"
+          lang="${{ matrix.lang }}"
+          ep_path="${{ needs.select.outputs.episode_path }}"
+          ep_id="${{ needs.select.outputs.episode_id }}"
+          work_dir="output/work-${lang}"
 
-            raw_mp4="output/raw-${{ steps.pick.outputs.episode_id }}-${lang}.mp4"
-            out_mp4="output/finsutra-${{ steps.pick.outputs.episode_id }}-${lang}.mp4"
-            (cd renderer && npx remotion render src/index.ts FinSutraShort "../${raw_mp4}" \
-              --props="../${work_dir}/manifest.json" \
-              --codec=h264 --pixel-format=yuv420p --crf=19 --concurrency=2)
+          python -u scripts/build_episode.py --episode "$ep_path" --lang "$lang" --out-dir "$work_dir"
 
-            # Finalize strict TV-range yuv420p + faststart for universal mobile/Shorts/Reels playback
-            ffmpeg -y -v error -i "$raw_mp4" \
-              -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -color_range tv \
-              -c:a aac -b:a 192k -ar 48000 -movflags +faststart \
-              "$out_mp4"
-            rm -f "$raw_mp4"
+          raw_mp4="output/raw-${ep_id}-${lang}.mp4"
+          out_mp4="output/finsutra-${ep_id}-${lang}.mp4"
+          (cd renderer && npx remotion render src/index.ts FinSutraShort "../${raw_mp4}" \
+            --props="../${work_dir}/manifest.json" \
+            --codec=h264 --pixel-format=yuv420p --crf=19 --concurrency=2)
 
-            echo "=== QA GATE [$lang] ==="
-            python -u scripts/qa_gate.py \
-              --episode "${{ steps.pick.outputs.episode_path }}" \
-              --lang "$lang" \
-              --video "$out_mp4" \
-              --report "output/finsutra-${{ steps.pick.outputs.episode_id }}-${lang}.qa.json"
-          done
+          # Finalize strict TV-range yuv420p + faststart for universal mobile/Shorts/Reels playback
+          ffmpeg -y -v error -i "$raw_mp4" \
+            -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -color_range tv \
+            -c:a aac -b:a 192k -ar 48000 -movflags +faststart \
+            "$out_mp4"
+          rm -f "$raw_mp4"
 
-      - name: Upload QA preview artifacts
+          python -u scripts/qa_gate.py \
+            --episode "$ep_path" \
+            --lang "$lang" \
+            --video "$out_mp4" \
+            --report "output/finsutra-${ep_id}-${lang}.qa.json"
+      - name: Upload rendered artifact for [${{ matrix.lang }}]
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: finsutra-${{ steps.pick.outputs.episode_id }}-${{ github.run_id }}
+          name: finsutra-${{ matrix.lang }}-${{ github.run_id }}
           path: |
             output/*.mp4
             output/*.qa.json
           retention-days: 14
 
+  release-and-publish:
+    needs: [select, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PUBLISH: ${{ github.event_name == 'schedule' && 'true' || (github.event.inputs.publish || 'false') }}
+      YT_PRIVACY: ${{ github.event.inputs.youtube_privacy || 'public' }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
+      YT_REFRESH_TOKEN_HI: ${{ secrets.YT_REFRESH_TOKEN_HI }}
+      YT_REFRESH_TOKEN_TA: ${{ secrets.YT_REFRESH_TOKEN_TA }}
+      IG_USER_ID_EN: ${{ secrets.IG_USER_ID_EN }}
+      IG_USER_ID_HI: ${{ secrets.IG_USER_ID_HI }}
+      IG_USER_ID_TA: ${{ secrets.IG_USER_ID_TA }}
+      IG_ACCESS_TOKEN_EN: ${{ secrets.IG_ACCESS_TOKEN_EN }}
+      IG_ACCESS_TOKEN_HI: ${{ secrets.IG_ACCESS_TOKEN_HI }}
+      IG_ACCESS_TOKEN_TA: ${{ secrets.IG_ACCESS_TOKEN_TA }}
+      META_SYSTEM_USER_TOKEN: ${{ secrets.META_SYSTEM_USER_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+      - name: Download all 3 language artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: finsutra-*-${{ github.run_id }}
+          merge-multiple: true
+          path: output
       - name: Create GitHub Release (provides public HTTPS URL for Instagram Graph API)
         id: release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          TAG="ep-${{ steps.pick.outputs.episode_id }}-${{ github.run_id }}"
+          TAG="ep-${{ needs.select.outputs.episode_id }}-${{ github.run_id }}"
           gh release create "$TAG" output/*.mp4 output/*.qa.json \
-            --title "FinSutra ${{ steps.pick.outputs.episode_id }} (run ${{ github.run_id }})" \
-            --notes "Monetization-safe 9:16 Shorts & Reels (EN / HI / TA). QA Gate: PASS."
+            --title "FinSutra ${{ needs.select.outputs.episode_id }} (run ${{ github.run_id }})" \
+            --notes "Monetization-safe 9:16 Shorts & Reels (EN / HI / TA). All QA checks PASS."
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-
       - name: Publish to YouTube Shorts & Instagram Reels (per-language isolated channels)
         if: env.PUBLISH == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           TAG="${{ steps.release.outputs.tag }}"
           REPO="${{ github.repository }}"
-          RESULTS="{}"
-          IFS=',' read -ra LANG_ARR <<< "$LANGUAGES"
-          for raw_lang in "${LANG_ARR[@]}"; do
-            lang=$(echo "$raw_lang" | xargs)
-            filename="finsutra-${{ steps.pick.outputs.episode_id }}-${lang}.mp4"
+          ep_id="${{ needs.select.outputs.episode_id }}"
+          ep_path="${{ needs.select.outputs.episode_path }}"
+          for lang in en hi ta; do
+            filename="finsutra-${ep_id}-${lang}.mp4"
             mp4="output/${filename}"
             public_url="https://github.com/${REPO}/releases/download/${TAG}/${filename}"
-
             echo "=== PUBLISHING [$lang] YOUTUBE ==="
-            python -u scripts/upload_youtube.py \
-              --episode "${{ steps.pick.outputs.episode_path }}" \
-              --lang "$lang" \
-              --video "$mp4" \
-              --privacy "$YT_PRIVACY"
-
+            python -u scripts/upload_youtube.py --episode "$ep_path" --lang "$lang" --video "$mp4" --privacy "$YT_PRIVACY"
             echo "=== PUBLISHING [$lang] INSTAGRAM REELS ==="
-            python -u scripts/upload_instagram.py \
-              --episode "${{ steps.pick.outputs.episode_path }}" \
-              --lang "$lang" \
-              --video-url "$public_url"
+            python -u scripts/upload_instagram.py --episode "$ep_path" --lang "$lang" --video-url "$public_url"
           done
-
       - name: Record published state (only after live publish run)
         if: env.PUBLISH == 'true'
         run: |
           set -euo pipefail
           python scripts/select_next_episode.py \
-            --mark-published "${{ steps.pick.outputs.episode_id }}" \
-            --results-json '{"run_id":"${{ github.run_id }}","tag":"${{ steps.release.outputs.tag }}","languages":"'"$LANGUAGES"'"}'
+            --mark-published "${{ needs.select.outputs.episode_id }}" \
+            --results-json '{"run_id":"${{ github.run_id }}","tag":"${{ steps.release.outputs.tag }}"}'
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/published.json content/episodes/
-          git diff --cached --quiet || (git commit -m "chore(state): record published episode ${{ steps.pick.outputs.episode_id }}" && git push)
+          git diff --cached --quiet || (git commit -m "chore(state): record published episode ${{ needs.select.outputs.episode_id }}" && git push)
