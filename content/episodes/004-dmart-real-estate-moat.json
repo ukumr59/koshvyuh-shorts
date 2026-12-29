@@ -10,7 +10,14 @@
     "en": {
       "title": "D-Mart's Hidden Real Estate Secret (Why Owning Stores Beats Renting)",
       "description": "Most retail chains rent stores and drown in rising leases. D-Mart owns most of its real estate—and uses that savings to crush competitors on price.\n\nEducational business breakdown—not financial advice.\n\n#DMart #RetailBusiness #UnitEconomics #IndiaBusiness #Koshvyuh",
-      "tags": ["DMart case study", "Radhakishan Damani", "India retail", "unit economics", "business strategy", "Koshvyuh"],
+      "tags": [
+        "DMart case study",
+        "Radhakishan Damani",
+        "India retail",
+        "unit economics",
+        "business strategy",
+        "Koshvyuh"
+      ],
       "pinned_comment": "If you were building a retail chain in India today, would you rent fast or buy slow?",
       "scenes": [
         {
@@ -28,6 +35,20 @@
           }
         },
         {
+          "id": "intro",
+          "pose": "explain",
+          "kicker": "KOSHVYUH • HOST: KUBER",
+          "headline": "Hi, I'm Kuber\nat Koshvyuh",
+          "narration": "Hi, you're watching Koshvyuh, I'm Kuber, and today we'll discuss D-Mart's hidden real estate advantage over rival supermarkets.",
+          "visual": {
+            "type": "big_stat",
+            "badge": "TODAY'S BREAKDOWN",
+            "value": "D-MART",
+            "label": "D-Mart's Hidden Real Estate Secret (Why Owning Stores Beats Renting)",
+            "sub": "Finance • Strategy • India & Global Business"
+          }
+        },
+        {
           "id": "context",
           "pose": "think",
           "kicker": "THE RENT TRAP",
@@ -36,9 +57,17 @@
           "visual": {
             "type": "comparison",
             "left_title": "LEASED CHAINS",
-            "left_points": ["Rising annual rent", "Expensive mall decor", "Forced higher prices"],
+            "left_points": [
+              "Rising annual rent",
+              "Expensive mall decor",
+              "Forced higher prices"
+            ],
             "right_title": "D-MART MOAT",
-            "right_points": ["Owned store plots", "No-frills warehouse look", "Everyday low prices"]
+            "right_points": [
+              "Owned store plots",
+              "No-frills warehouse look",
+              "Everyday low prices"
+            ]
           }
         },
         {
@@ -50,9 +79,21 @@
           "visual": {
             "type": "steps",
             "items": [
-              { "num": "01", "title": "Own the Store", "detail": "Eliminates recurring mall lease bloat" },
-              { "num": "02", "title": "Cut Prices (EDLP)", "detail": "Consistent daily discounts build habit" },
-              { "num": "03", "title": "Pay Suppliers Fast", "detail": "Quick cash cycles earn deeper bulk discounts" }
+              {
+                "num": "01",
+                "title": "Own the Store",
+                "detail": "Eliminates recurring mall lease bloat"
+              },
+              {
+                "num": "02",
+                "title": "Cut Prices (EDLP)",
+                "detail": "Consistent daily discounts build habit"
+              },
+              {
+                "num": "03",
+                "title": "Pay Suppliers Fast",
+                "detail": "Quick cash cycles earn deeper bulk discounts"
+              }
             ]
           }
         },
@@ -65,9 +106,18 @@
           "visual": {
             "type": "timeline",
             "items": [
-              { "year": "2002", "label": "First store opens in Powai, Mumbai" },
-              { "year": "CLUSTER", "label": "Expands slowly in tight, dense regions" },
-              { "year": "MOAT", "label": "Profitable scale across hundreds of stores" }
+              {
+                "year": "2002",
+                "label": "First store opens in Powai, Mumbai"
+              },
+              {
+                "year": "CLUSTER",
+                "label": "Expands slowly in tight, dense regions"
+              },
+              {
+                "year": "MOAT",
+                "label": "Profitable scale across hundreds of stores"
+              }
             ]
           }
         },
@@ -88,7 +138,12 @@
     "hi": {
       "title": "D-Mart का छुपा रियल एस्टेट सीक्रेट: किराये की बजाय खरीदना क्यों जीता?",
       "description": "जहां ज़्यादातर सुपरमार्केट किराये की दुकानों में फंस जाते हैं, वहीं D-Mart अपनी ज़्यादातर ज़मीन खुद खरीदता है। जानें यह शानदार यूनिट इकोनॉमिक्स।\n\nकेवल शिक्षा के लिए — वित्तीय सलाह नहीं।\n\n#DMart #BusinessHindi #CaseStudyHindi #RetailIndia #KoshvyuhHindi",
-      "tags": ["DMart case study Hindi", "Radhakishan Damani", "retail business Hindi", "Koshvyuh Hindi"],
+      "tags": [
+        "DMart case study Hindi",
+        "Radhakishan Damani",
+        "retail business Hindi",
+        "Koshvyuh Hindi"
+      ],
       "pinned_comment": "अगर आप रिटेल बिज़नेस शुरू करें, तो तेज़ी से किराये पर खोलेंगे या धीरे-धीरे खरीदकर?",
       "scenes": [
         {
@@ -106,6 +161,20 @@
           }
         },
         {
+          "id": "intro",
+          "pose": "explain",
+          "kicker": "कोषव्यूह • प्रस्तुतकर्ता: कुबेर",
+          "headline": "मैं हूँ कुबेर,\nकोषव्यूह पर",
+          "narration": "नमस्ते, आप देख रहे हैं कोषव्यूह, मैं हूँ कुबेर, और आज हम बात करेंगे D-Mart के छुपे रियल एस्टेट फायदे के बारे में।",
+          "visual": {
+            "type": "big_stat",
+            "badge": "आज का विषय",
+            "value": "D-MART",
+            "label": "D-Mart का छुपा रियल एस्टेट सीक्रेट: किराये की बजाय खरीदना क्यों जीता?",
+            "sub": "फाइनेंस • रणनीति • इंडिया व ग्लोबल बिज़नेस"
+          }
+        },
+        {
           "id": "context",
           "pose": "think",
           "kicker": "किराये का जाल",
@@ -114,9 +183,17 @@
           "visual": {
             "type": "comparison",
             "left_title": "किराये वाले स्टोर",
-            "left_points": ["हर साल बढ़ता किराया", "महंगी सजावट का खर्च", "मज़बूरी में ऊँचे दाम"],
+            "left_points": [
+              "हर साल बढ़ता किराया",
+              "महंगी सजावट का खर्च",
+              "मज़बूरी में ऊँचे दाम"
+            ],
             "right_title": "D-Mart मॉडल",
-            "right_points": ["अपनी ज़मीन व भवन", "साधारण वेयरहाउस लुक", "हर दिन कम कीमत"]
+            "right_points": [
+              "अपनी ज़मीन व भवन",
+              "साधारण वेयरहाउस लुक",
+              "हर दिन कम कीमत"
+            ]
           }
         },
         {
@@ -128,9 +205,21 @@
           "visual": {
             "type": "steps",
             "items": [
-              { "num": "01", "title": "अपनी प्रॉपर्टी", "detail": "हर महीने के भारी किराये से बचत" },
-              { "num": "02", "title": "EDLP कम दाम", "detail": "ग्राहकों में हर दिन भरोसा बनता है" },
-              { "num": "03", "title": "तेज़ कैश पेमेंट", "detail": "सप्लायर से अतिरिक्त थोक डिस्काउंट" }
+              {
+                "num": "01",
+                "title": "अपनी प्रॉपर्टी",
+                "detail": "हर महीने के भारी किराये से बचत"
+              },
+              {
+                "num": "02",
+                "title": "EDLP कम दाम",
+                "detail": "ग्राहकों में हर दिन भरोसा बनता है"
+              },
+              {
+                "num": "03",
+                "title": "तेज़ कैश पेमेंट",
+                "detail": "सप्लायर से अतिरिक्त थोक डिस्काउंट"
+              }
             ]
           }
         },
@@ -143,9 +232,18 @@
           "visual": {
             "type": "timeline",
             "items": [
-              { "year": "2002", "label": "मुंबई के पवई में पहला स्टोर" },
-              { "year": "क्लस्टर", "label": "आस-पास के इलाकों में स्मार्ट विस्तार" },
-              { "year": "परिणाम", "label": "सैकड़ों प्रॉफिटेबल स्टोर का नेटवर्क" }
+              {
+                "year": "2002",
+                "label": "मुंबई के पवई में पहला स्टोर"
+              },
+              {
+                "year": "क्लस्टर",
+                "label": "आस-पास के इलाकों में स्मार्ट विस्तार"
+              },
+              {
+                "year": "परिणाम",
+                "label": "सैकड़ों प्रॉफिटेबल स्टोर का नेटवर्क"
+              }
             ]
           }
         },
@@ -166,7 +264,12 @@
     "ta": {
       "title": "D-Mart-ன் ரியல் எஸ்டேட் ரகசியம்: வாடகையை விட சொந்த இடம் வென்றது எப்படி?",
       "description": "பெரும்பாலான சூப்பர்மார்க்கெட்டுகள் வாடகைச் செலவில் சிக்கிக்கொள்ளும்போது, D-Mart பெரும்பாலான கடைகளைச் சொந்தமாக வாங்கி விலையைக் குறைக்கிறது.\n\nகல்வி நோக்கத்திற்காக மட்டுமே — நிதி ஆலோசனை அல்ல.\n\n#DMart #BusinessTamil #UnitEconomics #RetailTamil #KoshvyuhTamil",
-      "tags": ["DMart case study Tamil", "Radhakishan Damani Tamil", "business Tamil", "Koshvyuh Tamil"],
+      "tags": [
+        "DMart case study Tamil",
+        "Radhakishan Damani Tamil",
+        "business Tamil",
+        "Koshvyuh Tamil"
+      ],
       "pinned_comment": "நீங்கள் கடை தொடங்கினால் வேகமாக வாடகை எடுப்பீர்களா, அல்லது மெதுவாகச் சொந்த இடம் வாங்குவீர்களா?",
       "scenes": [
         {
@@ -184,6 +287,20 @@
           }
         },
         {
+          "id": "intro",
+          "pose": "explain",
+          "kicker": "கோஷ்வியூஹ் • தொகுப்பாளர்: குபேர்",
+          "headline": "நான் குபேர்,\nகோஷ்வியூஹ்",
+          "narration": "வணக்கம், நீங்கள் பார்ப்பது கோஷ்வியூஹ், நான் குபேர், இன்று நாம் பார்க்கப்போவது D-Mart நிறுவனத்தின் ரியல் எஸ்டேட் வலிமையைப் பற்றி.",
+          "visual": {
+            "type": "big_stat",
+            "badge": "இன்றைய தலைப்பு",
+            "value": "D-MART",
+            "label": "D-Mart-ன் ரியல் எஸ்டேட் ரகசியம்: வாடகையை விட சொந்த இடம் வென்றது எப்படி?",
+            "sub": "நிதி • உத்தி • இந்தியா & உலக வணிகம்"
+          }
+        },
+        {
           "id": "context",
           "pose": "think",
           "kicker": "வாடகைச் சிக்கல்",
@@ -192,9 +309,17 @@
           "visual": {
             "type": "comparison",
             "left_title": "வாடகைக் கடைகள்",
-            "left_points": ["உயரும் வாடகை", "ஆடம்பர செலவுகள்", "அதிக பொருள் விலை"],
+            "left_points": [
+              "உயரும் வாடகை",
+              "ஆடம்பர செலவுகள்",
+              "அதிக பொருள் விலை"
+            ],
             "right_title": "D-Mart வழி",
-            "right_points": ["சொந்த இடம்", "எளிய வடிவமைப்பு", "தினமும் குறைந்த விலை"]
+            "right_points": [
+              "சொந்த இடம்",
+              "எளிய வடிவமைப்பு",
+              "தினமும் குறைந்த விலை"
+            ]
           }
         },
         {
@@ -206,9 +331,21 @@
           "visual": {
             "type": "steps",
             "items": [
-              { "num": "01", "title": "சொந்தக் கட்டிடம்", "detail": "தொடர் வாடகைச் செலவு இல்லை" },
-              { "num": "02", "title": "தினசரி குறைந்த விலை", "detail": "நுகர்வோரிடம் தொடர் நம்பிக்கை" },
-              { "num": "03", "title": "விரைவான பணம்", "detail": "சப்ளையரிடம் அதிக தள்ளுபடி" }
+              {
+                "num": "01",
+                "title": "சொந்தக் கட்டிடம்",
+                "detail": "தொடர் வாடகைச் செலவு இல்லை"
+              },
+              {
+                "num": "02",
+                "title": "தினசரி குறைந்த விலை",
+                "detail": "நுகர்வோரிடம் தொடர் நம்பிக்கை"
+              },
+              {
+                "num": "03",
+                "title": "விரைவான பணம்",
+                "detail": "சப்ளையரிடம் அதிக தள்ளுபடி"
+              }
             ]
           }
         },
@@ -221,9 +358,18 @@
           "visual": {
             "type": "timeline",
             "items": [
-              { "year": "2002", "label": "மும்பை பவாய் பகுதியில் முதல் கடை" },
-              { "year": "CLUSTER", "label": "குறிப்பிட்ட பகுதிகளில் அடர்த்தியான வளர்ச்சி" },
-              { "year": "MOAT", "label": "நூற்றுக்கணக்கான லாபகரமான கடைகள்" }
+              {
+                "year": "2002",
+                "label": "மும்பை பவாய் பகுதியில் முதல் கடை"
+              },
+              {
+                "year": "CLUSTER",
+                "label": "குறிப்பிட்ட பகுதிகளில் அடர்த்தியான வளர்ச்சி"
+              },
+              {
+                "year": "MOAT",
+                "label": "நூற்றுக்கணக்கான லாபகரமான கடைகள்"
+              }
             ]
           }
         },

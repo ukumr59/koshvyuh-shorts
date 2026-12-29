@@ -11,7 +11,14 @@
     "en": {
       "title": "If UPI Has Zero Fees, How Do Payment Apps Actually Make Money?",
       "description": "India's UPI processes billions of instant transactions at zero MDR fee—yet payment companies still build massive businesses on top of it. Here is the real fintech unit economics.\n\nEducational breakdown—not financial advice.\n\n#UPI #FintechIndia #BusinessModel #IndiaDigital #Koshvyuh",
-      "tags": ["UPI business model", "zero MDR", "fintech India", "how PhonePe makes money", "India payments", "Koshvyuh"],
+      "tags": [
+        "UPI business model",
+        "zero MDR",
+        "fintech India",
+        "how PhonePe makes money",
+        "India payments",
+        "Koshvyuh"
+      ],
       "pinned_comment": "Do you think zero-fee instant payments like UPI could replace credit cards in the US or Europe?",
       "scenes": [
         {
@@ -29,6 +36,20 @@
           }
         },
         {
+          "id": "intro",
+          "pose": "explain",
+          "kicker": "KOSHVYUH • HOST: KUBER",
+          "headline": "Hi, I'm Kuber\nat Koshvyuh",
+          "narration": "Hi, you're watching Koshvyuh, I'm Kuber, and today we'll discuss how payment apps make money when UPI itself is free.",
+          "visual": {
+            "type": "big_stat",
+            "badge": "TODAY'S BREAKDOWN",
+            "value": "UPI 0%",
+            "label": "If UPI Has Zero Fees, How Do Payment Apps Actually Make Money?",
+            "sub": "Finance • Strategy • India & Global Business"
+          }
+        },
+        {
           "id": "context",
           "pose": "think",
           "kicker": "THE OLD MODEL",
@@ -37,9 +58,17 @@
           "visual": {
             "type": "comparison",
             "left_title": "LEGACY CARDS",
-            "left_points": ["2–3% merchant fee", "Slow bank setup", "High small-ticket friction"],
+            "left_points": [
+              "2–3% merchant fee",
+              "Slow bank setup",
+              "High small-ticket friction"
+            ],
             "right_title": "INDIA'S UPI",
-            "right_points": ["0% standard MDR", "Instant QR code", "Massive micro-volume"]
+            "right_points": [
+              "0% standard MDR",
+              "Instant QR code",
+              "Massive micro-volume"
+            ]
           }
         },
         {
@@ -51,9 +80,21 @@
           "visual": {
             "type": "steps",
             "items": [
-              { "num": "01", "title": "Hardware SaaS", "detail": "Monthly rent on voice payment soundboxes" },
-              { "num": "02", "title": "Merchant Lending", "detail": "Cash-flow data unlocks working-capital loans" },
-              { "num": "03", "title": "Financial Cross-Sell", "detail": "Insurance, wealth & utility commissions" }
+              {
+                "num": "01",
+                "title": "Hardware SaaS",
+                "detail": "Monthly rent on voice payment soundboxes"
+              },
+              {
+                "num": "02",
+                "title": "Merchant Lending",
+                "detail": "Cash-flow data unlocks working-capital loans"
+              },
+              {
+                "num": "03",
+                "title": "Financial Cross-Sell",
+                "detail": "Insurance, wealth & utility commissions"
+              }
             ]
           }
         },
@@ -66,9 +107,18 @@
           "visual": {
             "type": "timeline",
             "items": [
-              { "year": "STEP 1", "label": "Free daily UPI habit builds huge trust" },
-              { "year": "STEP 2", "label": "Real cash-flow data cuts credit risk" },
-              { "year": "STEP 3", "label": "High-margin SaaS & lending monetize scale" }
+              {
+                "year": "STEP 1",
+                "label": "Free daily UPI habit builds huge trust"
+              },
+              {
+                "year": "STEP 2",
+                "label": "Real cash-flow data cuts credit risk"
+              },
+              {
+                "year": "STEP 3",
+                "label": "High-margin SaaS & lending monetize scale"
+              }
             ]
           }
         },
@@ -89,7 +139,12 @@
     "hi": {
       "title": "UPI बिल्कुल फ्री है, तो पेमेंट ऐप्स पैसे कैसे कमाते हैं?",
       "description": "भारत में UPI पर कोई सामान्य मर्चेंट फीस नहीं लगती — फिर भी फिनटेक कंपनियां इसके ऊपर बड़ा बिज़नेस कैसे खड़ा करती हैं? समझें असली बिज़नेस मॉडल।\n\nकेवल शिक्षा के लिए — वित्तीय सलाह नहीं।\n\n#UPI #FintechHindi #BusinessModel #FinanceHindi #KoshvyuhHindi",
-      "tags": ["UPI business model Hindi", "how Paytm PhonePe earn", "fintech Hindi", "Koshvyuh Hindi"],
+      "tags": [
+        "UPI business model Hindi",
+        "how Paytm PhonePe earn",
+        "fintech Hindi",
+        "Koshvyuh Hindi"
+      ],
       "pinned_comment": "क्या आपको लगता है कि UPI आने वाले समय में क्रेडिट कार्ड को भी टक्कर देगा?",
       "scenes": [
         {
@@ -107,6 +162,20 @@
           }
         },
         {
+          "id": "intro",
+          "pose": "explain",
+          "kicker": "कोषव्यूह • प्रस्तुतकर्ता: कुबेर",
+          "headline": "मैं हूँ कुबेर,\nकोषव्यूह पर",
+          "narration": "नमस्ते, आप देख रहे हैं कोषव्यूह, मैं हूँ कुबेर, और आज हम बात करेंगे कि जब UPI फ्री है, तब पेमेंट ऐप्स पैसे कैसे कमाते हैं।",
+          "visual": {
+            "type": "big_stat",
+            "badge": "आज का विषय",
+            "value": "UPI 0%",
+            "label": "UPI बिल्कुल फ्री है, तो पेमेंट ऐप्स पैसे कैसे कमाते हैं?",
+            "sub": "फाइनेंस • रणनीति • इंडिया व ग्लोबल बिज़नेस"
+          }
+        },
+        {
           "id": "context",
           "pose": "think",
           "kicker": "पुराना बनाम नया मॉडल",
@@ -115,9 +184,17 @@
           "visual": {
             "type": "comparison",
             "left_title": "पुराने कार्ड्स",
-            "left_points": ["2–3% मर्चेंट फीस", "महंगी मशीन", "छोटे दुकानदार के लिए मुश्किल"],
+            "left_points": [
+              "2–3% मर्चेंट फीस",
+              "महंगी मशीन",
+              "छोटे दुकानदार के लिए मुश्किल"
+            ],
             "right_title": "भारत का UPI",
-            "right_points": ["0% सामान्य फीस", "इंस्टेंट QR कोड", "करोड़ों रोज़ाना ग्राहक"]
+            "right_points": [
+              "0% सामान्य फीस",
+              "इंस्टेंट QR कोड",
+              "करोड़ों रोज़ाना ग्राहक"
+            ]
           }
         },
         {
@@ -129,9 +206,21 @@
           "visual": {
             "type": "steps",
             "items": [
-              { "num": "01", "title": "साउंडबॉक्स सब्सक्रिप्शन", "detail": "दुकानदारों से मासिक सर्विस शुल्क" },
-              { "num": "02", "title": "बिज़नेस लोन", "detail": "कैश-फ्लो डेटा से आसान लोन वितरण" },
-              { "num": "03", "title": "क्रॉस-सेल सेवाएं", "detail": "इंश्योरेंस, म्यूचुअल फंड और यूटिलिटी बिल" }
+              {
+                "num": "01",
+                "title": "साउंडबॉक्स सब्सक्रिप्शन",
+                "detail": "दुकानदारों से मासिक सर्विस शुल्क"
+              },
+              {
+                "num": "02",
+                "title": "बिज़नेस लोन",
+                "detail": "कैश-फ्लो डेटा से आसान लोन वितरण"
+              },
+              {
+                "num": "03",
+                "title": "क्रॉस-सेल सेवाएं",
+                "detail": "इंश्योरेंस, म्यूचुअल फंड और यूटिलिटी बिल"
+              }
             ]
           }
         },
@@ -144,9 +233,18 @@
           "visual": {
             "type": "timeline",
             "items": [
-              { "year": "STEP 1", "label": "फ्री UPI से रोज़ाना आदत और भरोसा" },
-              { "year": "STEP 2", "label": "असली कैश-फ्लो से जोखिम की समझ" },
-              { "year": "STEP 3", "label": "SaaS और लोन से स्थायी कमाई" }
+              {
+                "year": "STEP 1",
+                "label": "फ्री UPI से रोज़ाना आदत और भरोसा"
+              },
+              {
+                "year": "STEP 2",
+                "label": "असली कैश-फ्लो से जोखिम की समझ"
+              },
+              {
+                "year": "STEP 3",
+                "label": "SaaS और लोन से स्थायी कमाई"
+              }
             ]
           }
         },
@@ -167,7 +265,12 @@
     "ta": {
       "title": "UPI இலவசம் என்றால், பேமெண்ட் செயலிகள் பணம் சம்பாதிப்பது எப்படி?",
       "description": "இந்தியாவில் UPI பரிவர்த்தனைகள் இலவசமாக நடக்கின்றன. ஆனாலும் ஃபின்டெக் நிறுவனங்கள் இதில் பெரிய வருமானம் ஈட்டுவது எப்படி? இதோ உண்மையான வணிக மாதிரி.\n\nகல்வி நோக்கத்திற்காக மட்டுமே — நிதி ஆலோசனை அல்ல.\n\n#UPITamil #FintechTamil #BusinessTamil #FinanceTamil #KoshvyuhTamil",
-      "tags": ["UPI business model Tamil", "fintech Tamil", "business Tamil", "Koshvyuh Tamil"],
+      "tags": [
+        "UPI business model Tamil",
+        "fintech Tamil",
+        "business Tamil",
+        "Koshvyuh Tamil"
+      ],
       "pinned_comment": "எதிர்காலத்தில் UPI கிரெடிட் கார்டுகளை முந்துமா?",
       "scenes": [
         {
@@ -185,6 +288,20 @@
           }
         },
         {
+          "id": "intro",
+          "pose": "explain",
+          "kicker": "கோஷ்வியூஹ் • தொகுப்பாளர்: குபேர்",
+          "headline": "நான் குபேர்,\nகோஷ்வியூஹ்",
+          "narration": "வணக்கம், நீங்கள் பார்ப்பது கோஷ்வியூஹ், நான் குபேர், இன்று நாம் பார்க்கப்போவது UPI இலவசமாக இருக்கும்போது பேமெண்ட் செயலிகள் வருமானம் ஈட்டுவது எப்படி என்பதைப் பற்றி.",
+          "visual": {
+            "type": "big_stat",
+            "badge": "இன்றைய தலைப்பு",
+            "value": "UPI 0%",
+            "label": "UPI இலவசம் என்றால், பேமெண்ட் செயலிகள் பணம் சம்பாதிப்பது எப்படி?",
+            "sub": "நிதி • உத்தி • இந்தியா & உலக வணிகம்"
+          }
+        },
+        {
           "id": "context",
           "pose": "think",
           "kicker": "பழைய vs புதிய முறை",
@@ -193,9 +310,17 @@
           "visual": {
             "type": "comparison",
             "left_title": "பழைய கார்டுகள்",
-            "left_points": ["2–3% கட்டணம்", "மெஷின் செலவு", "சிறு கடைகளுக்கு சிரமம்"],
+            "left_points": [
+              "2–3% கட்டணம்",
+              "மெஷின் செலவு",
+              "சிறு கடைகளுக்கு சிரமம்"
+            ],
             "right_title": "இந்தியாவின் UPI",
-            "right_points": ["0% கட்டணம்", "உடனடி QR குறியீடு", "அதிக தினசரி பயன்பாடு"]
+            "right_points": [
+              "0% கட்டணம்",
+              "உடனடி QR குறியீடு",
+              "அதிக தினசரி பயன்பாடு"
+            ]
           }
         },
         {
@@ -207,9 +332,21 @@
           "visual": {
             "type": "steps",
             "items": [
-              { "num": "01", "title": "சவுண்ட்பாக்ஸ் வாடகை", "detail": "கடைக்காரர்களிடம் மாதாந்திர சேவை கட்டணம்" },
-              { "num": "02", "title": "சிறு வணிகக் கடன்", "detail": "விற்பனை தரவு மூலம் கடன் வழங்கல்" },
-              { "num": "03", "title": "நிதி சேவைகள்", "detail": "காப்பீடு & முதலீட்டு கமிஷன்" }
+              {
+                "num": "01",
+                "title": "சவுண்ட்பாக்ஸ் வாடகை",
+                "detail": "கடைக்காரர்களிடம் மாதாந்திர சேவை கட்டணம்"
+              },
+              {
+                "num": "02",
+                "title": "சிறு வணிகக் கடன்",
+                "detail": "விற்பனை தரவு மூலம் கடன் வழங்கல்"
+              },
+              {
+                "num": "03",
+                "title": "நிதி சேவைகள்",
+                "detail": "காப்பீடு & முதலீட்டு கமிஷன்"
+              }
             ]
           }
         },
@@ -222,9 +359,18 @@
           "visual": {
             "type": "timeline",
             "items": [
-              { "year": "STEP 1", "label": "இலவச UPI மூலம் தினசரி நம்பிக்கை" },
-              { "year": "STEP 2", "label": "உண்மையான பணப்புழக்கத் தரவு" },
-              { "year": "STEP 3", "label": "SaaS & கடன் மூலம் நிலையான வருமானம்" }
+              {
+                "year": "STEP 1",
+                "label": "இலவச UPI மூலம் தினசரி நம்பிக்கை"
+              },
+              {
+                "year": "STEP 2",
+                "label": "உண்மையான பணப்புழக்கத் தரவு"
+              },
+              {
+                "year": "STEP 3",
+                "label": "SaaS & கடன் மூலம் நிலையான வருமானம்"
+              }
             ]
           }
         },

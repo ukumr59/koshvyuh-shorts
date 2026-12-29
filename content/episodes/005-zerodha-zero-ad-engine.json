@@ -10,7 +10,13 @@
     "en": {
       "title": "How Zerodha Built a Profit Machine With $0 in Ad Spend",
       "description": "Most startups raise millions in VC cash and burn it on ads. Zerodha took zero VC funding, priced brokerage simply, and educated users into loyal customers.\n\nEducational only—not financial advice.\n\n#Zerodha #Bootstrap #StartupIndia #BusinessCaseStudy #Koshvyuh",
-      "tags": ["Zerodha case study", "Nithin Kamath", "bootstrapped startup India", "business strategy", "Koshvyuh"],
+      "tags": [
+        "Zerodha case study",
+        "Nithin Kamath",
+        "bootstrapped startup India",
+        "business strategy",
+        "Koshvyuh"
+      ],
       "pinned_comment": "What product have you recommended purely because it didn't annoy you with spam?",
       "scenes": [
         {
@@ -28,6 +34,20 @@
           }
         },
         {
+          "id": "intro",
+          "pose": "explain",
+          "kicker": "KOSHVYUH • HOST: KUBER",
+          "headline": "Hi, I'm Kuber\nat Koshvyuh",
+          "narration": "Hi, you're watching Koshvyuh, I'm Kuber, and today we'll discuss how Zerodha grew into a profit engine with zero VC and zero ads.",
+          "visual": {
+            "type": "big_stat",
+            "badge": "TODAY'S BREAKDOWN",
+            "value": "ZERODHA",
+            "label": "How Zerodha Built a Profit Machine With $0 in Ad Spend",
+            "sub": "Finance • Strategy • India & Global Business"
+          }
+        },
+        {
           "id": "problem",
           "pose": "think",
           "kicker": "THE OLD INDUSTRY",
@@ -36,9 +56,17 @@
           "visual": {
             "type": "comparison",
             "left_title": "LEGACY BROKERS",
-            "left_points": ["Percentage fees", "Heavy branch overhead", "Aggressive cold calling"],
+            "left_points": [
+              "Percentage fees",
+              "Heavy branch overhead",
+              "Aggressive cold calling"
+            ],
             "right_title": "ZERODHA MODEL",
-            "right_points": ["Simple flat fee", "Fast clean platform", "No spam or tips"]
+            "right_points": [
+              "Simple flat fee",
+              "Fast clean platform",
+              "No spam or tips"
+            ]
           }
         },
         {
@@ -50,9 +78,21 @@
           "visual": {
             "type": "steps",
             "items": [
-              { "num": "01", "title": "Fix the Pain", "detail": "Cut friction with transparent flat pricing" },
-              { "num": "02", "title": "Educate Free", "detail": "Varsity teaches markets without pushy sales" },
-              { "num": "03", "title": "Compound Trust", "detail": "Organic referrals crush paid acquisition cost" }
+              {
+                "num": "01",
+                "title": "Fix the Pain",
+                "detail": "Cut friction with transparent flat pricing"
+              },
+              {
+                "num": "02",
+                "title": "Educate Free",
+                "detail": "Varsity teaches markets without pushy sales"
+              },
+              {
+                "num": "03",
+                "title": "Compound Trust",
+                "detail": "Organic referrals crush paid acquisition cost"
+              }
             ]
           }
         },
@@ -65,9 +105,18 @@
           "visual": {
             "type": "timeline",
             "items": [
-              { "year": "2010", "label": "Launched lean in Bengaluru" },
-              { "year": "NO ADS", "label": "Grew via community, Kite UX & Varsity" },
-              { "year": "EDGE", "label": "Clean brand trust beats noisy spending" }
+              {
+                "year": "2010",
+                "label": "Launched lean in Bengaluru"
+              },
+              {
+                "year": "NO ADS",
+                "label": "Grew via community, Kite UX & Varsity"
+              },
+              {
+                "year": "EDGE",
+                "label": "Clean brand trust beats noisy spending"
+              }
             ]
           }
         },
@@ -88,7 +137,12 @@
     "hi": {
       "title": "बिना एक रुपया विज्ञापन पर खर्च किए Zerodha कैसे बना प्रॉफिट मशीन?",
       "description": "जहां बाकी स्टार्टअप्स करोड़ों की फंडिंग विज्ञापनों में फूंक देते हैं, वहीं Zerodha ने बिना VC फंडिंग और बिना पेड ऐड के विश्वास से बड़ा बिज़नेस खड़ा किया।\n\nकेवल शिक्षा के लिए — वित्तीय सलाह नहीं।\n\n#Zerodha #StartupHindi #Bootstrap #BusinessHindi #KoshvyuhHindi",
-      "tags": ["Zerodha case study Hindi", "Nithin Kamath", "startup India Hindi", "Koshvyuh Hindi"],
+      "tags": [
+        "Zerodha case study Hindi",
+        "Nithin Kamath",
+        "startup India Hindi",
+        "Koshvyuh Hindi"
+      ],
       "pinned_comment": "आपको सबसे ज़्यादा किस चीज़ ने प्रभावित किया — बिना VC या बिना Ads?",
       "scenes": [
         {
@@ -106,6 +160,20 @@
           }
         },
         {
+          "id": "intro",
+          "pose": "explain",
+          "kicker": "कोषव्यूह • प्रस्तुतकर्ता: कुबेर",
+          "headline": "मैं हूँ कुबेर,\nकोषव्यूह पर",
+          "narration": "नमस्ते, आप देख रहे हैं कोषव्यूह, मैं हूँ कुबेर, और आज हम बात करेंगे कि Zerodha ने बिना VC और बिना विज्ञापनों के बड़ा मुनाफा कैसे बनाया।",
+          "visual": {
+            "type": "big_stat",
+            "badge": "आज का विषय",
+            "value": "ZERODHA",
+            "label": "बिना एक रुपया विज्ञापन पर खर्च किए Zerodha कैसे बना प्रॉफिट मशीन?",
+            "sub": "फाइनेंस • रणनीति • इंडिया व ग्लोबल बिज़नेस"
+          }
+        },
+        {
           "id": "problem",
           "pose": "think",
           "kicker": "पुरानी समस्या",
@@ -114,9 +182,17 @@
           "visual": {
             "type": "comparison",
             "left_title": "पुराने ब्रोकर्स",
-            "left_points": ["परसेंटेज कमीशन", "महंगे ऑफिस", "अनचाही सेल्स कॉल्स"],
+            "left_points": [
+              "परसेंटेज कमीशन",
+              "महंगे ऑफिस",
+              "अनचाही सेल्स कॉल्स"
+            ],
             "right_title": "Zerodha मॉडल",
-            "right_points": ["सीधी फ्लैट फीस", "तेज़ डिजिटल ऐप", "कोई स्पैम नहीं"]
+            "right_points": [
+              "सीधी फ्लैट फीस",
+              "तेज़ डिजिटल ऐप",
+              "कोई स्पैम नहीं"
+            ]
           }
         },
         {
@@ -128,9 +204,21 @@
           "visual": {
             "type": "steps",
             "items": [
-              { "num": "01", "title": "सही समाधान", "detail": "पारदर्शी और आसान प्राइसिंग" },
-              { "num": "02", "title": "फ्री शिक्षा", "detail": "Varsity से बिना दबाव के सीखें" },
-              { "num": "03", "title": "वर्ड-ऑफ-माउथ", "detail": "ग्राहक ही सबसे बड़ी मार्केटिंग बने" }
+              {
+                "num": "01",
+                "title": "सही समाधान",
+                "detail": "पारदर्शी और आसान प्राइसिंग"
+              },
+              {
+                "num": "02",
+                "title": "फ्री शिक्षा",
+                "detail": "Varsity से बिना दबाव के सीखें"
+              },
+              {
+                "num": "03",
+                "title": "वर्ड-ऑफ-माउथ",
+                "detail": "ग्राहक ही सबसे बड़ी मार्केटिंग बने"
+              }
             ]
           }
         },
@@ -143,9 +231,18 @@
           "visual": {
             "type": "timeline",
             "items": [
-              { "year": "2010", "label": "बेंगलुरु में सादगी से शुरुआत" },
-              { "year": "NO ADS", "label": "कम्युनिटी और शिक्षा से ग्रोथ" },
-              { "year": "नतीजा", "label": "ऊंचा मुनाफा और गहरा भरोसा" }
+              {
+                "year": "2010",
+                "label": "बेंगलुरु में सादगी से शुरुआत"
+              },
+              {
+                "year": "NO ADS",
+                "label": "कम्युनिटी और शिक्षा से ग्रोथ"
+              },
+              {
+                "year": "नतीजा",
+                "label": "ऊंचा मुनाफा और गहरा भरोसा"
+              }
             ]
           }
         },
@@ -166,7 +263,12 @@
     "ta": {
       "title": "விளம்பரத்திற்கு ₹0 செலவில் Zerodha லாப இயந்திரமாக மாறியது எப்படி?",
       "description": "பல ஸ்டார்ட்அப்கள் முதலீட்டை விளம்பரங்களில் செலவிடும்போது, Zerodha VC முதலீடு இல்லாமலும் விளம்பரம் இல்லாமலும் நம்பிக்கையால் வளர்ந்தது.\n\nகல்வி நோக்கத்திற்காக மட்டுமே — நிதி ஆலோசனை அல்ல.\n\n#Zerodha #StartupTamil #BusinessTamil #Bootstrap #KoshvyuhTamil",
-      "tags": ["Zerodha case study Tamil", "Nithin Kamath Tamil", "business Tamil", "Koshvyuh Tamil"],
+      "tags": [
+        "Zerodha case study Tamil",
+        "Nithin Kamath Tamil",
+        "business Tamil",
+        "Koshvyuh Tamil"
+      ],
       "pinned_comment": "விளம்பரம் இல்லாமல் நம்பிக்கையால் மட்டுமே வளர்ந்த உங்களுக்குப் பிடித்த பிராண்ட் எது?",
       "scenes": [
         {
@@ -184,6 +286,20 @@
           }
         },
         {
+          "id": "intro",
+          "pose": "explain",
+          "kicker": "கோஷ்வியூஹ் • தொகுப்பாளர்: குபேர்",
+          "headline": "நான் குபேர்,\nகோஷ்வியூஹ்",
+          "narration": "வணக்கம், நீங்கள் பார்ப்பது கோஷ்வியூஹ், நான் குபேர், இன்று நாம் பார்க்கப்போவது VC முதலீடும் விளம்பரமும் இல்லாமல் Zerodha வளர்ந்த விதத்தைப் பற்றி.",
+          "visual": {
+            "type": "big_stat",
+            "badge": "இன்றைய தலைப்பு",
+            "value": "ZERODHA",
+            "label": "விளம்பரத்திற்கு ₹0 செலவில் Zerodha லாப இயந்திரமாக மாறியது எப்படி?",
+            "sub": "நிதி • உத்தி • இந்தியா & உலக வணிகம்"
+          }
+        },
+        {
           "id": "problem",
           "pose": "think",
           "kicker": "பழைய பிரச்சனை",
@@ -192,9 +308,17 @@
           "visual": {
             "type": "comparison",
             "left_title": "பழைய முறை",
-            "left_points": ["சதவீதக் கமிஷன்", "அதிக கிளை செலவு", "விற்பனை தொல்லை"],
+            "left_points": [
+              "சதவீதக் கமிஷன்",
+              "அதிக கிளை செலவு",
+              "விற்பனை தொல்லை"
+            ],
             "right_title": "Zerodha வழி",
-            "right_points": ["எளிய நிலையான கட்டணம்", "வேகமான தளம்", "ஸ்பேம் இல்லை"]
+            "right_points": [
+              "எளிய நிலையான கட்டணம்",
+              "வேகமான தளம்",
+              "ஸ்பேம் இல்லை"
+            ]
           }
         },
         {
@@ -206,9 +330,21 @@
           "visual": {
             "type": "steps",
             "items": [
-              { "num": "01", "title": "வெளிப்படைத்தன்மை", "detail": "தெளிவான கட்டண அமைப்பு" },
-              { "num": "02", "title": "இலவசக் கல்வி", "detail": "Varsity மூலம் எளிய புரிதல்" },
-              { "num": "03", "title": "நம்பிக்கை வளர்ச்சி", "detail": "பயனர்களின் பரிந்துரையே விளம்பரம்" }
+              {
+                "num": "01",
+                "title": "வெளிப்படைத்தன்மை",
+                "detail": "தெளிவான கட்டண அமைப்பு"
+              },
+              {
+                "num": "02",
+                "title": "இலவசக் கல்வி",
+                "detail": "Varsity மூலம் எளிய புரிதல்"
+              },
+              {
+                "num": "03",
+                "title": "நம்பிக்கை வளர்ச்சி",
+                "detail": "பயனர்களின் பரிந்துரையே விளம்பரம்"
+              }
             ]
           }
         },
@@ -221,9 +357,18 @@
           "visual": {
             "type": "timeline",
             "items": [
-              { "year": "2010", "label": "பெங்களூருவில் எளிய தொடக்கம்" },
-              { "year": "NO ADS", "label": "சமூகம் மற்றும் கல்வியால் வளர்ச்சி" },
-              { "year": "EDGE", "label": "ஆழமான நம்பிக்கை + உயர்ந்த லாபம்" }
+              {
+                "year": "2010",
+                "label": "பெங்களூருவில் எளிய தொடக்கம்"
+              },
+              {
+                "year": "NO ADS",
+                "label": "சமூகம் மற்றும் கல்வியால் வளர்ச்சி"
+              },
+              {
+                "year": "EDGE",
+                "label": "ஆழமான நம்பிக்கை + உயர்ந்த லாபம்"
+              }
             ]
           }
         },

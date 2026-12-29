@@ -12,7 +12,14 @@
     "en": {
       "title": "3 Legal Ways Global Brands Enter India (Without Burning Cash)",
       "description": "Want to launch a global business in India? Here are the 3 proven entry structures—Wholly Owned Subsidiary, Joint Venture, and Master Franchise—with real examples.\n\nEducational only—not legal or financial advice.\n\n#IndiaBusiness #DoingBusinessInIndia #GlobalFounders #BusinessStrategy #Koshvyuh",
-      "tags": ["doing business in India", "India market entry", "foreign company India", "JV vs franchise", "India FDI", "Koshvyuh"],
+      "tags": [
+        "doing business in India",
+        "India market entry",
+        "foreign company India",
+        "JV vs franchise",
+        "India FDI",
+        "Koshvyuh"
+      ],
       "pinned_comment": "If you were launching a global brand in India tomorrow, which route would you pick: WOS, JV, or Franchise?",
       "scenes": [
         {
@@ -30,6 +37,20 @@
           }
         },
         {
+          "id": "intro",
+          "pose": "explain",
+          "kicker": "KOSHVYUH • HOST: KUBER",
+          "headline": "Hi, I'm Kuber\nat Koshvyuh",
+          "narration": "Hi, you're watching Koshvyuh, I'm Kuber, and today we'll discuss the three legal ways global brands enter India.",
+          "visual": {
+            "type": "big_stat",
+            "badge": "TODAY'S BREAKDOWN",
+            "value": "INDIA ENTRY",
+            "label": "3 Legal Ways Global Brands Enter India (Without Burning Cash)",
+            "sub": "Finance • Strategy • India & Global Business"
+          }
+        },
+        {
           "id": "options",
           "pose": "explain",
           "kicker": "THE 3 ENTRY MODELS",
@@ -38,9 +59,21 @@
           "visual": {
             "type": "steps",
             "items": [
-              { "num": "01", "title": "Wholly Owned (WOS)", "detail": "Up to 100% ownership in eligible sectors (tech, mfg)" },
-              { "num": "02", "title": "Joint Venture (JV)", "detail": "Pair global IP with trusted Indian partner" },
-              { "num": "03", "title": "Master Franchise", "detail": "Zero heavy capex—local operator scales stores" }
+              {
+                "num": "01",
+                "title": "Wholly Owned (WOS)",
+                "detail": "Up to 100% ownership in eligible sectors (tech, mfg)"
+              },
+              {
+                "num": "02",
+                "title": "Joint Venture (JV)",
+                "detail": "Pair global IP with trusted Indian partner"
+              },
+              {
+                "num": "03",
+                "title": "Master Franchise",
+                "detail": "Zero heavy capex—local operator scales stores"
+              }
             ]
           }
         },
@@ -53,9 +86,18 @@
           "visual": {
             "type": "timeline",
             "items": [
-              { "year": "JV", "label": "Maruti Suzuki & Tata Starbucks — shared strength" },
-              { "year": "FRN", "label": "Domino's via Jubilant — rapid store rollout" },
-              { "year": "WOS", "label": "Global SaaS & R&D centers — full IP control" }
+              {
+                "year": "JV",
+                "label": "Maruti Suzuki & Tata Starbucks — shared strength"
+              },
+              {
+                "year": "FRN",
+                "label": "Domino's via Jubilant — rapid store rollout"
+              },
+              {
+                "year": "WOS",
+                "label": "Global SaaS & R&D centers — full IP control"
+              }
             ]
           }
         },
@@ -68,9 +110,17 @@
           "visual": {
             "type": "comparison",
             "left_title": "WRONG MOVE",
-            "left_points": ["Copy Western pricing", "Ignore state taxes", "Skip local partner"],
+            "left_points": [
+              "Copy Western pricing",
+              "Ignore state taxes",
+              "Skip local partner"
+            ],
             "right_title": "SMART MOVE",
-            "right_points": ["Design for volume", "UPI-native billing", "Localize early"]
+            "right_points": [
+              "Design for volume",
+              "UPI-native billing",
+              "Localize early"
+            ]
           }
         },
         {
@@ -90,7 +140,13 @@
     "hi": {
       "title": "विदेशी कंपनियां भारत में बिज़नेस कैसे शुरू करती हैं? 3 कानूनी तरीके",
       "description": "दुनिया भर के बड़े ब्रांड भारत के 140 करोड़+ बाज़ार में एंट्री के लिए कौन-से 3 कानूनी मॉडल इस्तेमाल करते हैं? WOS, JV और फ्रैंचाइज़ मॉडल का आसान विश्लेषण।\n\nकेवल शिक्षा के लिए — कानूनी या वित्तीय सलाह नहीं।\n\n#BusinessHindi #IndiaMarket #StartupIndia #GlobalBusiness #KoshvyuhHindi",
-      "tags": ["foreign brand India entry", "joint venture Hindi", "franchise model India", "business Hindi", "Koshvyuh Hindi"],
+      "tags": [
+        "foreign brand India entry",
+        "joint venture Hindi",
+        "franchise model India",
+        "business Hindi",
+        "Koshvyuh Hindi"
+      ],
       "pinned_comment": "आपकी नज़र में भारत में एंट्री का सबसे तेज़ तरीका कौन सा है — JV या Franchise?",
       "scenes": [
         {
@@ -108,6 +164,20 @@
           }
         },
         {
+          "id": "intro",
+          "pose": "explain",
+          "kicker": "कोषव्यूह • प्रस्तुतकर्ता: कुबेर",
+          "headline": "मैं हूँ कुबेर,\nकोषव्यूह पर",
+          "narration": "नमस्ते, आप देख रहे हैं कोषव्यूह, मैं हूँ कुबेर, और आज हम बात करेंगे उन तीन कानूनी तरीकों के बारे में जिनसे विदेशी ब्रांड भारत आते हैं।",
+          "visual": {
+            "type": "big_stat",
+            "badge": "आज का विषय",
+            "value": "INDIA ENTRY",
+            "label": "विदेशी कंपनियां भारत में बिज़नेस कैसे शुरू करती हैं? 3 कानूनी तरीके",
+            "sub": "फाइनेंस • रणनीति • इंडिया व ग्लोबल बिज़नेस"
+          }
+        },
+        {
           "id": "options",
           "pose": "explain",
           "kicker": "3 मुख्य रास्ते",
@@ -116,9 +186,21 @@
           "visual": {
             "type": "steps",
             "items": [
-              { "num": "01", "title": "Wholly Owned (WOS)", "detail": "मंज़ूर सेक्टर में 100% विदेशी मालिकाना हक" },
-              { "num": "02", "title": "Joint Venture (JV)", "detail": "ग्लोबल ब्रांड + भारतीय पार्टनर का भरोसा" },
-              { "num": "03", "title": "Master Franchise", "detail": "कम निवेश में लोकल ऑपरेटर से तेज़ विस्तार" }
+              {
+                "num": "01",
+                "title": "Wholly Owned (WOS)",
+                "detail": "मंज़ूर सेक्टर में 100% विदेशी मालिकाना हक"
+              },
+              {
+                "num": "02",
+                "title": "Joint Venture (JV)",
+                "detail": "ग्लोबल ब्रांड + भारतीय पार्टनर का भरोसा"
+              },
+              {
+                "num": "03",
+                "title": "Master Franchise",
+                "detail": "कम निवेश में लोकल ऑपरेटर से तेज़ विस्तार"
+              }
             ]
           }
         },
@@ -131,9 +213,18 @@
           "visual": {
             "type": "timeline",
             "items": [
-              { "year": "JV", "label": "मारुति सुज़ुकी और टाटा स्टारबक्स मॉडल" },
-              { "year": "FRN", "label": "जुबिलेंट के ज़रिये डोमिनोज़ का विस्तार" },
-              { "year": "WOS", "label": "टेक और R&D सेंटर्स पर पूरा नियंत्रण" }
+              {
+                "year": "JV",
+                "label": "मारुति सुज़ुकी और टाटा स्टारबक्स मॉडल"
+              },
+              {
+                "year": "FRN",
+                "label": "जुबिलेंट के ज़रिये डोमिनोज़ का विस्तार"
+              },
+              {
+                "year": "WOS",
+                "label": "टेक और R&D सेंटर्स पर पूरा नियंत्रण"
+              }
             ]
           }
         },
@@ -146,9 +237,17 @@
           "visual": {
             "type": "comparison",
             "left_title": "गलत तरीका",
-            "left_points": ["सीधे विदेशी कीमत", "नियमों की अनदेखी", "लोकल समझ न होना"],
+            "left_points": [
+              "सीधे विदेशी कीमत",
+              "नियमों की अनदेखी",
+              "लोकल समझ न होना"
+            ],
             "right_title": "स्मार्ट तरीका",
-            "right_points": ["वॉल्यूम प्राइसिंग", "UPI-रेडी सिस्टम", "लोकल पार्टनरशिप"]
+            "right_points": [
+              "वॉल्यूम प्राइसिंग",
+              "UPI-रेडी सिस्टम",
+              "लोकल पार्टनरशिप"
+            ]
           }
         },
         {
@@ -168,7 +267,12 @@
     "ta": {
       "title": "வெளிநாட்டு நிறுவனங்கள் இந்தியாவில் நுழையும் 3 சட்டப்பூர்வ வழிகள்",
       "description": "உலகப் பிராண்டுகள் இந்திய சந்தையில் நுழையப் பயன்படுத்தும் 3 முக்கிய வணிக அமைப்புகள் — WOS, Joint Venture மற்றும் Master Franchise.\n\nகல்வி நோக்கத்திற்காக மட்டுமே — சட்ட அல்லது நிதி ஆலோசனை அல்ல.\n\n#BusinessTamil #IndiaBusiness #GlobalFounders #StartupTamil #KoshvyuhTamil",
-      "tags": ["doing business in India Tamil", "India market entry Tamil", "JV franchise Tamil", "Koshvyuh Tamil"],
+      "tags": [
+        "doing business in India Tamil",
+        "India market entry Tamil",
+        "JV franchise Tamil",
+        "Koshvyuh Tamil"
+      ],
       "pinned_comment": "இந்தியாவில் தொழில் தொடங்க சிறந்த வழி எது: JV அல்லது Franchise?",
       "scenes": [
         {
@@ -186,6 +290,20 @@
           }
         },
         {
+          "id": "intro",
+          "pose": "explain",
+          "kicker": "கோஷ்வியூஹ் • தொகுப்பாளர்: குபேர்",
+          "headline": "நான் குபேர்,\nகோஷ்வியூஹ்",
+          "narration": "வணக்கம், நீங்கள் பார்ப்பது கோஷ்வியூஹ், நான் குபேர், இன்று நாம் பார்க்கப்போவது வெளிநாட்டு பிராண்டுகள் இந்தியாவில் நுழையும் மூன்று சட்டப்பூர்வ வழிகளைப் பற்றி.",
+          "visual": {
+            "type": "big_stat",
+            "badge": "இன்றைய தலைப்பு",
+            "value": "INDIA ENTRY",
+            "label": "வெளிநாட்டு நிறுவனங்கள் இந்தியாவில் நுழையும் 3 சட்டப்பூர்வ வழிகள்",
+            "sub": "நிதி • உத்தி • இந்தியா & உலக வணிகம்"
+          }
+        },
+        {
           "id": "options",
           "pose": "explain",
           "kicker": "3 முக்கிய மாதிரிகள்",
@@ -194,9 +312,21 @@
           "visual": {
             "type": "steps",
             "items": [
-              { "num": "01", "title": "Wholly Owned (WOS)", "detail": "அனுமதிக்கப்பட்ட துறைகளில் 100% உரிமை" },
-              { "num": "02", "title": "Joint Venture (JV)", "detail": "உலகப் பிராண்ட் + இந்தியக் கூட்டாளி" },
-              { "num": "03", "title": "Master Franchise", "detail": "குறைந்த மூலதனத்தில் வேகமான விரிவாக்கம்" }
+              {
+                "num": "01",
+                "title": "Wholly Owned (WOS)",
+                "detail": "அனுமதிக்கப்பட்ட துறைகளில் 100% உரிமை"
+              },
+              {
+                "num": "02",
+                "title": "Joint Venture (JV)",
+                "detail": "உலகப் பிராண்ட் + இந்தியக் கூட்டாளி"
+              },
+              {
+                "num": "03",
+                "title": "Master Franchise",
+                "detail": "குறைந்த மூலதனத்தில் வேகமான விரிவாக்கம்"
+              }
             ]
           }
         },
@@ -209,9 +339,18 @@
           "visual": {
             "type": "timeline",
             "items": [
-              { "year": "JV", "label": "மாருதி சுஸுகி & டாடா ஸ்டார்பக்ஸ்" },
-              { "year": "FRN", "label": "ஜூபிலண்ட் மூலம் டோமினோஸ் வளர்ச்சி" },
-              { "year": "WOS", "label": "டெக் மற்றும் R&D மையங்களில் முழு உரிமை" }
+              {
+                "year": "JV",
+                "label": "மாருதி சுஸுகி & டாடா ஸ்டார்பக்ஸ்"
+              },
+              {
+                "year": "FRN",
+                "label": "ஜூபிலண்ட் மூலம் டோமினோஸ் வளர்ச்சி"
+              },
+              {
+                "year": "WOS",
+                "label": "டெக் மற்றும் R&D மையங்களில் முழு உரிமை"
+              }
             ]
           }
         },
@@ -224,9 +363,17 @@
           "visual": {
             "type": "comparison",
             "left_title": "தவறான வழி",
-            "left_points": ["அதிக வெளிநாட்டு விலை", "விதிகளைத் தவிர்ப்பது", "உள்ளூர் புரிதல் இல்லாமை"],
+            "left_points": [
+              "அதிக வெளிநாட்டு விலை",
+              "விதிகளைத் தவிர்ப்பது",
+              "உள்ளூர் புரிதல் இல்லாமை"
+            ],
             "right_title": "சிறந்த வழி",
-            "right_points": ["மக்களுக்கு ஏற்ப விலை", "UPI வசதி", "உள்ளூர் கூட்டணி"]
+            "right_points": [
+              "மக்களுக்கு ஏற்ப விலை",
+              "UPI வசதி",
+              "உள்ளூர் கூட்டணி"
+            ]
           }
         },
         {

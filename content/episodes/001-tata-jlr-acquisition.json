@@ -12,7 +12,16 @@
     "en": {
       "title": "How Tata Turned Ford's $2.3B Cast-Off Into a Profit Engine | Case Study",
       "description": "In 1999, Tata nearly sold its car business to Ford. Nine years later, Tata bought Jaguar Land Rover from Ford for $2.3B—and built one of global business's greatest turnarounds.\n\nEducational business breakdown—not financial advice.\n\n#BusinessCaseStudy #TataMotors #JLR #IndiaBusiness #GlobalBusiness #Koshvyuh",
-      "tags": ["Tata Motors", "Jaguar Land Rover", "JLR acquisition", "business case study", "India business", "Ratan Tata", "global strategy", "Koshvyuh"],
+      "tags": [
+        "Tata Motors",
+        "Jaguar Land Rover",
+        "JLR acquisition",
+        "business case study",
+        "India business",
+        "Ratan Tata",
+        "global strategy",
+        "Koshvyuh"
+      ],
       "pinned_comment": "Which Indian global acquisition should Kuber break down next?",
       "scenes": [
         {
@@ -30,6 +39,20 @@
           }
         },
         {
+          "id": "intro",
+          "pose": "explain",
+          "kicker": "KOSHVYUH • HOST: KUBER",
+          "headline": "Hi, I'm Kuber\nat Koshvyuh",
+          "narration": "Hi, you're watching Koshvyuh, I'm Kuber, and today we'll discuss how Tata Motors pulled off the Jaguar Land Rover turnaround.",
+          "visual": {
+            "type": "big_stat",
+            "badge": "TODAY'S BREAKDOWN",
+            "value": "TATA × JLR",
+            "label": "How Tata Turned Ford's $2.3B Cast-Off Into a Profit Engine",
+            "sub": "Finance • Strategy • India & Global Business"
+          }
+        },
+        {
           "id": "context",
           "pose": "think",
           "kicker": "THE BACKSTORY",
@@ -38,9 +61,18 @@
           "visual": {
             "type": "timeline",
             "items": [
-              { "year": "1999", "label": "Tata flies to Detroit to sell passenger cars" },
-              { "year": "2008", "label": "Tata buys JLR in cash as recession hits" },
-              { "year": "2011", "label": "Range Rover Evoque sparks global boom" }
+              {
+                "year": "1999",
+                "label": "Tata flies to Detroit to sell passenger cars"
+              },
+              {
+                "year": "2008",
+                "label": "Tata buys JLR in cash as recession hits"
+              },
+              {
+                "year": "2011",
+                "label": "Range Rover Evoque sparks global boom"
+              }
             ]
           }
         },
@@ -53,9 +85,21 @@
           "visual": {
             "type": "steps",
             "items": [
-              { "num": "01", "title": "Protect the Brand", "detail": "Kept UK design & engineering teams intact" },
-              { "num": "02", "title": "Fund New Models", "detail": "Backed Evoque & Defender instead of slashing R&D" },
-              { "num": "03", "title": "Global Distribution", "detail": "Scaled high-margin sales across China, US & EU" }
+              {
+                "num": "01",
+                "title": "Protect the Brand",
+                "detail": "Kept UK design & engineering teams intact"
+              },
+              {
+                "num": "02",
+                "title": "Fund New Models",
+                "detail": "Backed Evoque & Defender instead of slashing R&D"
+              },
+              {
+                "num": "03",
+                "title": "Global Distribution",
+                "detail": "Scaled high-margin sales across China, US & EU"
+              }
             ]
           }
         },
@@ -69,8 +113,18 @@
             "type": "bars",
             "unit": "",
             "items": [
-              { "label": "JLR Purchase Price (2008)", "value": 2.3, "display": "$2.3B", "color": "secondary" },
-              { "label": "JLR FY24 Annual Revenue", "value": 36.0, "display": "~£29B", "color": "primary" }
+              {
+                "label": "JLR Purchase Price (2008)",
+                "value": 2.3,
+                "display": "$2.3B",
+                "color": "secondary"
+              },
+              {
+                "label": "JLR FY24 Annual Revenue",
+                "value": 36.0,
+                "display": "~£29B",
+                "color": "primary"
+              }
             ],
             "note": "Deal price vs FY24 annual scale (USD equiv. chart)"
           }
@@ -84,9 +138,17 @@
           "visual": {
             "type": "comparison",
             "left_title": "SHORT-TERM PLAY",
-            "left_points": ["Slash R&D costs", "Micromanage teams", "Panic in downturns"],
+            "left_points": [
+              "Slash R&D costs",
+              "Micromanage teams",
+              "Panic in downturns"
+            ],
             "right_title": "TATA PLAYBOOK",
-            "right_points": ["Empower local talent", "Invest through fear", "Own global demand"]
+            "right_points": [
+              "Empower local talent",
+              "Invest through fear",
+              "Own global demand"
+            ]
           }
         },
         {
@@ -106,7 +168,14 @@
     "hi": {
       "title": "टाटा ने फोर्ड से $2.3B में JLR खरीदकर इतिहास कैसे बदला? | Case Study",
       "description": "1999 में टाटा अपनी कार डिवीजन फोर्ड को बेचने वाले थे। 9 साल बाद उन्होंने उसी फोर्ड से Jaguar Land Rover खरीदकर दुनिया का सबसे बड़ा टर्नअराउंड कर दिखाया।\n\nकेवल शिक्षा के लिए — वित्तीय सलाह नहीं।\n\n#BusinessHindi #TataMotors #JLR #CaseStudyHindi #IndianBusiness #KoshvyuhHindi",
-      "tags": ["Tata Motors", "JLR case study Hindi", "Ratan Tata", "business case study", "Indian business", "Koshvyuh Hindi"],
+      "tags": [
+        "Tata Motors",
+        "JLR case study Hindi",
+        "Ratan Tata",
+        "business case study",
+        "Indian business",
+        "Koshvyuh Hindi"
+      ],
       "pinned_comment": "अगली केस स्टडी किस भारतीय कंपनी पर चाहिए? कमेंट में बताएं!",
       "scenes": [
         {
@@ -124,6 +193,20 @@
           }
         },
         {
+          "id": "intro",
+          "pose": "explain",
+          "kicker": "कोषव्यूह • प्रस्तुतकर्ता: कुबेर",
+          "headline": "मैं हूँ कुबेर,\nकोषव्यूह पर",
+          "narration": "नमस्ते, आप देख रहे हैं कोषव्यूह, मैं हूँ कुबेर, और आज हम बात करेंगे कि टाटा मोटर्स ने Jaguar Land Rover को कैसे पलट दिया।",
+          "visual": {
+            "type": "big_stat",
+            "badge": "आज का विषय",
+            "value": "TATA × JLR",
+            "label": "टाटा ने फोर्ड से $2.3B में JLR खरीदकर इतिहास कैसे बदला?",
+            "sub": "फाइनेंस • रणनीति • इंडिया व ग्लोबल बिज़नेस"
+          }
+        },
+        {
           "id": "context",
           "pose": "think",
           "kicker": "असली कहानी",
@@ -132,9 +215,18 @@
           "visual": {
             "type": "timeline",
             "items": [
-              { "year": "1999", "label": "कार डिवीजन बेचने की बातचीत हुई" },
-              { "year": "2008", "label": "मंदी के बीच कैश में JLR खरीदा" },
-              { "year": "2011", "label": "Range Rover Evoque ने बिक्री पलट दी" }
+              {
+                "year": "1999",
+                "label": "कार डिवीजन बेचने की बातचीत हुई"
+              },
+              {
+                "year": "2008",
+                "label": "मंदी के बीच कैश में JLR खरीदा"
+              },
+              {
+                "year": "2011",
+                "label": "Range Rover Evoque ने बिक्री पलट दी"
+              }
             ]
           }
         },
@@ -147,9 +239,21 @@
           "visual": {
             "type": "steps",
             "items": [
-              { "num": "01", "title": "ब्रांड का भरोसा बचाया", "detail": "ब्रिटिश डिज़ाइन टीम को पूरा सम्मान दिया" },
-              { "num": "02", "title": "नए मॉडल्स पर निवेश", "detail": "Evoque और Defender से मांग बढ़ाई" },
-              { "num": "03", "title": "ग्लोबल स्केल", "detail": "चीन, अमेरिका और यूरोप में मज़बूत बिक्री" }
+              {
+                "num": "01",
+                "title": "ब्रांड का भरोसा बचाया",
+                "detail": "ब्रिटिश डिज़ाइन टीम को पूरा सम्मान दिया"
+              },
+              {
+                "num": "02",
+                "title": "नए मॉडल्स पर निवेश",
+                "detail": "Evoque और Defender से मांग बढ़ाई"
+              },
+              {
+                "num": "03",
+                "title": "ग्लोबल स्केल",
+                "detail": "चीन, अमेरिका और यूरोप में मज़बूत बिक्री"
+              }
             ]
           }
         },
@@ -163,8 +267,18 @@
             "type": "bars",
             "unit": "",
             "items": [
-              { "label": "JLR खरीद मूल्य (2008)", "value": 2.3, "display": "$2.3B", "color": "secondary" },
-              { "label": "FY24 सालाना रेवेन्यू", "value": 36.0, "display": "~£29B", "color": "primary" }
+              {
+                "label": "JLR खरीद मूल्य (2008)",
+                "value": 2.3,
+                "display": "$2.3B",
+                "color": "secondary"
+              },
+              {
+                "label": "FY24 सालाना रेवेन्यू",
+                "value": 36.0,
+                "display": "~£29B",
+                "color": "primary"
+              }
             ],
             "note": "खरीद मूल्य बनाम FY24 का ग्लोबल स्केल"
           }
@@ -178,9 +292,17 @@
           "visual": {
             "type": "comparison",
             "left_title": "कमज़ोर सोच",
-            "left_points": ["R&D में कटौती", "डर में फैसले", "छोटे मुनाफे का पीछा"],
+            "left_points": [
+              "R&D में कटौती",
+              "डर में फैसले",
+              "छोटे मुनाफे का पीछा"
+            ],
             "right_title": "टाटा मॉडल",
-            "right_points": ["टीम पर भरोसा", "मंदी में निवेश", "ग्लोबल ब्रांड निर्माण"]
+            "right_points": [
+              "टीम पर भरोसा",
+              "मंदी में निवेश",
+              "ग्लोबल ब्रांड निर्माण"
+            ]
           }
         },
         {
@@ -200,7 +322,13 @@
     "ta": {
       "title": "ஃபோர்டிடமிருந்து $2.3B-க்கு JLR வாங்கி டாடா சாதித்தது எப்படி? | Case Study",
       "description": "1999-ல் தனது கார் பிரிவை விற்க நினைத்த டாடா, 9 ஆண்டுகளுக்குப் பிறகு அதே ஃபோர்டிடமிருந்து Jaguar Land Rover நிறுவனத்தை $2.3 பில்லியனுக்கு வாங்கி மாபெரும் திருப்பத்தை உருவாக்கியது.\n\nகல்வி நோக்கத்திற்காக மட்டுமே — நிதி ஆலோசனை அல்ல.\n\n#BusinessTamil #TataMotors #JLR #CaseStudyTamil #IndiaBusiness #KoshvyuhTamil",
-      "tags": ["Tata Motors Tamil", "JLR case study Tamil", "Ratan Tata", "business Tamil", "Koshvyuh Tamil"],
+      "tags": [
+        "Tata Motors Tamil",
+        "JLR case study Tamil",
+        "Ratan Tata",
+        "business Tamil",
+        "Koshvyuh Tamil"
+      ],
       "pinned_comment": "அடுத்த கேஸ் ஸ்டடி எந்த இந்திய நிறுவனம் பற்றி வேண்டும்?",
       "scenes": [
         {
@@ -218,6 +346,20 @@
           }
         },
         {
+          "id": "intro",
+          "pose": "explain",
+          "kicker": "கோஷ்வியூஹ் • தொகுப்பாளர்: குபேர்",
+          "headline": "நான் குபேர்,\nகோஷ்வியூஹ்",
+          "narration": "வணக்கம், நீங்கள் பார்ப்பது கோஷ்வியூஹ், நான் குபேர், இன்று நாம் பார்க்கப்போவது டாடா மோட்டார்ஸ் Jaguar Land Rover நிறுவனத்தை எப்படி உயர்த்தியது என்பதைப் பற்றி.",
+          "visual": {
+            "type": "big_stat",
+            "badge": "இன்றைய தலைப்பு",
+            "value": "TATA × JLR",
+            "label": "ஃபோர்டிடமிருந்து $2.3B-க்கு JLR வாங்கி டாடா சாதித்தது எப்படி?",
+            "sub": "நிதி • உத்தி • இந்தியா & உலக வணிகம்"
+          }
+        },
+        {
           "id": "context",
           "pose": "think",
           "kicker": "பின்னணி",
@@ -226,9 +368,18 @@
           "visual": {
             "type": "timeline",
             "items": [
-              { "year": "1999", "label": "கார் பிரிவை விற்க டெட்ராய்ட் பயணம்" },
-              { "year": "2008", "label": "மந்தநிலையில் JLR கையகப்படுத்தல்" },
-              { "year": "2011", "label": "Range Rover Evoque மாபெரும் வெற்றி" }
+              {
+                "year": "1999",
+                "label": "கார் பிரிவை விற்க டெட்ராய்ட் பயணம்"
+              },
+              {
+                "year": "2008",
+                "label": "மந்தநிலையில் JLR கையகப்படுத்தல்"
+              },
+              {
+                "year": "2011",
+                "label": "Range Rover Evoque மாபெரும் வெற்றி"
+              }
             ]
           }
         },
@@ -241,9 +392,21 @@
           "visual": {
             "type": "steps",
             "items": [
-              { "num": "01", "title": "பிராண்ட் மதிப்பு", "detail": "யுகே டிசைன் குழுவுக்கு முழு சுதந்திரம்" },
-              { "num": "02", "title": "புதிய முதலீடு", "detail": "Evoque, Defender மாடல்களை உருவாக்கியது" },
-              { "num": "03", "title": "உலக விரிவாக்கம்", "detail": "சீனா, அமெரிக்கா, ஐரோப்பாவில் வளர்ச்சி" }
+              {
+                "num": "01",
+                "title": "பிராண்ட் மதிப்பு",
+                "detail": "யுகே டிசைன் குழுவுக்கு முழு சுதந்திரம்"
+              },
+              {
+                "num": "02",
+                "title": "புதிய முதலீடு",
+                "detail": "Evoque, Defender மாடல்களை உருவாக்கியது"
+              },
+              {
+                "num": "03",
+                "title": "உலக விரிவாக்கம்",
+                "detail": "சீனா, அமெரிக்கா, ஐரோப்பாவில் வளர்ச்சி"
+              }
             ]
           }
         },
@@ -257,8 +420,18 @@
             "type": "bars",
             "unit": "",
             "items": [
-              { "label": "JLR வாங்கிய விலை (2008)", "value": 2.3, "display": "$2.3B", "color": "secondary" },
-              { "label": "FY24 ஆண்டு வருவாய்", "value": 36.0, "display": "~£29B", "color": "primary" }
+              {
+                "label": "JLR வாங்கிய விலை (2008)",
+                "value": 2.3,
+                "display": "$2.3B",
+                "color": "secondary"
+              },
+              {
+                "label": "FY24 ஆண்டு வருவாய்",
+                "value": 36.0,
+                "display": "~£29B",
+                "color": "primary"
+              }
             ],
             "note": "கொள்முதல் விலை vs FY24 ஆண்டு அளவு"
           }
@@ -272,9 +445,17 @@
           "visual": {
             "type": "comparison",
             "left_title": "குறுகிய பார்வை",
-            "left_points": ["ஆய்வு செலவு குறைப்பு", "அதிக கட்டுப்பாடு", "பயத்தால் பின்வாங்குதல்"],
+            "left_points": [
+              "ஆய்வு செலவு குறைப்பு",
+              "அதிக கட்டுப்பாடு",
+              "பயத்தால் பின்வாங்குதல்"
+            ],
             "right_title": "டாடா வழி",
-            "right_points": ["திறமைக்கு மரியாதை", "தொடர் முதலீடு", "உலகளாவிய வளர்ச்சி"]
+            "right_points": [
+              "திறமைக்கு மரியாதை",
+              "தொடர் முதலீடு",
+              "உலகளாவிய வளர்ச்சி"
+            ]
           }
         },
         {

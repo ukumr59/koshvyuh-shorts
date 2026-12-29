@@ -37,6 +37,12 @@ PROMPT_TEMPLATE = """Create a monetization-safe, factual, high-retention {durati
 Rules:
 - Strictly factual and educational. No guaranteed returns, no stock tips, no get-rich-quick claims.
 - Audience: global founders learning India business + Indian audiences.
+- OPENING STRUCTURE (MANDATORY):
+  1. Scene 1 (`id: "hook"`, `pose: "hook_point"`): A punchy 1-2 line summary hook that grabs attention immediately.
+  2. Scene 2 (`id: "intro"`, `pose: "explain"`): Kuber introduces the channel and himself right after the hook:
+     - English: "Hi, you're watching Koshvyuh, I'm Kuber, and today we'll discuss ..."
+     - Hindi: "नमस्ते, आप देख रहे हैं कोषव्यूह, मैं हूँ कुबेर, और आज हम बात करेंगे ..."
+     - Tamil: "வணக்கம், நீங்கள் பார்ப்பது கோஷ்வியூஹ், நான் குபேர், இன்று நாம் பார்க்கப்போவது ..."
 - Must provide 3 languages: "en" (natural crisp English), "hi" (natural Hindi in Devanagari script), "ta" (natural Tamil in Tamil script).
 - Each language needs {scene_count_guidance} scenes with distinct poses from: ["hook_point", "think", "explain", "shocked", "win"] and at least 3 distinct visual types from: ["big_stat", "timeline", "steps", "bars", "comparison", "cta_card"].
 - Output ONLY valid JSON matching this exact top-level schema:
