@@ -22,8 +22,9 @@
   "channels": {
     "en": {
       "code": "en",
-      "label": "Koshvyuh Global",
-      "handle": "@KoshvyuhGlobal",
+      "label": "KoshVyuh",
+      "handle": "@KoshVyuhGlobal",
+      "youtube_channel_id": "UComMriddG93XK6Aet4HXQVg",
       "language_name": "English",
       "tts_voice": "en-IN-PrabhatNeural",
       "gemini_voice": "Orus",
@@ -51,8 +52,9 @@
     },
     "hi": {
       "code": "hi",
-      "label": "कोषव्यूह (Koshvyuh)",
+      "label": "KoshVyuh (कोषव्यूह)",
       "handle": "@KoshvyuhHindi",
+      "youtube_channel_id": "UCqJXb87idjpGmIE2iXswGUQ",
       "language_name": "Hindi",
       "tts_voice": "hi-IN-MadhurNeural",
       "gemini_voice": "Orus",
@@ -82,6 +84,7 @@
       "code": "ta",
       "label": "கோஷ்வியூஹ் (Koshvyuh Tamil)",
       "handle": "@KoshvyuhTamil",
+      "youtube_channel_id": "UC6uyvnw7RU973kHY-Fj5YNg",
       "language_name": "Tamil",
       "tts_voice": "ta-IN-ValluvarNeural",
       "gemini_voice": "Orus",

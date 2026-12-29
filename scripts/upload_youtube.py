@@ -76,10 +76,24 @@ def upload_short(episode_path: Path, lang: str, video_path: Path, privacy: str =
         token_uri="https://oauth2.googleapis.com/token",
         client_id=client_id,
         client_secret=client_secret,
-        scopes=["https://www.googleapis.com/auth/youtube.upload"],
+        scopes=[
+            "https://www.googleapis.com/auth/youtube.upload",
+            "https://www.googleapis.com/auth/youtube.readonly",
+        ],
     )
     creds.refresh(Request())
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+    # HARD channel-ID isolation guard: refuse to upload if refresh token maps to wrong language channel!
+    expected_cid = cfg.get("youtube_channel_id", "").strip()
+    if expected_cid:
+        mine = yt.channels().list(part="id,snippet", mine=True).execute().get("items", [])
+        actual_cid = mine[0]["id"] if mine else ""
+        if actual_cid != expected_cid:
+            raise RuntimeError(
+                f"YT_CHANNEL_MISMATCH [{lang}]: token belongs to '{actual_cid}', expected '{expected_cid}'. "
+                "Refusing upload to prevent cross-language posting!"
+            )
 
     body = {
         "snippet": {
