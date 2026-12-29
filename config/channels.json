@@ -1,7 +1,7 @@
 {
   "brand_name": "Koshvyuh",
   "character_name": "Kuber",
-  "default_target_duration_sec": [32, 58],
+  "default_target_duration_sec": [32, 360],
   "resolution": {
     "width": 1080,
     "height": 1920,

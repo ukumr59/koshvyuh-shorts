@@ -31,14 +31,14 @@ TOPIC_POOL = [
     "How Titan turned Tanishq into a trusted jewelry powerhouse in India",
 ]
 
-PROMPT_TEMPLATE = """Create a monetization-safe, factual, high-retention 45-second vertical finance/business episode JSON about:
+PROMPT_TEMPLATE = """Create a monetization-safe, factual, high-retention {duration_label} vertical finance/business episode JSON about:
 "{topic}"
 
 Rules:
 - Strictly factual and educational. No guaranteed returns, no stock tips, no get-rich-quick claims.
 - Audience: global founders learning India business + Indian audiences.
 - Must provide 3 languages: "en" (natural crisp English), "hi" (natural Hindi in Devanagari script), "ta" (natural Tamil in Tamil script).
-- Each language needs 5 scenes with distinct poses from: ["hook_point", "think", "explain", "shocked", "win"] and at least 3 distinct visual types from: ["big_stat", "timeline", "steps", "bars", "comparison", "cta_card"].
+- Each language needs {scene_count_guidance} scenes with distinct poses from: ["hook_point", "think", "explain", "shocked", "win"] and at least 3 distinct visual types from: ["big_stat", "timeline", "steps", "bars", "comparison", "cta_card"].
 - Output ONLY valid JSON matching this exact top-level schema:
 {{
   "id": "slug-name",
@@ -88,12 +88,21 @@ def call_groq(prompt: str, key: str) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--topic", default=None)
+    ap.add_argument("--mode", choices=["short", "deep_dive"], default="short")
     args = ap.parse_args()
 
     existing = sorted(EPISODES_DIR.glob("*.json"))
     next_num = len(existing) + 1
     topic = args.topic or TOPIC_POOL[(next_num - 1) % len(TOPIC_POOL)]
-    prompt = PROMPT_TEMPLATE.format(topic=topic)
+    if args.mode == "deep_dive":
+        duration_label = "4-to-6-minute deep-dive case study"
+        scene_count_guidance = "10 to 14 detailed (450-850 words EN/HI, 350-650 words TA)"
+    else:
+        duration_label = "45-to-90-second"
+        scene_count_guidance = "5 to 7 concise"
+    prompt = PROMPT_TEMPLATE.format(
+        topic=topic, duration_label=duration_label, scene_count_guidance=scene_count_guidance
+    )
 
     gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
     groq_key = os.getenv("GROQ_API_KEY", "").strip()

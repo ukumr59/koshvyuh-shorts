@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 from pathlib import Path
 
 from google.auth.transport.requests import Request
@@ -17,6 +18,26 @@ from googleapiclient.http import MediaFileUpload
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config" / "channels.json"
+
+
+def _probe_duration_sec(video_path: Path) -> float:
+    try:
+        out = subprocess.check_output(
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-show_entries",
+                "format=duration",
+                "-of",
+                "default=noprint_wrappers=1:nokey=1",
+                str(video_path),
+            ],
+            text=True,
+        ).strip()
+        return float(out)
+    except Exception:
+        return 0.0
 
 
 def upload_short(episode_path: Path, lang: str, video_path: Path, privacy: str = "public") -> dict:
@@ -37,15 +58,16 @@ def upload_short(episode_path: Path, lang: str, video_path: Path, privacy: str =
 
     episode = json.loads(episode_path.read_text(encoding="utf-8"))
     ep_lang = episode["languages"][lang]
+    dur_sec = _probe_duration_sec(video_path)
+    is_short = dur_sec <= 180.0
 
     title = ep_lang["title"].strip()
-    if "#shorts" not in title.lower():
-        if len(title) <= 91:
-            title = f"{title} #Shorts"
+    if is_short and "#shorts" not in title.lower() and len(title) <= 91:
+        title = f"{title} #Shorts"
     title = title[:100]
 
     description = ep_lang["description"].strip()
-    if "#Shorts" not in description and "#shorts" not in description:
+    if is_short and "#Shorts" not in description and "#shorts" not in description:
         description = f"{description}\n\n#Shorts"
 
     creds = Credentials(
