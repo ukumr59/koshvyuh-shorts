@@ -27,6 +27,9 @@
         {
           "id": "hook",
           "pose": "hook_point",
+          "backdrop": "hook_suv.jpg",
+          "mood": "amber",
+          "layout": "hero",
           "kicker": "CASE STUDY • 1999 → 2008",
           "headline": "A $2.3B Revenge\nTurnaround?",
           "narration": "In 1999, Tata almost sold its car unit to Ford. Nine years later, Tata bought Jaguar Land Rover for 2.3 billion dollars.",
@@ -34,6 +37,10 @@
             "type": "big_stat",
             "badge": "ALL-CASH DEAL • 2008",
             "value": "$2.3B",
+            "count_from": 0.0,
+            "count_to": 2.3,
+            "count_prefix": "$",
+            "count_suffix": "B",
             "label": "Tata Motors acquired JLR from Ford",
             "sub": "One of the boldest cross-border deals ever"
           }
@@ -41,6 +48,9 @@
         {
           "id": "intro",
           "pose": "explain",
+          "backdrop": "victory_studio.jpg",
+          "mood": "gold",
+          "layout": "hero",
           "kicker": "KOSHVYUH • HOST: KUBER",
           "headline": "Hi, I'm Kuber\nat Koshvyuh",
           "narration": "Hi, you're watching Koshvyuh, I'm Kuber, and today we'll discuss how Tata Motors pulled off the Jaguar Land Rover turnaround.",
@@ -55,6 +65,9 @@
         {
           "id": "context",
           "pose": "think",
+          "backdrop": "crash_2008.jpg",
+          "mood": "crimson",
+          "layout": "split_right",
           "kicker": "THE BACKSTORY",
           "headline": "Why Wall Street\nCalled It Crazy",
           "narration": "As the 2008 crisis hit, luxury sales crashed. Analysts warned JLR's losses would sink Tata.",
@@ -79,11 +92,17 @@
         {
           "id": "strategy",
           "pose": "explain",
+          "backdrop": "factory.jpg",
+          "mood": "cyan",
+          "layout": "split_left",
           "kicker": "THE PLAYBOOK",
           "headline": "3 Smart Moves\nTata Made",
           "narration": "Tata kept British engineering independent, funded new SUVs like the Evoque, and scaled sales across China and the US.",
           "visual": {
             "type": "steps",
+            "show_map_route": true,
+            "route_from": "INDIA",
+            "route_to": "UK",
             "items": [
               {
                 "num": "01",
@@ -106,12 +125,16 @@
         {
           "id": "data",
           "pose": "shocked",
+          "backdrop": "global_skyline.jpg",
+          "mood": "amber",
+          "layout": "focus_data",
           "kicker": "THE RESULT",
           "headline": "The Student Became\nthe Engine",
           "narration": "By FY24, JLR hit roughly 29 billion pounds in revenue—nearly seventy percent of Tata Motors' business.",
           "visual": {
             "type": "bars",
-            "unit": "",
+            "unit": "USD",
+            "hero_ratio": "~15×",
             "items": [
               {
                 "label": "JLR Purchase Price (2008)",
@@ -122,16 +145,19 @@
               {
                 "label": "JLR FY24 Annual Revenue",
                 "value": 36.0,
-                "display": "~£29B",
+                "display": "~$36B (£29B)",
                 "color": "primary"
               }
             ],
-            "note": "Deal price vs FY24 annual scale (USD equiv. chart)"
+            "note": "Both plotted in USD • FY24 ≈ £29B"
           }
         },
         {
           "id": "lesson",
           "pose": "explain",
+          "backdrop": "factory.jpg",
+          "mood": "emerald",
+          "layout": "split_right",
           "kicker": "INDIA + GLOBAL LESSON",
           "headline": "Buy Struggling Icons.\nScale With Patience.",
           "narration": "When Indian patience backs global brand equity, long-term turnarounds beat short-term hype.",
@@ -154,6 +180,9 @@
         {
           "id": "cta",
           "pose": "win",
+          "backdrop": "victory_studio.jpg",
+          "mood": "gold",
+          "layout": "hero",
           "kicker": "DAILY INDIA BUSINESS",
           "headline": "Decode India.\nThink Global.",
           "narration": "Follow Koshvyuh for sharp daily business stories connecting India and the world.",
@@ -181,6 +210,9 @@
         {
           "id": "hook",
           "pose": "hook_point",
+          "backdrop": "hook_suv.jpg",
+          "mood": "amber",
+          "layout": "hero",
           "kicker": "केस स्टडी • 1999 → 2008",
           "headline": "2.3 अरब डॉलर का\nऐतिहासिक दांव!",
           "narration": "1999 में टाटा कार डिवीजन फोर्ड को बेचने वाले थे। 9 साल बाद उन्होंने उसी फोर्ड से JLR को 2.3 बिलियन डॉलर में खरीद लिया।",
@@ -188,6 +220,10 @@
             "type": "big_stat",
             "badge": "ऑल-कैश डील • 2008",
             "value": "$2.3B",
+            "count_from": 0.0,
+            "count_to": 2.3,
+            "count_prefix": "$",
+            "count_suffix": "B",
             "label": "टाटा मोटर्स ने फोर्ड से JLR खरीदा",
             "sub": "दुनिया के सबसे साहसी बिज़नेस फैसलों में से एक"
           }
@@ -195,6 +231,9 @@
         {
           "id": "intro",
           "pose": "explain",
+          "backdrop": "victory_studio.jpg",
+          "mood": "gold",
+          "layout": "hero",
           "kicker": "कोषव्यूह • प्रस्तुतकर्ता: कुबेर",
           "headline": "मैं हूँ कुबेर,\nकोषव्यूह पर",
           "narration": "नमस्ते, आप देख रहे हैं कोषव्यूह, मैं हूँ कुबेर, और आज हम बात करेंगे कि टाटा मोटर्स ने Jaguar Land Rover को कैसे पलट दिया।",
@@ -209,6 +248,9 @@
         {
           "id": "context",
           "pose": "think",
+          "backdrop": "crash_2008.jpg",
+          "mood": "crimson",
+          "layout": "split_right",
           "kicker": "असली कहानी",
           "headline": "बाज़ार को यह पागलपन\nक्यों लगा था?",
           "narration": "2008 की मंदी में लग्ज़री बिक्री गिर गई थी। कई एक्सपर्ट्स ने कहा था कि JLR टाटा को डुबो देगा।",
@@ -233,11 +275,17 @@
         {
           "id": "strategy",
           "pose": "explain",
+          "backdrop": "factory.jpg",
+          "mood": "cyan",
+          "layout": "split_left",
           "kicker": "जीत की रणनीति",
           "headline": "टाटा के 3\nमास्टर स्ट्रोक",
           "narration": "टाटा ने ब्रिटिश टीम को आज़ाद रखा, Evoque जैसे नए मॉडल्स में निवेश किया और ग्लोबल बिक्री बढ़ाई।",
           "visual": {
             "type": "steps",
+            "show_map_route": true,
+            "route_from": "भारत",
+            "route_to": "यूके",
             "items": [
               {
                 "num": "01",
@@ -260,12 +308,16 @@
         {
           "id": "data",
           "pose": "shocked",
+          "backdrop": "global_skyline.jpg",
+          "mood": "amber",
+          "layout": "focus_data",
           "kicker": "नतीजा",
           "headline": "घाटे की कंपनी बनी\nग्रोथ इंजन",
           "narration": "वित्त वर्ष 24 में JLR की कमाई 29 बिलियन पाउंड पहुंची—टाटा मोटर्स के रेवेन्यू का लगभग सत्तर प्रतिशत।",
           "visual": {
             "type": "bars",
-            "unit": "",
+            "unit": "USD",
+            "hero_ratio": "~15×",
             "items": [
               {
                 "label": "JLR खरीद मूल्य (2008)",
@@ -276,16 +328,19 @@
               {
                 "label": "FY24 सालाना रेवेन्यू",
                 "value": 36.0,
-                "display": "~£29B",
+                "display": "~$36B (£29B)",
                 "color": "primary"
               }
             ],
-            "note": "खरीद मूल्य बनाम FY24 का ग्लोबल स्केल"
+            "note": "दोनों आंकड़े USD में • FY24 ≈ £29B"
           }
         },
         {
           "id": "lesson",
           "pose": "explain",
+          "backdrop": "factory.jpg",
+          "mood": "emerald",
+          "layout": "split_right",
           "kicker": "बिज़नेस सबक",
           "headline": "धैर्य + सही ब्रांड =\nलॉन्ग-टर्म वेल्थ",
           "narration": "धैर्य और सही ग्लोबल ब्रांड का मेल कठिन समय को भी बड़ा अवसर बना देता है।",
@@ -308,6 +363,9 @@
         {
           "id": "cta",
           "pose": "win",
+          "backdrop": "victory_studio.jpg",
+          "mood": "gold",
+          "layout": "hero",
           "kicker": "रोज़ नई केस स्टडी",
           "headline": "बिज़नेस को\nगहराई से समझें",
           "narration": "भारत और दुनिया के स्मार्ट बिज़नेस केस स्टडी के लिए कोषव्यूह हिंदी को फॉलो करें।",
@@ -334,6 +392,9 @@
         {
           "id": "hook",
           "pose": "hook_point",
+          "backdrop": "hook_suv.jpg",
+          "mood": "amber",
+          "layout": "hero",
           "kicker": "கேஸ் ஸ்டடி • 1999 → 2008",
           "headline": "2.3 பில்லியன் டாலர்\nவரலாற்றுத் திருப்பம்!",
           "narration": "1999-ல் டாடா தனது கார் பிரிவை ஃபோர்டுக்கு விற்க நினைத்தது. ஆனால் 9 ஆண்டுகளுக்குப் பிறகு, அதே ஃபோர்டிடமிருந்து Jaguar Land Rover-ஐ 2.3 பில்லியன் டாலருக்கு வாங்கியது.",
@@ -341,6 +402,10 @@
             "type": "big_stat",
             "badge": "ரொக்க ஒப்பந்தம் • 2008",
             "value": "$2.3B",
+            "count_from": 0.0,
+            "count_to": 2.3,
+            "count_prefix": "$",
+            "count_suffix": "B",
             "label": "ஃபோர்டிடமிருந்து JLR வாங்கிய டாடா",
             "sub": "உலக வணிக வரலாற்றின் துணிச்சலான முடிவு"
           }
@@ -348,6 +413,9 @@
         {
           "id": "intro",
           "pose": "explain",
+          "backdrop": "victory_studio.jpg",
+          "mood": "gold",
+          "layout": "hero",
           "kicker": "கோஷ்வியூஹ் • தொகுப்பாளர்: குபேர்",
           "headline": "நான் குபேர்,\nகோஷ்வியூஹ்",
           "narration": "வணக்கம், நீங்கள் பார்ப்பது கோஷ்வியூஹ், நான் குபேர், இன்று நாம் பார்க்கப்போவது டாடா மோட்டார்ஸ் Jaguar Land Rover நிறுவனத்தை எப்படி உயர்த்தியது என்பதைப் பற்றி.",
@@ -362,6 +430,9 @@
         {
           "id": "context",
           "pose": "think",
+          "backdrop": "crash_2008.jpg",
+          "mood": "crimson",
+          "layout": "split_right",
           "kicker": "பின்னணி",
           "headline": "உலகம் ஏன் இதை\nஆபத்து என்றது?",
           "narration": "2008 பொருளாதார மந்தநிலையில் ஆடம்பர கார் விற்பனை சரிந்தது. JLR நஷ்டம் டாடாவையும் பாதிக்கும் எனப் பலர் எச்சரித்தனர்.",
@@ -386,11 +457,17 @@
         {
           "id": "strategy",
           "pose": "explain",
+          "backdrop": "factory.jpg",
+          "mood": "cyan",
+          "layout": "split_left",
           "kicker": "வெற்றி உத்தி",
           "headline": "டாடாவின் 3\nமுக்கிய நகர்வுகள்",
           "narration": "தரத்தைக் குறைக்காமல், பிரிட்டிஷ் பொறியாளர்களுக்கு சுதந்திரம் அளித்து, புதிய மாடல்களில் முதலீடு செய்து, சீனா போன்ற உலகச் சந்தைகளில் விற்பனையை விரிவுபடுத்தியது.",
           "visual": {
             "type": "steps",
+            "show_map_route": true,
+            "route_from": "இந்தியா",
+            "route_to": "யுகே",
             "items": [
               {
                 "num": "01",
@@ -413,12 +490,16 @@
         {
           "id": "data",
           "pose": "shocked",
+          "backdrop": "global_skyline.jpg",
+          "mood": "amber",
+          "layout": "focus_data",
           "kicker": "முடிவு",
           "headline": "நஷ்ட நிறுவனம்\nவளர்ச்சி இயந்திரம் ஆனது",
           "narration": "FY24-ல் JLR ஆண்டு வருவாய் சுமார் 29 பில்லியன் பவுண்டாக உயர்ந்தது — டாடா மோட்டார்ஸின் மொத்த வருவாயில் சுமார் எழுபது சதவீதம்.",
           "visual": {
             "type": "bars",
-            "unit": "",
+            "unit": "USD",
+            "hero_ratio": "~15×",
             "items": [
               {
                 "label": "JLR வாங்கிய விலை (2008)",
@@ -429,16 +510,19 @@
               {
                 "label": "FY24 ஆண்டு வருவாய்",
                 "value": 36.0,
-                "display": "~£29B",
+                "display": "~$36B (£29B)",
                 "color": "primary"
               }
             ],
-            "note": "கொள்முதல் விலை vs FY24 ஆண்டு அளவு"
+            "note": "இரண்டும் USD-ல் • FY24 ≈ £29B"
           }
         },
         {
           "id": "lesson",
           "pose": "explain",
+          "backdrop": "factory.jpg",
+          "mood": "emerald",
+          "layout": "split_right",
           "kicker": "வணிகப் பாடம்",
           "headline": "பொறுமை + பிராண்ட்\n= நீண்டகால வெற்றி",
           "narration": "நீண்டகாலப் பொறுமையும் உலகத்தரமான பிராண்டும் இணையும்போது, நெருக்கடி காலமும் மிகப்பெரிய வாய்ப்பாக மாறும்.",
@@ -461,6 +545,9 @@
         {
           "id": "cta",
           "pose": "win",
+          "backdrop": "victory_studio.jpg",
+          "mood": "gold",
+          "layout": "hero",
           "kicker": "தினமும் ஒரு பாடம்",
           "headline": "வணிகத்தை\nதெளிவாக அறிவோம்",
           "narration": "இந்தியா மற்றும் உலக வணிக உத்திகளைத் தினமும் தெளிவாகத் தெரிந்துகொள்ள கோஷ்வியூஹ் தமிழை இப்போதே ஃபாலோ செய்யுங்கள்.",

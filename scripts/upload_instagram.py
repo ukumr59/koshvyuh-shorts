@@ -13,6 +13,8 @@ from pathlib import Path
 
 import requests
 
+from seo_optimizer import optimize_instagram_caption
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config" / "channels.json"
 GRAPH_VERSION = "v21.0"
@@ -37,7 +39,7 @@ def upload_reel(episode_path: Path, lang: str, video_url: str) -> dict:
 
     episode = json.loads(episode_path.read_text(encoding="utf-8"))
     ep_lang = episode["languages"][lang]
-    caption = ep_lang["description"].strip()[:2200]
+    caption = optimize_instagram_caption(ep_lang, lang, cfg)
 
     base = f"https://graph.facebook.com/{GRAPH_VERSION}"
 

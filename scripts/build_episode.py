@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG_DIR = ROOT / "config"
 RENDERER_PUBLIC = ROOT / "renderer" / "public"
 POSE_SRC_DIR = ROOT / "assets" / "character" / "poses"
+BACKDROPS_SRC_DIR = ROOT / "assets" / "backdrops"
 PAUSE_BETWEEN_SCENES_SEC = 0.20
 FPS = 30
 
@@ -299,52 +300,133 @@ def generate_sfx_bed(
     out_wav: Path,
     sr: int = 44100,
 ) -> None:
-    """Create a 100% original, copyright-free subtle ambient pad + soft chime on scene cuts."""
+    """Create a 100% original, copyright-free cinematic fintech documentary soundtrack.
+
+    Includes: warm dark pad, 96 BPM muted sub-bass pulse, ticking precision accent,
+    sub-bass booms on hook/intro/data reveals, filtered noise whooshes on every cut,
+    rising tension swell before the biggest reveal, and crisp UI chimes.
+    """
     n_samples = int(total_dur * sr) + sr
-    buf = [0.0] * n_samples
+    t = np.arange(n_samples, dtype=np.float32) / float(sr)
+    buf = np.zeros(n_samples, dtype=np.float32)
 
-    freqs = (73.42, 110.0, 185.0)
-    for i in range(n_samples):
-        t = i / sr
-        env = min(1.0, t / 0.8) * min(1.0, max(0.0, (total_dur - t) / 1.0))
-        mod = 0.82 + 0.18 * math.sin(2.0 * math.pi * 0.22 * t)
-        val = (
-            math.sin(2.0 * math.pi * freqs[0] * t) * 0.45
-            + math.sin(2.0 * math.pi * freqs[1] * t) * 0.30
-            + math.sin(2.0 * math.pi * freqs[2] * t) * 0.10
-        )
-        buf[i] = val * 0.032 * env * mod
+    # 1. Master fade in/out envelope
+    env = np.clip(t / 0.6, 0.0, 1.0) * np.clip((total_dur - t) / 1.1, 0.0, 1.0)
 
-    for s_time in scene_starts[1:]:
-        idx0 = int(s_time * sr)
-        ping_len = int(0.32 * sr)
-        for j in range(ping_len):
-            k = idx0 + j
-            if k >= n_samples:
-                break
-            tj = j / sr
-            decay = math.exp(-tj * 11.0)
-            attack = min(1.0, tj / 0.008)
-            chime = (
-                math.sin(2.0 * math.pi * 587.33 * tj) * 0.65
-                + math.sin(2.0 * math.pi * 880.0 * tj) * 0.35
-            )
-            buf[k] += chime * 0.095 * decay * attack
+    # 2. Dark analog-style documentary drone pad (D2 - A2 - F3 subtle tension)
+    lfo = 0.80 + 0.20 * np.sin(2.0 * np.pi * 0.14 * t)
+    pad = (
+        np.sin(2.0 * np.pi * 73.42 * t) * 0.42
+        + np.sin(2.0 * np.pi * 110.00 * t) * 0.26
+        + np.sin(2.0 * np.pi * 146.83 * t) * 0.14
+        + np.sin(2.0 * np.pi * 174.61 * t + 0.3 * np.sin(2.0 * np.pi * 0.22 * t)) * 0.10
+    )
+    buf += pad * 0.075 * env * lfo
 
-    intro_len = int(0.18 * sr)
-    for j in range(intro_len):
-        tj = j / sr
-        buf[j] += math.sin(2.0 * math.pi * 440.0 * tj) * math.exp(-tj * 18.0) * 0.08
+    # 3. 96 BPM muted documentary heartbeat sub-bass pulse (every 0.625s)
+    beat_sec = 60.0 / 96.0
+    beat_idx = 0
+    while beat_idx * beat_sec < total_dur:
+        b0 = int(beat_idx * beat_sec * sr)
+        blen = min(int(0.24 * sr), n_samples - b0)
+        if blen > 0:
+            tb = np.arange(blen, dtype=np.float32) / float(sr)
+            pitch_env = 46.0 + 42.0 * np.exp(-tb * 28.0)
+            phase = 2.0 * np.pi * np.cumsum(pitch_env) / float(sr)
+            amp = np.exp(-tb * 14.0) * np.clip(tb / 0.006, 0.0, 1.0)
+            accent = 1.0 if beat_idx % 2 == 0 else 0.62
+            buf[b0 : b0 + blen] += np.sin(phase) * 0.115 * amp * accent
+        # Subtle crisp clock-tick on off-beats (Vox / Think School momentum)
+        t0 = b0 + int(beat_sec * 0.5 * sr)
+        tlen = min(int(0.032 * sr), n_samples - t0)
+        if tlen > 0 and beat_idx >= 1:
+            tt = np.arange(tlen, dtype=np.float32) / float(sr)
+            tick = np.sin(2.0 * np.pi * 2400.0 * tt) * np.exp(-tt * 150.0)
+            buf[t0 : t0 + tlen] += tick * 0.022
+        beat_idx += 1
 
+    # 4. Deterministic white noise generator for smooth whoosh transitions
+    rng = np.random.default_rng(42)
+
+    def add_boom(at_sec: float, gain: float = 0.34) -> None:
+        idx0 = max(0, int(at_sec * sr))
+        blen = min(int(0.95 * sr), n_samples - idx0)
+        if blen <= 0:
+            return
+        tb = np.arange(blen, dtype=np.float32) / float(sr)
+        freq = 36.0 + 95.0 * np.exp(-tb * 9.5)
+        phase = 2.0 * np.pi * np.cumsum(freq) / float(sr)
+        boom = np.sin(phase) * np.exp(-tb * 3.8) * np.clip(tb / 0.008, 0.0, 1.0)
+        buf[idx0 : idx0 + blen] += boom * gain
+
+    def add_whoosh(at_sec: float, gain: float = 0.16) -> None:
+        idx0 = max(0, int((at_sec - 0.18) * sr))
+        wlen = min(int(0.46 * sr), n_samples - idx0)
+        if wlen <= 0:
+            return
+        tw = np.arange(wlen, dtype=np.float32) / float(sr)
+        noise = rng.standard_normal(wlen).astype(np.float32)
+        # Moving-average smoothing with bell envelope for warm cinematic air sweep
+        kernel = np.ones(18, dtype=np.float32) / 18.0
+        soft = np.convolve(noise, kernel, mode="same")
+        w_env = np.sin(np.pi * np.clip(tw / 0.46, 0.0, 1.0)) ** 2
+        buf[idx0 : idx0 + wlen] += soft * w_env * gain
+
+    def add_riser(end_sec: float, dur_sec: float = 1.4, gain: float = 0.14) -> None:
+        idx0 = max(0, int((end_sec - dur_sec) * sr))
+        rlen = min(int(dur_sec * sr), n_samples - idx0)
+        if rlen <= 0:
+            return
+        tr = np.arange(rlen, dtype=np.float32) / float(sr)
+        u = tr / max(0.01, dur_sec)
+        freq = 160.0 + 520.0 * (u ** 2)
+        phase = 2.0 * np.pi * np.cumsum(freq) / float(sr)
+        buf[idx0 : idx0 + rlen] += np.sin(phase) * (u ** 2.2) * gain * 0.55
+        noise = np.convolve(rng.standard_normal(rlen).astype(np.float32), np.ones(12) / 12.0, mode="same")
+        buf[idx0 : idx0 + rlen] += noise * (u ** 2.6) * gain * 0.45
+
+    def add_chime(at_sec: float, gain: float = 0.085) -> None:
+        idx0 = max(0, int(at_sec * sr))
+        clen = min(int(0.42 * sr), n_samples - idx0)
+        if clen <= 0:
+            return
+        tc = np.arange(clen, dtype=np.float32) / float(sr)
+        chime = (
+            np.sin(2.0 * np.pi * 587.33 * tc) * 0.62
+            + np.sin(2.0 * np.pi * 880.0 * tc) * 0.38
+        ) * np.exp(-tc * 9.5) * np.clip(tc / 0.006, 0.0, 1.0)
+        buf[idx0 : idx0 + clen] += chime * gain
+
+    # Hook impact boom
+    add_boom(0.02, gain=0.36)
+    add_chime(0.05, gain=0.065)
+
+    # Transitions & tension architecture across scenes
+    for s_idx, s_time in enumerate(scene_starts[1:], start=1):
+        add_whoosh(s_time, gain=0.18)
+        if s_idx == 1:
+            # Intro logo reveal warmth
+            add_boom(s_time, gain=0.20)
+            add_chime(s_time + 0.04, gain=0.09)
+        elif s_idx == len(scene_starts) - 3:
+            # Data/twist reveal: dramatic riser + heavy bass impact!
+            add_riser(s_time, dur_sec=1.35, gain=0.15)
+            add_boom(s_time, gain=0.34)
+        else:
+            add_chime(s_time + 0.03, gain=0.07)
+
+    # Soft final resolve chord
+    if len(scene_starts) >= 1:
+        end_t = scene_starts[-1]
+        add_chime(end_t + 0.05, gain=0.09)
+
+    buf = np.clip(buf * 0.85, -0.96, 0.96)
+    pcm16 = (buf * 32767.0).astype(np.int16)
     with wave.open(str(out_wav), "wb") as wf:
         wf.setnchannels(1)
         wf.setsampwidth(2)
         wf.setframerate(sr)
-        frames = bytearray()
-        for sample in buf:
-            clamped = max(-0.98, min(0.98, sample))
-            frames.extend(struct.pack("<h", int(clamped * 32767)))
-        wf.writeframes(bytes(frames))
+        wf.writeframes(pcm16.tobytes())
 
 
 def make_silence_wav(path: Path, dur_sec: float) -> None:
@@ -506,6 +588,9 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
                 "headline": scene["headline"],
                 "narration": scene["narration"],
                 "visual": scene["visual"],
+                "backdrop": scene.get("backdrop"),
+                "mood": scene.get("mood"),
+                "layout": scene.get("layout"),
                 "startSec": round(cursor_sec, 3),
                 "endSec": round(scene_end, 3),
                 "words": shifted_words,
@@ -575,8 +660,9 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
             "-i",
             str(bed_wav),
             "-filter_complex",
-            f"[0:a]{vocal_fx}[vfx];"
-            f"[vfx][1:a]amix=inputs=2:duration=first:dropout_transition=0:weights='1 0.85'[mix];"
+            f"[0:a]{vocal_fx},asplit=2[vfx][vsc];"
+            f"[1:a][vsc]sidechaincompress=threshold=0.025:ratio=5:attack=18:release=260:makeup=1[bed];"
+            f"[vfx][bed]amix=inputs=2:duration=first:dropout_transition=0:weights='1 0.92'[mix];"
             f"[mix]loudnorm=I={target_lufs}:TP={true_peak}:LRA=7[out]",
             "-map",
             "[out]",
@@ -601,6 +687,12 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
     for png in POSE_SRC_DIR.glob("*.png"):
         shutil.copy2(png, char_public_dir / png.name)
 
+    if BACKDROPS_SRC_DIR.exists():
+        bd_public_dir = RENDERER_PUBLIC / "backdrops"
+        bd_public_dir.mkdir(parents=True, exist_ok=True)
+        for img in BACKDROPS_SRC_DIR.glob("*.jpg"):
+            shutil.copy2(img, bd_public_dir / img.name)
+
     unique_voices = sorted(set(voices_seen))
     manifest = {
         "episodeId": episode["id"],
@@ -616,6 +708,8 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
         "channel": {
             "code": ch["code"],
             "label": ch["label"],
+            "brand_display": ch.get("brand_display", "KoshVyuh"),
+            "category_label": ch.get("category_label", episode["category"].upper()),
             "handle": ch["handle"],
             "language_name": ch["language_name"],
             "font_family": ch["font_family"],

@@ -23,6 +23,8 @@
     "en": {
       "code": "en",
       "label": "KoshVyuh",
+      "brand_display": "KoshVyuh",
+      "category_label": "CASE STUDY",
       "handle": "@KoshVyuhGlobal",
       "youtube_channel_id": "UComMriddG93XK6Aet4HXQVg",
       "language_name": "English",
@@ -53,6 +55,8 @@
     "hi": {
       "code": "hi",
       "label": "KoshVyuh (कोषव्यूह)",
+      "brand_display": "कोषव्यूह",
+      "category_label": "बिज़नेस केस स्टडी",
       "handle": "@KoshvyuhHindi",
       "youtube_channel_id": "UCqJXb87idjpGmIE2iXswGUQ",
       "language_name": "Hindi",
@@ -83,6 +87,8 @@
     "ta": {
       "code": "ta",
       "label": "கோஷ்வியூஹ் (Koshvyuh Tamil)",
+      "brand_display": "கோஷ்வியூஹ்",
+      "category_label": "வணிக ஆய்வு",
       "handle": "@KoshvyuhTamil",
       "youtube_channel_id": "UC6uyvnw7RU973kHY-Fj5YNg",
       "language_name": "Tamil",

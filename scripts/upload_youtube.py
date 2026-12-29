@@ -16,6 +16,8 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
+from seo_optimizer import optimize_youtube_metadata
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config" / "channels.json"
 
@@ -59,16 +61,7 @@ def upload_short(episode_path: Path, lang: str, video_path: Path, privacy: str =
     episode = json.loads(episode_path.read_text(encoding="utf-8"))
     ep_lang = episode["languages"][lang]
     dur_sec = _probe_duration_sec(video_path)
-    is_short = dur_sec <= 180.0
-
-    title = ep_lang["title"].strip()
-    if is_short and "#shorts" not in title.lower() and len(title) <= 91:
-        title = f"{title} #Shorts"
-    title = title[:100]
-
-    description = ep_lang["description"].strip()
-    if is_short and "#Shorts" not in description and "#shorts" not in description:
-        description = f"{description}\n\n#Shorts"
+    title, description, tags = optimize_youtube_metadata(ep_lang, lang, cfg, dur_sec)
 
     creds = Credentials(
         token=None,
@@ -99,7 +92,7 @@ def upload_short(episode_path: Path, lang: str, video_path: Path, privacy: str =
         "snippet": {
             "title": title,
             "description": description,
-            "tags": ep_lang.get("tags", [])[:15],
+            "tags": tags,
             "categoryId": cfg.get("youtube_category_id", "27"),
             "defaultLanguage": lang,
             "defaultAudioLanguage": lang,

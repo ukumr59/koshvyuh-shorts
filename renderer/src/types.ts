@@ -29,6 +29,10 @@ export type SceneVisual =
       value: string;
       label: string;
       sub?: string;
+      count_from?: number;
+      count_to?: number;
+      count_prefix?: string;
+      count_suffix?: string;
     }
   | {
       type: "timeline";
@@ -37,12 +41,16 @@ export type SceneVisual =
   | {
       type: "steps";
       items: StepItem[];
+      show_map_route?: boolean;
+      route_from?: string;
+      route_to?: string;
     }
   | {
       type: "bars";
       unit?: string;
       items: BarItem[];
       note?: string;
+      hero_ratio?: string;
     }
   | {
       type: "comparison";
@@ -64,6 +72,9 @@ export interface RenderedScene {
   headline: string;
   narration: string;
   visual: SceneVisual;
+  backdrop?: string;
+  mood?: "amber" | "emerald" | "crimson" | "cyan" | "gold";
+  layout?: "hero" | "split_left" | "split_right" | "focus_data";
   startSec: number;
   endSec: number;
   words: WordTiming[];
@@ -72,6 +83,8 @@ export interface RenderedScene {
 export interface ChannelTheme {
   code: "en" | "hi" | "ta";
   label: string;
+  brand_display?: string;
+  category_label?: string;
   handle: string;
   language_name: string;
   font_family: string;

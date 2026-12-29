@@ -9,6 +9,23 @@ interface Props {
   chunkSize?: number;
 }
 
+/** Break captions on punctuation & phrase boundaries so chunks never look sliced awkwardly. */
+function buildPhraseChunks(words: WordTiming[], maxWords: number): WordTiming[][] {
+  const chunks: WordTiming[][] = [];
+  let cur: WordTiming[] = [];
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    cur.push(w);
+    const endsSentence = /[.?!।—,:;]$/.test(w.word);
+    if (cur.length >= maxWords || (endsSentence && cur.length >= 2)) {
+      chunks.push(cur);
+      cur = [];
+    }
+  }
+  if (cur.length) chunks.push(cur);
+  return chunks;
+}
+
 export const Captions: React.FC<Props> = ({ words, theme, fontFamily, chunkSize = 4 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -18,7 +35,6 @@ export const Captions: React.FC<Props> = ({ words, theme, fontFamily, chunkSize 
 
   let activeIndex = words.findIndex((w) => t >= w.startSec - 0.05 && t <= w.endSec + 0.12);
   if (activeIndex === -1) {
-    // Keep last spoken word highlighted briefly inside a pause
     for (let i = words.length - 1; i >= 0; i--) {
       if (t >= words[i].startSec) {
         activeIndex = i;
@@ -28,8 +44,20 @@ export const Captions: React.FC<Props> = ({ words, theme, fontFamily, chunkSize 
   }
   if (activeIndex === -1) activeIndex = 0;
 
-  const chunkStart = Math.floor(activeIndex / chunkSize) * chunkSize;
-  const chunk = words.slice(chunkStart, chunkStart + chunkSize);
+  const chunks = buildPhraseChunks(words, chunkSize);
+  let cursor = 0;
+  let chunk = chunks[0];
+  let chunkStart = 0;
+  for (const c of chunks) {
+    if (activeIndex >= cursor && activeIndex < cursor + c.length) {
+      chunk = c;
+      chunkStart = cursor;
+      break;
+    }
+    cursor += c.length;
+  }
+
+  const fontSizeBase = theme.code === "ta" ? 36 : theme.code === "hi" ? 44 : 48;
 
   return (
     <div
@@ -38,12 +66,8 @@ export const Captions: React.FC<Props> = ({ words, theme, fontFamily, chunkSize 
         justifyContent: "center",
         alignItems: "center",
         flexWrap: "wrap",
-        gap: "10px 12px",
-        padding: "16px 26px",
-        borderRadius: 24,
-        background: "rgba(5, 12, 16, 0.80)",
-        border: "1px solid rgba(255, 255, 255, 0.12)",
-        boxShadow: "0 14px 34px rgba(0, 0, 0, 0.48)",
+        gap: "8px 14px",
+        padding: "6px 14px",
         maxWidth: "100%",
       }}
     >
@@ -56,15 +80,19 @@ export const Captions: React.FC<Props> = ({ words, theme, fontFamily, chunkSize 
             key={globalIdx}
             style={{
               fontFamily,
-              fontSize: isActive ? 40 : 35,
+              fontSize: isActive ? fontSizeBase + 6 : fontSizeBase,
               fontWeight: 800,
-              lineHeight: 1.25,
-              padding: isActive ? "3px 14px" : "3px 4px",
-              borderRadius: 12,
+              lineHeight: 1.22,
+              padding: isActive ? "2px 12px" : "2px 2px",
+              borderRadius: 10,
               background: isActive ? theme.accent_primary : "transparent",
-              color: isActive ? "#071316" : isPast ? "#FFFFFF" : "rgba(255, 255, 255, 0.65)",
-              transition: "none",
-              textShadow: isActive ? "none" : "0 2px 10px rgba(0,0,0,0.6)",
+              color: isActive ? "#071115" : isPast ? "#FFFFFF" : "rgba(255, 255, 255, 0.72)",
+              transform: isActive ? "scale(1.06)" : "scale(1)",
+              WebkitTextStroke: isActive ? "0px transparent" : "3px rgba(4, 8, 12, 0.85)",
+              paintOrder: "stroke fill",
+              textShadow: isActive
+                ? `0 6px 24px ${theme.accent_primary}88`
+                : "0 4px 16px rgba(0, 0, 0, 0.92), 0 0 8px rgba(0,0,0,0.8)",
             }}
           >
             {w.word}
