@@ -1,6 +1,6 @@
 import React from "react";
 import { Composition } from "remotion";
-import { FinSutraShort } from "./FinSutraShort";
+import { KoshvyuhShort } from "./KoshvyuhShort";
 import type { EpisodeManifest } from "./types";
 
 const defaultManifest: EpisodeManifest = {
@@ -13,15 +13,15 @@ const defaultManifest: EpisodeManifest = {
   audioFile: "",
   channel: {
     code: "en",
-    label: "FinSutra Global",
-    handle: "@FinSutraGlobal",
+    label: "Koshvyuh Global",
+    handle: "@KoshvyuhGlobal",
     language_name: "English",
     font_family: "Plus Jakarta Sans",
     accent_primary: "#F59E0B",
     accent_secondary: "#10B981",
     bg_glow: "#0D3B32",
     disclaimer: "Educational breakdown • Not financial advice",
-    cta_badge: "FOLLOW @FinSutraGlobal",
+    cta_badge: "FOLLOW @KoshvyuhGlobal",
   },
   scenes: [
     {
@@ -93,8 +93,8 @@ const defaultManifest: EpisodeManifest = {
 export const RemotionRoot: React.FC = () => {
   return (
     <Composition
-      id="FinSutraShort"
-      component={FinSutraShort}
+      id="KoshvyuhShort"
+      component={KoshvyuhShort}
       width={1080}
       height={1920}
       fps={30}

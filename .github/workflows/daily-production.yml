@@ -1,4 +1,4 @@
-name: FinSutra Daily Production (EN / HI / TA)
+name: Koshvyuh Daily Production (EN / HI / TA)
 
 on:
   schedule:
@@ -30,7 +30,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: finsutra-daily-production
+  group: koshvyuh-daily-production
   cancel-in-progress: false
 
 jobs:
@@ -111,8 +111,8 @@ jobs:
           python -u scripts/build_episode.py --episode "$ep_path" --lang "$lang" --out-dir "$work_dir"
 
           raw_mp4="output/raw-${ep_id}-${lang}.mp4"
-          out_mp4="output/finsutra-${ep_id}-${lang}.mp4"
-          (cd renderer && npx remotion render src/index.ts FinSutraShort "../${raw_mp4}" \
+          out_mp4="output/koshvyuh-${ep_id}-${lang}.mp4"
+          (cd renderer && npx remotion render src/index.ts KoshvyuhShort "../${raw_mp4}" \
             --props="../${work_dir}/manifest.json" \
             --codec=h264 --pixel-format=yuv420p --crf=19 --concurrency=2)
 
@@ -127,12 +127,12 @@ jobs:
             --episode "$ep_path" \
             --lang "$lang" \
             --video "$out_mp4" \
-            --report "output/finsutra-${ep_id}-${lang}.qa.json"
+            --report "output/koshvyuh-${ep_id}-${lang}.qa.json"
       - name: Upload rendered artifact for [${{ matrix.lang }}]
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: finsutra-${{ matrix.lang }}-${{ github.run_id }}
+          name: koshvyuh-${{ matrix.lang }}-${{ github.run_id }}
           path: |
             output/*.mp4
             output/*.qa.json
@@ -167,7 +167,7 @@ jobs:
       - name: Download all 3 language artifacts
         uses: actions/download-artifact@v4
         with:
-          pattern: finsutra-*-${{ github.run_id }}
+          pattern: koshvyuh-*-${{ github.run_id }}
           merge-multiple: true
           path: output
       - name: Create GitHub Release (provides public HTTPS URL for Instagram Graph API)
@@ -178,7 +178,7 @@ jobs:
           set -euo pipefail
           TAG="ep-${{ needs.select.outputs.episode_id }}-${{ github.run_id }}"
           gh release create "$TAG" output/*.mp4 output/*.qa.json \
-            --title "FinSutra ${{ needs.select.outputs.episode_id }} (run ${{ github.run_id }})" \
+            --title "Koshvyuh ${{ needs.select.outputs.episode_id }} (run ${{ github.run_id }})" \
             --notes "Monetization-safe 9:16 Shorts & Reels (EN / HI / TA). All QA checks PASS."
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
       - name: Publish to YouTube Shorts & Instagram Reels (per-language isolated channels)
@@ -190,7 +190,7 @@ jobs:
           ep_id="${{ needs.select.outputs.episode_id }}"
           ep_path="${{ needs.select.outputs.episode_path }}"
           for lang in en hi ta; do
-            filename="finsutra-${ep_id}-${lang}.mp4"
+            filename="koshvyuh-${ep_id}-${lang}.mp4"
             mp4="output/${filename}"
             public_url="https://github.com/${REPO}/releases/download/${TAG}/${filename}"
             echo "=== PUBLISHING [$lang] YOUTUBE ==="

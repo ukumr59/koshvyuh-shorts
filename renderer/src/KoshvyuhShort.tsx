@@ -14,7 +14,7 @@ import { Mascot } from "./components/Mascot";
 import { SceneVisualCard } from "./components/SceneVisuals";
 import type { EpisodeManifest } from "./types";
 
-export const FinSutraShort: React.FC<EpisodeManifest> = (props) => {
+export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = frame / fps;
@@ -134,7 +134,7 @@ export const FinSutraShort: React.FC<EpisodeManifest> = (props) => {
             }}
           />
           <span style={{ fontSize: 24, fontWeight: 800, color: "#FFFFFF", letterSpacing: 0.4 }}>
-            FinSutra
+            Koshvyuh
           </span>
           <span
             style={{
@@ -223,7 +223,7 @@ export const FinSutraShort: React.FC<EpisodeManifest> = (props) => {
         />
       </div>
 
-      {/* Word-by-Word Kinetic Subtitles (Cleanly between card and Sutra, above Shorts/Reels UI!) */}
+      {/* Word-by-Word Kinetic Subtitles (Cleanly between card and Kuber, above Shorts/Reels UI!) */}
       <div
         style={{
           position: "absolute",
@@ -264,7 +264,7 @@ export const FinSutraShort: React.FC<EpisodeManifest> = (props) => {
         </div>
       )}
 
-      {/* Recurring Recognizable Character (Sutra) */}
+      {/* Recurring Recognizable Character (Kuber) */}
       <Mascot
         pose={scene.pose}
         sceneStartFrame={sceneStartFrame}

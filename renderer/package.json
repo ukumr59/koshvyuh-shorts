@@ -1,12 +1,12 @@
 {
-  "name": "finsutra-renderer",
+  "name": "koshvyuh-renderer",
   "version": "1.0.0",
   "private": true,
-  "description": "Broadcast-crisp 9:16 motion graphics renderer for FinSutra Shorts & Reels (EN / HI / TA)",
+  "description": "Broadcast-crisp 9:16 motion graphics renderer for Koshvyuh Shorts & Reels (EN / HI / TA)",
   "scripts": {
     "build": "remotion bundle src/index.ts",
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts FinSutraShort"
+    "render": "remotion render src/index.ts KoshvyuhShort"
   },
   "dependencies": {
     "@remotion/cli": "4.0.242",

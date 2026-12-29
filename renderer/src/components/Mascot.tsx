@@ -47,7 +47,7 @@ export const Mascot: React.FC<Props> = ({ pose, sceneStartFrame, words, glowColo
         justifyContent: "center",
       }}
     >
-      {/* Subtle studio rim glow behind Sutra */}
+      {/* Subtle studio rim glow behind Kuber */}
       <div
         style={{
           position: "absolute",

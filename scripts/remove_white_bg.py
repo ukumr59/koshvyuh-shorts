@@ -1,4 +1,4 @@
-"""Border flood-fill background remover for Sutra mascot poses.
+"""Border flood-fill background remover for Kuber mascot poses.
 
 Preserves internal whites (eyes, teeth, ivory collar shirt) 100% opaque by
 flood-filling strictly from the image borders, then feathering only a 1-2px

@@ -1,4 +1,4 @@
-# FinSutra Shorts & Reels Automation (`EN` / `HI` / `TA`)
+# Koshvyuh Shorts & Reels Automation (`EN` / `HI` / `TA`)
 
 Automated, **monetization-safe**, **$0-TTS** daily video pipeline producing crisp **1080×1920 @ 30fps** vertical finance & India business case studies featuring **Sutra** — a consistent, recognizable recurring mascot — for dedicated **English, Hindi, and Tamil** channels on **YouTube Shorts** and **Instagram Reels**.
 
@@ -37,9 +37,9 @@ Add these under **Settings → Secrets and variables → Actions**:
 | --- | --- |
 | `YT_CLIENT_ID` | Google Cloud OAuth Client ID (YouTube Data API v3 enabled) |
 | `YT_CLIENT_SECRET` | Google Cloud OAuth Client Secret |
-| `YT_REFRESH_TOKEN_EN` | OAuth refresh token for **FinSutra Global** YouTube channel |
-| `YT_REFRESH_TOKEN_HI` | OAuth refresh token for **FinSutra Hindi** YouTube channel |
-| `YT_REFRESH_TOKEN_TA` | OAuth refresh token for **FinSutra Tamil** YouTube channel |
+| `YT_REFRESH_TOKEN_EN` | OAuth refresh token for **Koshvyuh Global** YouTube channel |
+| `YT_REFRESH_TOKEN_HI` | OAuth refresh token for **Koshvyuh Hindi** YouTube channel |
+| `YT_REFRESH_TOKEN_TA` | OAuth refresh token for **Koshvyuh Tamil** YouTube channel |
 | `IG_USER_ID_EN` | Instagram Business/Creator User ID (English account) |
 | `IG_USER_ID_HI` | Instagram Business/Creator User ID (Hindi account) |
 | `IG_USER_ID_TA` | Instagram Business/Creator User ID (Tamil account) |
@@ -53,7 +53,7 @@ Add these under **Settings → Secrets and variables → Actions**:
 
 ## Preview First (`publish=false`)
 
-1. Go to **Actions → FinSutra Daily Production (EN / HI / TA) → Run workflow**.
+1. Go to **Actions → Koshvyuh Daily Production (EN / HI / TA) → Run workflow**.
 2. Leave `publish` set to **`false`**.
 3. Download the generated MP4s and QA reports from the workflow artifacts or GitHub Release.
 4. Once satisfied with quality and voices, add your channel secrets — the daily `08:30 UTC (2:00 PM IST)` cron automatically produces, QA-checks, and publishes to all 6 channels.

@@ -9,8 +9,8 @@
   "languages": {
     "en": {
       "title": "How Zerodha Built a Profit Machine With $0 in Ad Spend",
-      "description": "Most startups raise millions in VC cash and burn it on ads. Zerodha took zero VC funding, priced brokerage simply, and educated users into loyal customers.\n\nEducational only—not financial advice.\n\n#Zerodha #Bootstrap #StartupIndia #BusinessCaseStudy #FinSutra",
-      "tags": ["Zerodha case study", "Nithin Kamath", "bootstrapped startup India", "business strategy", "FinSutra"],
+      "description": "Most startups raise millions in VC cash and burn it on ads. Zerodha took zero VC funding, priced brokerage simply, and educated users into loyal customers.\n\nEducational only—not financial advice.\n\n#Zerodha #Bootstrap #StartupIndia #BusinessCaseStudy #Koshvyuh",
+      "tags": ["Zerodha case study", "Nithin Kamath", "bootstrapped startup India", "business strategy", "Koshvyuh"],
       "pinned_comment": "What product have you recommended purely because it didn't annoy you with spam?",
       "scenes": [
         {
@@ -76,7 +76,7 @@
           "pose": "win",
           "kicker": "DAILY CASE STUDIES",
           "headline": "Build Value First.\nRevenue Follows.",
-          "narration": "Follow FinSutra for honest, high-signal business breakdowns across India and global markets.",
+          "narration": "Follow Koshvyuh for honest, high-signal business breakdowns across India and global markets.",
           "visual": {
             "type": "cta_card",
             "title": "Zero-Hype Business Strategy",
@@ -87,8 +87,8 @@
     },
     "hi": {
       "title": "बिना एक रुपया विज्ञापन पर खर्च किए Zerodha कैसे बना प्रॉफिट मशीन?",
-      "description": "जहां बाकी स्टार्टअप्स करोड़ों की फंडिंग विज्ञापनों में फूंक देते हैं, वहीं Zerodha ने बिना VC फंडिंग और बिना पेड ऐड के विश्वास से बड़ा बिज़नेस खड़ा किया।\n\nकेवल शिक्षा के लिए — वित्तीय सलाह नहीं।\n\n#Zerodha #StartupHindi #Bootstrap #BusinessHindi #FinSutraHindi",
-      "tags": ["Zerodha case study Hindi", "Nithin Kamath", "startup India Hindi", "FinSutra Hindi"],
+      "description": "जहां बाकी स्टार्टअप्स करोड़ों की फंडिंग विज्ञापनों में फूंक देते हैं, वहीं Zerodha ने बिना VC फंडिंग और बिना पेड ऐड के विश्वास से बड़ा बिज़नेस खड़ा किया।\n\nकेवल शिक्षा के लिए — वित्तीय सलाह नहीं।\n\n#Zerodha #StartupHindi #Bootstrap #BusinessHindi #KoshvyuhHindi",
+      "tags": ["Zerodha case study Hindi", "Nithin Kamath", "startup India Hindi", "Koshvyuh Hindi"],
       "pinned_comment": "आपको सबसे ज़्यादा किस चीज़ ने प्रभावित किया — बिना VC या बिना Ads?",
       "scenes": [
         {
@@ -154,7 +154,7 @@
           "pose": "win",
           "kicker": "रोज़ नया ज्ञान",
           "headline": "पहले वैल्यू दें,\nग्रोथ खुद आएगी",
-          "narration": "ऐसी ही असली बिज़नेस कहानियां रोज़ देखने के लिए फिनसूत्र हिंदी को फॉलो करें।",
+          "narration": "ऐसी ही असली बिज़नेस कहानियां रोज़ देखने के लिए कोषव्यूह हिंदी को फॉलो करें।",
           "visual": {
             "type": "cta_card",
             "title": "हर दिन असली बिज़नेस लॉजिक",
@@ -165,8 +165,8 @@
     },
     "ta": {
       "title": "விளம்பரத்திற்கு ₹0 செலவில் Zerodha லாப இயந்திரமாக மாறியது எப்படி?",
-      "description": "பல ஸ்டார்ட்அப்கள் முதலீட்டை விளம்பரங்களில் செலவிடும்போது, Zerodha VC முதலீடு இல்லாமலும் விளம்பரம் இல்லாமலும் நம்பிக்கையால் வளர்ந்தது.\n\nகல்வி நோக்கத்திற்காக மட்டுமே — நிதி ஆலோசனை அல்ல.\n\n#Zerodha #StartupTamil #BusinessTamil #Bootstrap #FinSutraTamil",
-      "tags": ["Zerodha case study Tamil", "Nithin Kamath Tamil", "business Tamil", "FinSutra Tamil"],
+      "description": "பல ஸ்டார்ட்அப்கள் முதலீட்டை விளம்பரங்களில் செலவிடும்போது, Zerodha VC முதலீடு இல்லாமலும் விளம்பரம் இல்லாமலும் நம்பிக்கையால் வளர்ந்தது.\n\nகல்வி நோக்கத்திற்காக மட்டுமே — நிதி ஆலோசனை அல்ல.\n\n#Zerodha #StartupTamil #BusinessTamil #Bootstrap #KoshvyuhTamil",
+      "tags": ["Zerodha case study Tamil", "Nithin Kamath Tamil", "business Tamil", "Koshvyuh Tamil"],
       "pinned_comment": "விளம்பரம் இல்லாமல் நம்பிக்கையால் மட்டுமே வளர்ந்த உங்களுக்குப் பிடித்த பிராண்ட் எது?",
       "scenes": [
         {
@@ -232,7 +232,7 @@
           "pose": "win",
           "kicker": "தினசரி கேஸ் ஸ்டடி",
           "headline": "முதலில் மதிப்பு தாருங்கள்,\nவளர்ச்சி தானாக வரும்",
-          "narration": "இதுபோன்ற தெளிவான வணிக உத்திகளைத் தினமும் தெரிந்துகொள்ள ஃபின்சூத்ரா தமிழை ஃபாலோ செய்யுங்கள்.",
+          "narration": "இதுபோன்ற தெளிவான வணிக உத்திகளைத் தினமும் தெரிந்துகொள்ள கோஷ்வியூஹ் தமிழை ஃபாலோ செய்யுங்கள்.",
           "visual": {
             "type": "cta_card",
             "title": "தினமும் உண்மையான வணிகப் பாடம்",
