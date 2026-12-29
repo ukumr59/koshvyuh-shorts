@@ -51,7 +51,7 @@
     },
     "hi": {
       "code": "hi",
-      "label": "Koshvyuh Hindi",
+      "label": "कोषव्यूह (Koshvyuh)",
       "handle": "@KoshvyuhHindi",
       "language_name": "Hindi",
       "tts_voice": "hi-IN-MadhurNeural",
@@ -80,7 +80,7 @@
     },
     "ta": {
       "code": "ta",
-      "label": "Koshvyuh Tamil",
+      "label": "கோஷ்வியூஹ் (Koshvyuh Tamil)",
       "handle": "@KoshvyuhTamil",
       "language_name": "Tamil",
       "tts_voice": "ta-IN-ValluvarNeural",
