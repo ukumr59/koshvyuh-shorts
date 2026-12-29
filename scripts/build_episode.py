@@ -249,10 +249,10 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
             concat_inputs.append(silence_wav)
         cursor_sec = scene_end
 
-    # Concatenate voice track
+    # Concatenate voice track (absolute paths so ffmpeg concat never doubles relative dir)
     concat_txt = tmp_audio_dir / "concat.txt"
     concat_txt.write_text(
-        "\n".join(f"file '{p.as_posix()}'" for p in concat_inputs) + "\n",
+        "\n".join(f"file '{p.resolve().as_posix()}'" for p in concat_inputs) + "\n",
         encoding="utf-8",
     )
     voice_raw_wav = tmp_audio_dir / "voice_raw.wav"
