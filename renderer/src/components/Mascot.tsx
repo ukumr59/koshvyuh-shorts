@@ -6,17 +6,25 @@ interface Props {
   pose: "explain" | "hook_point" | "think" | "shocked" | "win";
   sceneStartFrame: number;
   words: WordTiming[];
+  mouthOpen?: number[];
   glowColor: string;
 }
 
-export const Mascot: React.FC<Props> = ({ pose, sceneStartFrame, words, glowColor }) => {
+export const Mascot: React.FC<Props> = ({ pose, sceneStartFrame, words, mouthOpen, glowColor }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const localFrame = Math.max(0, frame - sceneStartFrame);
 
   // Check if character is actively speaking right now
-  const isSpeaking = words.some((w) => t >= w.startSec && t <= w.endSec);
+  const wordActive = words.some((w) => t >= w.startSec && t <= w.endSec);
+  // Real 30fps audio-energy lip-sync flag (fallback to syllabic pulse if missing)
+  const isMouthOpen =
+    mouthOpen && mouthOpen.length > frame
+      ? mouthOpen[frame] === 1
+      : wordActive && Math.sin(frame * 0.85) > 0.05;
+
+  const isSpeaking = wordActive || isMouthOpen;
 
   const entrance = spring({
     frame: localFrame,
@@ -26,11 +34,14 @@ export const Mascot: React.FC<Props> = ({ pose, sceneStartFrame, words, glowColo
 
   // Gentle alive breathing + speech-synced micro-bounce
   const breathe = 1 + Math.sin(frame / 22) * 0.012;
-  const speakBounce = isSpeaking ? Math.abs(Math.sin(frame * 0.55)) * 6 : 0;
-  const tilt = isSpeaking ? Math.sin(frame * 0.16) * 0.9 : Math.sin(frame * 0.06) * 0.4;
+  const speakBounce = isSpeaking ? Math.abs(Math.sin(frame * 0.55)) * 5 : 0;
+  const tilt = isSpeaking ? Math.sin(frame * 0.16) * 0.85 : Math.sin(frame * 0.06) * 0.35;
 
   const translateY = interpolate(entrance, [0, 1], [48, 0]) - speakBounce;
   const scale = interpolate(entrance, [0, 1], [0.93, 1.0]) * breathe;
+
+  const closedSrc = staticFile(`character/${pose}.png`);
+  const openSrc = staticFile(`character/${pose}_talk.png`);
 
   return (
     <div
@@ -59,18 +70,42 @@ export const Mascot: React.FC<Props> = ({ pose, sceneStartFrame, words, glowColo
           filter: "blur(10px)",
         }}
       />
-      <Img
-        src={staticFile(`character/${pose}.png`)}
+      {/* Render both frames stacked and toggle opacity instantly so images stay decoded (zero flicker) */}
+      <div
         style={{
+          position: "relative",
           width: 730,
           height: 730,
-          objectFit: "contain",
-          objectPosition: "bottom center",
           transformOrigin: "bottom center",
           transform: `translateY(${translateY}px) scale(${scale}) rotate(${tilt}deg)`,
           filter: "drop-shadow(0 20px 38px rgba(0, 0, 0, 0.58))",
         }}
-      />
+      >
+        <Img
+          src={closedSrc}
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "contain",
+            objectPosition: "bottom center",
+            opacity: isMouthOpen ? 0 : 1,
+          }}
+        />
+        <Img
+          src={openSrc}
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "contain",
+            objectPosition: "bottom center",
+            opacity: isMouthOpen ? 1 : 0,
+          }}
+        />
+      </div>
     </div>
   );
 };

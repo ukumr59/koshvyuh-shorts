@@ -75,8 +75,11 @@ def check_lufs(video_path: Path) -> float | None:
     return float(matches[-1]) if matches else None
 
 
-def validate_episode_and_video(episode_path: Path, lang: str, video_path: Path) -> dict:
+def validate_episode_and_video(
+    episode_path: Path, lang: str, video_path: Path, manifest_path: Path | None = None
+) -> dict:
     policy = json.loads(POLICY_PATH.read_text(encoding="utf-8"))
+    channels_cfg = json.loads((ROOT / "config" / "channels.json").read_text(encoding="utf-8"))["channels"][lang]
     episode = json.loads(episode_path.read_text(encoding="utf-8"))
     ep_lang = episode["languages"][lang]
 
@@ -84,6 +87,24 @@ def validate_episode_and_video(episode_path: Path, lang: str, video_path: Path) 
 
     def record(name: str, ok: bool, detail: str) -> None:
         checks.append({"check": name, "pass": bool(ok), "detail": detail})
+
+    # 0. Strict male-voice lock & lip-sync activity checks (when manifest is provided)
+    if manifest_path is not None and manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        allowed = set(channels_cfg.get("tts_allowed_voices", [channels_cfg["tts_voice"]]))
+        used = manifest.get("voicesUsed") or ([manifest["voiceUsed"]] if manifest.get("voiceUsed") else [])
+        voice_ok = bool(used) and len(set(used)) == 1 and set(used).issubset(allowed)
+        record("consistent_male_voice", voice_ok, f"used={used} allowed={sorted(allowed)}")
+
+        mouth = manifest.get("mouthOpen") or []
+        transitions = sum(1 for a, b in zip(mouth, mouth[1:]) if a != b)
+        open_ratio = (sum(mouth) / len(mouth)) if mouth else 0.0
+        lip_ok = len(mouth) >= 100 and transitions >= 25 and 0.10 <= open_ratio <= 0.78
+        record(
+            "lipsync_envelope_active",
+            lip_ok,
+            f"frames={len(mouth)} open_ratio={open_ratio:.2f} transitions={transitions}",
+        )
 
     # 1. Policy & Monetization Safety checks
     combined_text = " ".join(
@@ -176,10 +197,11 @@ def main() -> None:
     ap.add_argument("--episode", type=Path, required=True)
     ap.add_argument("--lang", choices=["en", "hi", "ta"], required=True)
     ap.add_argument("--video", type=Path, required=True)
+    ap.add_argument("--manifest", type=Path, default=None)
     ap.add_argument("--report", type=Path, required=True)
     args = ap.parse_args()
 
-    result = validate_episode_and_video(args.episode, args.lang, args.video)
+    result = validate_episode_and_video(args.episode, args.lang, args.video, args.manifest)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2), flush=True)

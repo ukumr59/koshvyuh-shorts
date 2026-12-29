@@ -127,6 +127,7 @@ jobs:
             --episode "$ep_path" \
             --lang "$lang" \
             --video "$out_mp4" \
+            --manifest "${work_dir}/manifest.json" \
             --report "output/koshvyuh-${ep_id}-${lang}.qa.json"
       - name: Upload rendered artifact for [${{ matrix.lang }}]
         if: always()

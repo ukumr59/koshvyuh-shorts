@@ -1,6 +1,7 @@
-"""Synthesizes free neural TTS (edge-tts) per scene, collects exact word-level
-timestamps, mixes subtle royalty-free procedural SFX/ambient bed, normalizes audio
-to -14 LUFS, and writes a Remotion-ready EpisodeManifest JSON.
+"""Synthesizes free male-locked neural TTS (edge-tts) per scene, collects exact
+word-level timestamps, computes a real 30fps audio-energy lip-sync envelope for
+Kuber's mouth animation, mixes subtle copyright-free procedural SFX/ambient bed,
+normalizes audio to -14 LUFS, and writes a Remotion-ready EpisodeManifest JSON.
 """
 from __future__ import annotations
 
@@ -11,12 +12,12 @@ import math
 import shutil
 import struct
 import subprocess
-import sys
 import wave
 from pathlib import Path
 from typing import Any
 
 import edge_tts
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_DIR = ROOT / "config"
@@ -45,16 +46,18 @@ def ffprobe_duration(path: Path) -> float:
 
 async def synth_scene_with_words(
     text: str,
-    voice: str,
+    preferred_voice: str,
     fallback_voices: list[str],
     rate: str,
     pitch: str,
     out_mp3: Path,
 ) -> tuple[list[dict[str, Any]], str]:
-    candidates = [voice] + [v for v in fallback_voices if v != voice]
+    """Retry the preferred male voice aggressively before trying male backups."""
+    candidates = [preferred_voice] + [v for v in fallback_voices if v != preferred_voice]
     last_err: Exception | None = None
-    for v in candidates:
-        for attempt in range(3):
+    for idx, v in enumerate(candidates):
+        max_attempts = 8 if idx == 0 else 4
+        for attempt in range(max_attempts):
             try:
                 words: list[dict[str, Any]] = []
                 comm = edge_tts.Communicate(text=text, voice=v, rate=rate, pitch=pitch)
@@ -79,9 +82,9 @@ async def synth_scene_with_words(
                 return words, v
             except Exception as exc:
                 last_err = exc
-                print(f"TTS_RETRY voice={v} attempt={attempt + 1} err={exc}", flush=True)
-                await asyncio.sleep(1.5 * (attempt + 1))
-    raise RuntimeError(f"ALL_TTS_VOICES_FAILED: {last_err}")
+                print(f"TTS_RETRY voice={v} attempt={attempt + 1}/{max_attempts} err={exc}", flush=True)
+                await asyncio.sleep(min(8.0, 1.4 * (attempt + 1)))
+    raise RuntimeError(f"ALL_MALE_TTS_VOICES_FAILED: {last_err}")
 
 
 def fallback_distribute_words(text: str, duration_sec: float) -> list[dict[str, Any]]:
@@ -100,17 +103,65 @@ def fallback_distribute_words(text: str, duration_sec: float) -> list[dict[str, 
     return out
 
 
+def compute_mouth_open_envelope(voice_wav: Path, total_dur: float, fps: int = FPS) -> list[int]:
+    """Compute a crisp, natural 30fps binary lip-sync track (0=closed, 1=open) from vocal RMS energy."""
+    with wave.open(str(voice_wav), "rb") as wf:
+        sr = wf.getframerate()
+        n_frames = wf.getnframes()
+        raw = wf.readframes(n_frames)
+    samples = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+    total_vid_frames = max(1, int(math.ceil(total_dur * fps)))
+    hop = max(1, int(sr / fps))
+
+    rms_vals = np.zeros(total_vid_frames, dtype=np.float32)
+    for i in range(total_vid_frames):
+        a = i * hop
+        b = min(len(samples), a + hop)
+        if b > a:
+            seg = samples[a:b]
+            rms_vals[i] = float(np.sqrt(np.mean(seg * seg)))
+
+    active = rms_vals[rms_vals > 0.015]
+    if active.size == 0:
+        return [0] * total_vid_frames
+
+    # Adaptive threshold tied to the voice's real energy distribution
+    ref = float(np.percentile(active, 75))
+    thresh = max(0.022, ref * 0.42)
+    raw_open = (rms_vals >= thresh).astype(np.int32)
+
+    # Also enforce brief syllabic dips during very long continuous vowels (>8 frames open)
+    # and smooth 1-frame blips so Kuber's lips look natural and articulate.
+    out = raw_open.copy()
+    for i in range(1, total_vid_frames - 1):
+        if out[i - 1] == out[i + 1] and out[i] != out[i - 1]:
+            out[i] = out[i - 1]
+
+    run_len = 0
+    for i in range(total_vid_frames):
+        if out[i] == 1:
+            run_len += 1
+            if run_len >= 8:
+                out[i] = 0
+                if i + 1 < total_vid_frames:
+                    out[i + 1] = 0
+                run_len = 0
+        else:
+            run_len = 0
+
+    return [int(x) for x in out]
+
+
 def generate_sfx_bed(
     total_dur: float,
     scene_starts: list[float],
     out_wav: Path,
     sr: int = 44100,
 ) -> None:
-    """Create a 100% original, copyright-free subtle ambient pad + soft whoosh/chime on scene cuts."""
+    """Create a 100% original, copyright-free subtle ambient pad + soft chime on scene cuts."""
     n_samples = int(total_dur * sr) + sr
     buf = [0.0] * n_samples
 
-    # Ultra-subtle warm low-key fintech drone chord (D2 + A2 + F#3, gentle swell)
     freqs = (73.42, 110.0, 185.0)
     for i in range(n_samples):
         t = i / sr
@@ -123,7 +174,6 @@ def generate_sfx_bed(
         )
         buf[i] = val * 0.032 * env * mod
 
-    # Soft subtle chime ping at every scene transition
     for s_time in scene_starts[1:]:
         idx0 = int(s_time * sr)
         ping_len = int(0.32 * sr)
@@ -140,7 +190,6 @@ def generate_sfx_bed(
             )
             buf[k] += chime * 0.095 * decay * attack
 
-    # Gentle intro pop tick
     intro_len = int(0.18 * sr)
     for j in range(intro_len):
         tj = j / sr
@@ -175,9 +224,9 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
     rendered_scenes: list[dict[str, Any]] = []
     concat_inputs: list[Path] = []
     scene_starts: list[float] = []
+    voices_seen: list[str] = []
     cursor_sec = 0.0
 
-    # Create silence spacer
     silence_wav = tmp_audio_dir / "silence.wav"
     subprocess.run(
         [
@@ -196,21 +245,28 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
         check=True,
     )
 
-    used_voice = ch["tts_voice"]
+    locked_voice = ch["tts_voice"]
+    fallback_voices = list(ch.get("tts_fallback_voices", []))
+
     for idx, scene in enumerate(ep_lang["scenes"]):
         mp3_path = tmp_audio_dir / f"scene_{idx:02d}.mp3"
         wav_path = tmp_audio_dir / f"scene_{idx:02d}.wav"
         print(f"SYNTH [{lang}] scene {idx + 1}/{len(ep_lang['scenes'])} ({scene['id']})...", flush=True)
+        # Once scene 0 succeeds, prefer that exact voice for every remaining scene so Kuber never changes voice mid-video.
         words, used_voice = asyncio.run(
             synth_scene_with_words(
                 text=scene["narration"],
-                voice=ch["tts_voice"],
-                fallback_voices=ch.get("tts_fallback_voices", []),
-                rate=ch.get("tts_rate", "+4%"),
+                preferred_voice=locked_voice,
+                fallback_voices=fallback_voices if idx == 0 else [],
+                rate=ch.get("tts_rate", "+12%"),
                 pitch=ch.get("tts_pitch", "+0Hz"),
                 out_mp3=mp3_path,
             )
         )
+        if idx == 0:
+            locked_voice = used_voice
+        voices_seen.append(used_voice)
+
         subprocess.run(
             ["ffmpeg", "-y", "-v", "error", "-i", str(mp3_path), "-ar", "44100", "-ac", "1", str(wav_path)],
             check=True,
@@ -228,7 +284,6 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
             }
             for w in words
         ]
-        # Give tiny breathing tail at end of last scene
         tail = 0.55 if idx == len(ep_lang["scenes"]) - 1 else PAUSE_BETWEEN_SCENES_SEC
         scene_end = cursor_sec + dur + tail
         rendered_scenes.append(
@@ -249,7 +304,6 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
             concat_inputs.append(silence_wav)
         cursor_sec = scene_end
 
-    # Concatenate voice track (absolute paths so ffmpeg concat never doubles relative dir)
     concat_txt = tmp_audio_dir / "concat.txt"
     concat_txt.write_text(
         "\n".join(f"file '{p.resolve().as_posix()}'" for p in concat_inputs) + "\n",
@@ -280,10 +334,14 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
     )
 
     total_dur = max(cursor_sec, ffprobe_duration(voice_raw_wav))
+    mouth_open = compute_mouth_open_envelope(voice_raw_wav, total_dur, fps=FPS)
+    transitions = sum(1 for a, b in zip(mouth_open, mouth_open[1:]) if a != b)
+    open_pct = 100.0 * sum(mouth_open) / max(1, len(mouth_open))
+    print(f"LIPSYNC_ENVELOPE frames={len(mouth_open)} open_pct={open_pct:.1f}% transitions={transitions}", flush=True)
+
     bed_wav = tmp_audio_dir / "sfx_bed.wav"
     generate_sfx_bed(total_dur, scene_starts, bed_wav)
 
-    # Mix voice + subtle ambient/SFX bed and loudness-normalize to -14 LUFS
     final_mp3 = work_dir / "audio.mp3"
     target_lufs = channels["audio"]["target_lufs"]
     true_peak = channels["audio"]["true_peak_db"]
@@ -313,7 +371,6 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
         check=True,
     )
 
-    # Stage assets for Remotion public/
     ep_public_rel = f"episodes/{episode['id']}-{lang}"
     ep_public_dir = RENDERER_PUBLIC / ep_public_rel
     ep_public_dir.mkdir(parents=True, exist_ok=True)
@@ -324,6 +381,7 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
     for png in POSE_SRC_DIR.glob("*.png"):
         shutil.copy2(png, char_public_dir / png.name)
 
+    unique_voices = sorted(set(voices_seen))
     manifest = {
         "episodeId": episode["id"],
         "category": episode["category"],
@@ -332,7 +390,9 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
         "durationSec": round(total_dur, 3),
         "fps": FPS,
         "audioFile": f"{ep_public_rel}/audio.mp3",
-        "voiceUsed": used_voice,
+        "voiceUsed": locked_voice,
+        "voicesUsed": unique_voices,
+        "mouthOpen": mouth_open,
         "channel": {
             "code": ch["code"],
             "label": ch["label"],
@@ -352,7 +412,7 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
 
     manifest_path = work_dir / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"MANIFEST_READY={manifest_path} duration={total_dur:.2f}s voice={used_voice}", flush=True)
+    print(f"MANIFEST_READY={manifest_path} duration={total_dur:.2f}s voices={unique_voices}", flush=True)
     return manifest_path
 
 

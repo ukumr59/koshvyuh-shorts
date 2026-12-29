@@ -269,6 +269,7 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
         pose={scene.pose}
         sceneStartFrame={sceneStartFrame}
         words={scene.words}
+        mouthOpen={props.mouthOpen}
         glowColor={channel.accent_secondary}
       />
 

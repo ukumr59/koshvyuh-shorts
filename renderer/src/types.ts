@@ -90,6 +90,9 @@ export interface EpisodeManifest {
   durationSec: number;
   fps: number;
   audioFile: string;
+  voiceUsed?: string;
+  voicesUsed?: string[];
+  mouthOpen?: number[];
   channel: ChannelTheme;
   scenes: RenderedScene[];
   sources: string[];
