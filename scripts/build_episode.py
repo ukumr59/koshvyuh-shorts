@@ -92,9 +92,9 @@ def parse_base_rate(rate_str: str) -> int:
 
 
 def split_into_natural_clauses(text: str) -> list[tuple[str, float]]:
-    """Split narration on sentence/clause boundaries and assign human breath pauses."""
+    """Split narration on sentence/clause boundaries without breaking decimal numbers (e.g., 2.3)."""
     text = text.strip()
-    parts = re.split(r"([.?!।—]+)", text)
+    parts = re.split(r"((?<!\d)\.(?!\d)|[?!।—]+)", text)
     clauses: list[tuple[str, float]] = []
     i = 0
     while i < len(parts):
