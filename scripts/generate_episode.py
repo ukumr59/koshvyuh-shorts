@@ -45,6 +45,8 @@ GROUNDED PUBLIC RESEARCH (use ONLY verified facts/numbers from here or well-esta
 {research_context}
 
 Rules:
+- STRICTLY Harvard Business School / Think School / Bloomberg Originals caliber. ZERO generic "patience wins" or kindergarten summary fluff!
+- Every episode MUST include: (a) boardroom conflict/stakes, (b) real balance-sheet/debt/unit-economics mechanics, (c) specific verified numbers & dates, and (d) a counter-intuitive strategic insight plus a smart closing question.
 - Strictly factual, educational, consultant-grade strategy breakdown. No guaranteed returns, no stock tips, no hype.
 - Consistent currency units in bar/comparison charts (never mix USD & GBP on one bar scale without converting!).
 - Audience: global founders learning India business + Indian audiences.

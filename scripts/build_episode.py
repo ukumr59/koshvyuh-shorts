@@ -132,15 +132,13 @@ def synth_scene_gemini_tts(
     api_key: str,
     out_wav: Path,
 ) -> tuple[bool, str]:
-    """Call Gemini Native Expressive TTS (3.8 Flash -> 3.1 Flash -> 2.5 Flash)."""
-    lang_label = {"en": "natural Indian English", "hi": "natural spoken Hindi", "ta": "natural spoken Tamil"}[lang]
-    direction = POSE_ACTING.get(pose, POSE_ACTING["explain"])["direction"]
-    prompt = (
-        f"Acting direction ({lang_label}): {direction} "
-        f"Do NOT read the direction aloud. Speak ONLY the narration below naturally like a real human host:\n\n{text}"
-    )
+    """Call Gemini Native Expressive TTS (3.8 Flash -> 3.1 Flash -> 2.5 Flash).
+
+    IMPORTANT: Send ONLY raw narration inside `contents` — Gemini 3.8 TTS reads
+    inline stage directions aloud if placed inside the text prompt!
+    """
     payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
+        "contents": [{"parts": [{"text": text.strip()}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {
@@ -665,7 +663,7 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
             "-filter_complex",
             f"[0:a]{vocal_fx},asplit=2[vfx][vsc];"
             f"[1:a][vsc]sidechaincompress=threshold=0.025:ratio=5:attack=18:release=260:makeup=1[bed];"
-            f"[vfx][bed]amix=inputs=2:duration=first:dropout_transition=0:weights='1 0.92'[mix];"
+            f"[vfx][bed]amix=inputs=2:duration=first:dropout_transition=0:weights='1 0.62'[mix];"
             f"[mix]loudnorm=I={target_lufs}:TP={true_peak}:LRA=7[out]",
             "-map",
             "[out]",

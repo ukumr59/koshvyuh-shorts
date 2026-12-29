@@ -64,15 +64,15 @@ export const SceneVisualCard: React.FC<Props> = ({
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     });
-    const sheenX = interpolate(localFrame % 95, [0, 55], [-120, 220], {
-      extrapolateRight: "clamp",
-    });
     const isBrandLockup = visual.value.includes("×");
 
     return (
       <div
         style={{
           width: "100%",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
           textAlign: "center",
           position: "relative",
           fontFamily,
@@ -152,43 +152,29 @@ export const SceneVisualCard: React.FC<Props> = ({
           {visual.badge}
         </div>
 
-        {/* Hero giant typography with diagonal metallic sheen */}
+        {/* Hero giant typography (clean radial glow, zero rectangular clipping box) */}
         <div
           style={{
             position: "relative",
             display: "inline-block",
-            overflow: "hidden",
             padding: "4px 18px",
           }}
         >
           <div
             style={{
-              fontSize: isBrandLockup ? 104 : visual.value.length > 7 ? 108 : 164,
+              fontSize: isBrandLockup ? 108 : visual.value.length > 7 ? 110 : 172,
               fontWeight: 800,
               lineHeight: 0.98,
               letterSpacing: isBrandLockup ? 2 : -4,
               background: `linear-gradient(180deg, #FFFFFF 0%, ${theme.accent_primary} 62%, #D97706 100%)`,
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
-              filter: `drop-shadow(0 14px 40px rgba(0,0,0,0.75)) drop-shadow(0 0 38px ${moodColor}50)`,
+              filter: `drop-shadow(0 14px 36px rgba(0,0,0,0.8)) drop-shadow(0 0 38px ${moodColor}58)`,
               transform: `scale(${1 + Math.sin(localFrame / 14) * 0.015})`,
             }}
           >
             {displayValue}
           </div>
-          {/* Sheen streak */}
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              width: 90,
-              background:
-                "linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.28) 50%, transparent 100%)",
-              transform: `translateX(${sheenX}%) skewX(-20deg)`,
-              mixBlendMode: "overlay",
-              pointerEvents: "none",
-            }}
-          />
         </div>
 
         {/* Sweeping gold underline accent */}
@@ -394,13 +380,13 @@ export const SceneVisualCard: React.FC<Props> = ({
               {/* Origin: India */}
               <circle cx="560" cy="104" r="14" fill={`${theme.accent_primary}33`} />
               <circle cx="560" cy="104" r="7" fill={theme.accent_primary} />
-              <text x="560" y="128" fill="#F8FAFC" fontSize="18" fontWeight="800" textAnchor="middle" letterSpacing="2">
+              <text x="560" y="138" fill="#F8FAFC" fontSize="18" fontWeight="800" textAnchor="middle" letterSpacing="2">
                 {visual.route_from || "INDIA"}
               </text>
               {/* Destination: UK */}
               <circle cx="190" cy="88" r="14" fill={`${moodColor}33`} />
               <circle cx="190" cy="88" r="7" fill={moodColor} />
-              <text x="190" y="114" fill="#F8FAFC" fontSize="18" fontWeight="800" textAnchor="middle" letterSpacing="2">
+              <text x="190" y="124" fill="#F8FAFC" fontSize="18" fontWeight="800" textAnchor="middle" letterSpacing="2">
                 {visual.route_to || "UK"}
               </text>
               {/* Deal badge on arc apex */}
@@ -521,7 +507,7 @@ export const SceneVisualCard: React.FC<Props> = ({
               {visual.hero_ratio}
             </div>
           )}
-          <svg viewBox="0 0 724 188" style={{ width: "100%", height: 170 }}>
+          <svg viewBox="0 0 724 188" style={{ width: "100%", height: 144 }}>
             <defs>
               <linearGradient id="kvArea" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor={moodColor} stopOpacity="0.40" />
@@ -555,7 +541,7 @@ export const SceneVisualCard: React.FC<Props> = ({
         </div>
 
         {/* Unit-consistent glowing comparison bars */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
           {visual.items.map((item, idx) => {
             const prog = spring({
               frame: Math.max(0, localFrame - idx * 12),
@@ -569,8 +555,8 @@ export const SceneVisualCard: React.FC<Props> = ({
                 key={idx}
                 style={{
                   ...glassStripStyle,
-                  padding: "16px 22px",
-                  borderRadius: 18,
+                  padding: "12px 20px",
+                  borderRadius: 16,
                   borderColor: isPrimary ? `${moodColor}88` : "rgba(255,255,255,0.12)",
                 }}
               >

@@ -4,25 +4,26 @@
   "audience": "global_and_india",
   "requires_disclaimer": true,
   "sources": [
-    "Tata Motors Annual Report FY2023-24",
-    "Ford-Tata Motors JLR acquisition announcement (March 2008 / June 2008)",
-    "JLR FY24 financial results (£29B revenue)"
+    "Tata Motors Annual Report FY2023-24 (JLR £29.0B revenue, £2.2B pre-tax profit)",
+    "Ford-Tata Motors JLR acquisition announcement (March / June 2008, $2.3B all-cash)",
+    "Ford Motor Company acquisitions: Jaguar (1989, $2.5B) & Land Rover (2000, $2.75B)",
+    "Chery-JLR China Joint Venture announcement (2012)"
   ],
   "languages": {
     "en": {
-      "title": "How Tata Turned Ford's $2.3B Cast-Off Into a Profit Engine | Case Study",
-      "description": "In 1999, Tata nearly sold its car business to Ford. Nine years later, Tata bought Jaguar Land Rover from Ford for $2.3B—and built one of global business's greatest turnarounds.\n\nEducational business breakdown—not financial advice.\n\n#BusinessCaseStudy #TataMotors #JLR #IndiaBusiness #GlobalBusiness #Koshvyuh",
+      "title": "Why Ford Sold JLR at a 56% Loss—And How Tata Turned It Into a $36B Cash Engine",
+      "description": "Ford spent ~$5.3B assembling Jaguar and Land Rover—then sold both to Tata Motors for $2.3B cash in 2008. Here is the real financial anatomy of the turnaround: bridge-debt refinancing, the Range Rover Evoque margin reset, China JV scaling, and FY24's £29B (~$36B) revenue & £2.2B pre-tax profit.\n\nEducational case study—not financial advice.\n\n#BusinessCaseStudy #TataMotors #JLR #CorporateStrategy #IndiaBusiness #Koshvyuh",
       "tags": [
-        "Tata Motors",
-        "Jaguar Land Rover",
-        "JLR acquisition",
-        "business case study",
+        "Tata Motors JLR case study",
+        "Jaguar Land Rover acquisition",
+        "Ratan Tata Ford story",
+        "turnaround strategy",
+        "corporate finance case study",
         "India business",
-        "Ratan Tata",
-        "global strategy",
+        "Chery JLR China",
         "Koshvyuh"
       ],
-      "pinned_comment": "Which Indian global acquisition should Kuber break down next?",
+      "pinned_comment": "Was Tata's biggest edge buying JLR at a 56% discount—or scaling into China's luxury boom?",
       "scenes": [
         {
           "id": "hook",
@@ -30,19 +31,20 @@
           "backdrop": "hook_suv.jpg",
           "mood": "amber",
           "layout": "hero",
-          "kicker": "CASE STUDY • 1999 → 2008",
-          "headline": "A $2.3B Revenge\nTurnaround?",
-          "narration": "In 1999, Tata almost sold its car unit to Ford. Nine years later, Tata bought Jaguar Land Rover for 2.3 billion dollars.",
+          "broll_query": "luxury dark suv headlights mist night",
+          "kicker": "M&A CASE STUDY • 1999 → 2008",
+          "headline": "Ford Paid $5.3B.\nTata Bought It for $2.3B.",
+          "narration": "In 1999, Tata flew to Detroit to sell its struggling car unit—and, by executives' accounts, was asked why it even entered cars. Nine years later, Ford was bleeding cash—and sold Jaguar and Land Rover to Tata at roughly a fifty-six percent discount: just 2.3 billion dollars.",
           "visual": {
             "type": "big_stat",
-            "badge": "ALL-CASH DEAL • 2008",
+            "badge": "56% DISTRESSED DISCOUNT • 2008",
             "value": "$2.3B",
-            "count_from": 0.0,
+            "count_from": 5.3,
             "count_to": 2.3,
             "count_prefix": "$",
             "count_suffix": "B",
-            "label": "Tata Motors acquired JLR from Ford",
-            "sub": "One of the boldest cross-border deals ever"
+            "label": "Ford spent ~$5.3B (Jaguar $2.5B + Land Rover $2.75B)",
+            "sub": "Sold all-cash to Tata Motors as Detroit ran out of liquidity"
           }
         },
         {
@@ -51,15 +53,16 @@
           "backdrop": "victory_studio.jpg",
           "mood": "gold",
           "layout": "hero",
-          "kicker": "KOSHVYUH • HOST: KUBER",
-          "headline": "Hi, I'm Kuber\nat Koshvyuh",
-          "narration": "Hi, you're watching Koshvyuh, I'm Kuber, and today we'll discuss how Tata Motors pulled off the Jaguar Land Rover turnaround.",
+          "broll_query": "dark gold architectural light rays minimal",
+          "kicker": "KOSHVYUH • STRATEGY DESK: KUBER",
+          "headline": "The Financial Anatomy\nof Tata × JLR",
+          "narration": "Hi, you're watching Koshvyuh, I'm Kuber—and today we break down the debt crunch, margin reset, and global arbitrage behind India's boldest cross-border acquisition.",
           "visual": {
             "type": "big_stat",
-            "badge": "TODAY'S BREAKDOWN",
+            "badge": "CASE STUDY #001",
             "value": "TATA × JLR",
-            "label": "How Tata Turned Ford's $2.3B Cast-Off Into a Profit Engine",
-            "sub": "Finance • Strategy • India & Global Business"
+            "label": "Debt Crunch • Product Margins • China Arbitrage",
+            "sub": "How a distressed UK automaker became ~70% of Tata Motors' revenue"
           }
         },
         {
@@ -68,23 +71,24 @@
           "backdrop": "crash_2008.jpg",
           "mood": "crimson",
           "layout": "split_right",
-          "kicker": "THE BACKSTORY",
-          "headline": "Why Wall Street\nCalled It Crazy",
-          "narration": "As the 2008 crisis hit, luxury sales crashed. Analysts warned JLR's losses would sink Tata.",
+          "broll_query": "rainy night financial district skyscrapers red",
+          "kicker": "THE 2008 LIQUIDITY TRAP",
+          "headline": "Why Markets Called It\na Winner's Curse",
+          "narration": "Months after closing, Lehman collapsed. Luxury demand froze, JLR started burning cash, and Tata Motors faced a three-billion-dollar short-term bridge loan wall with credit markets shut. Wall Street wasn't betting on the brand—they feared a balance-sheet crunch.",
           "visual": {
             "type": "timeline",
             "items": [
               {
                 "year": "1999",
-                "label": "Tata flies to Detroit to sell passenger cars"
+                "label": "Detroit talks collapse after early Indica losses"
               },
               {
                 "year": "2008",
-                "label": "Tata buys JLR in cash as recession hits"
+                "label": "Lehman hits right as $3B bridge debt matures"
               },
               {
                 "year": "2011",
-                "label": "Range Rover Evoque sparks global boom"
+                "label": "Evoque flips unit margins & cash generation"
               }
             ]
           }
@@ -95,29 +99,30 @@
           "backdrop": "factory.jpg",
           "mood": "cyan",
           "layout": "split_left",
-          "kicker": "THE PLAYBOOK",
-          "headline": "3 Smart Moves\nTata Made",
-          "narration": "Tata kept British engineering independent, funded new SUVs like the Evoque, and scaled sales across China and the US.",
+          "broll_query": "automotive assembly factory moody amber lights",
+          "kicker": "THE 3-PART TURNAROUND PLAYBOOK",
+          "headline": "Fix Liquidity First.\nNever Kill Pricing Power.",
+          "narration": "Most distressed buyers slash R&D and ruin the badge. Tata ran the opposite playbook. First, refinance bridge loans quickly and strip roughly a billion pounds of excess working capital and costs. Second, protect British engineering and fund the high-margin Range Rover Evoque. Third, build a joint venture with Chery in 2012 to unlock China's surging luxury SUV demand.",
           "visual": {
             "type": "steps",
             "show_map_route": true,
             "route_from": "INDIA",
-            "route_to": "UK",
+            "route_to": "UK → CHINA",
             "items": [
               {
                 "num": "01",
-                "title": "Protect the Brand",
-                "detail": "Kept UK design & engineering teams intact"
+                "title": "Bridge-Debt Survival",
+                "detail": "Refinanced $3B short debt & cut working-capital burn"
               },
               {
                 "num": "02",
-                "title": "Fund New Models",
-                "detail": "Backed Evoque & Defender instead of slashing R&D"
+                "title": "Flagship Margin Reset",
+                "detail": "Protected UK R&D; launched Evoque & Defender upgrades"
               },
               {
                 "num": "03",
-                "title": "Global Distribution",
-                "detail": "Scaled high-margin sales across China, US & EU"
+                "title": "China Luxury Arbitrage",
+                "detail": "2012 Chery JV turned emerging demand into cash flow"
               }
             ]
           }
@@ -128,28 +133,35 @@
           "backdrop": "global_skyline.jpg",
           "mood": "amber",
           "layout": "focus_data",
-          "kicker": "THE RESULT",
-          "headline": "The Student Became\nthe Engine",
-          "narration": "By FY24, JLR hit roughly 29 billion pounds in revenue—nearly seventy percent of Tata Motors' business.",
+          "broll_query": "global financial city skyline twilight aerial",
+          "kicker": "AUDITED FY24 PAYOFF",
+          "headline": "One Year of Revenue:\n15× the Buyout Price",
+          "narration": "Look at the FY24 filings. JLR posted 29 billion pounds in annual revenue—roughly 36 billion US dollars—plus 2.2 billion pounds in pre-tax profit. That means one single year of revenue is now over fifteen times what Tata paid to own both brands.",
           "visual": {
             "type": "bars",
             "unit": "USD",
-            "hero_ratio": "~15×",
+            "hero_ratio": "~15.6×",
             "items": [
               {
-                "label": "JLR Purchase Price (2008)",
+                "label": "2008 Cash Purchase Price",
                 "value": 2.3,
                 "display": "$2.3B",
                 "color": "secondary"
               },
               {
-                "label": "JLR FY24 Annual Revenue",
+                "label": "Ford's Original Cost (1989–2000)",
+                "value": 5.3,
+                "display": "~$5.3B",
+                "color": "accent"
+              },
+              {
+                "label": "JLR FY24 Annual Revenue (£29B)",
                 "value": 36.0,
-                "display": "~$36B (£29B)",
+                "display": "~$36B",
                 "color": "primary"
               }
             ],
-            "note": "Both plotted in USD • FY24 ≈ £29B"
+            "note": "All USD scale • FY24 PBT: £2.2B (Tata Motors Annual Report)"
           }
         },
         {
@@ -158,22 +170,23 @@
           "backdrop": "factory.jpg",
           "mood": "emerald",
           "layout": "split_right",
-          "kicker": "INDIA + GLOBAL LESSON",
-          "headline": "Buy Struggling Icons.\nScale With Patience.",
-          "narration": "When Indian patience backs global brand equity, long-term turnarounds beat short-term hype.",
+          "broll_query": "modern glass corporate boardroom night",
+          "kicker": "THE REAL M&A LESSON",
+          "headline": "Discount Entries Need\nBalance-Sheet Discipline",
+          "narration": "Cheap acquisitions don't automatically win. Tata nearly got squeezed by short-term debt before the product cycle kicked in. The real edge was buying enduring brand pricing power at a cyclical bottom—and surviving long enough for new flagships and China to pay it back.",
           "visual": {
             "type": "comparison",
-            "left_title": "SHORT-TERM PLAY",
+            "left_title": "TYPICAL DISTRESS BUY",
             "left_points": [
-              "Slash R&D costs",
-              "Micromanage teams",
-              "Panic in downturns"
+              "Gut R&D for quick EBITDA",
+              "Rely on short bridge debt",
+              "Erode luxury brand equity"
             ],
-            "right_title": "TATA PLAYBOOK",
+            "right_title": "TATA × JLR PLAYBOOK",
             "right_points": [
-              "Empower local talent",
-              "Invest through fear",
-              "Own global demand"
+              "Fix liquidity & costs fast",
+              "Fund high-margin flagships",
+              "Scale into global demand"
             ]
           }
         },
@@ -183,29 +196,30 @@
           "backdrop": "victory_studio.jpg",
           "mood": "gold",
           "layout": "hero",
-          "kicker": "DAILY INDIA BUSINESS",
-          "headline": "Decode India.\nThink Global.",
-          "narration": "Follow Koshvyuh for sharp daily business stories connecting India and the world.",
+          "broll_query": "dark gold dust bokeh luxury studio",
+          "kicker": "YOUR VERDICT",
+          "headline": "Skill, Timing,\nor China's Boom?",
+          "narration": "What mattered more—buying at a fifty-six percent discount, or catching China's luxury boom? Tell me in the comments, and follow Koshvyuh for sharp case studies with real numbers.",
           "visual": {
             "type": "cta_card",
-            "title": "New Case Study Every Day",
-            "subtitle": "Finance • Strategy • India Market Playbooks"
+            "title": "Real Strategy. Audited Numbers.",
+            "subtitle": "Daily Case Studies • India & Global Markets"
           }
         }
       ]
     },
     "hi": {
-      "title": "टाटा ने फोर्ड से $2.3B में JLR खरीदकर इतिहास कैसे बदला? | Case Study",
-      "description": "1999 में टाटा अपनी कार डिवीजन फोर्ड को बेचने वाले थे। 9 साल बाद उन्होंने उसी फोर्ड से Jaguar Land Rover खरीदकर दुनिया का सबसे बड़ा टर्नअराउंड कर दिखाया।\n\nकेवल शिक्षा के लिए — वित्तीय सलाह नहीं।\n\n#BusinessHindi #TataMotors #JLR #CaseStudyHindi #IndianBusiness #KoshvyuhHindi",
+      "title": "फोर्ड ने 56% घाटे में JLR क्यों बेचा? | Tata × JLR की असली फाइनेंस केस स्टडी",
+      "description": "फोर्ड ने जगुआर और लैंड रोवर को जोड़ने में करीब $5.3B खर्च किए—और 2008 में टाटा मोटर्स को सिर्फ $2.3B कैश में बेच दिया। जानिए इस टर्नअराउंड का असली गणित: $3B ब्रिज-लोन संकट, Range Rover Evoque मार्जिन रीसेट, 2012 Chery चीन JV, और FY24 का £29B (~$36B) रेवेन्यू व £2.2B प्री-टैक्स प्रॉफिट।\n\nकेवल शिक्षा के लिए — वित्तीय सलाह नहीं।\n\n#BusinessHindi #TataMotors #JLR #CaseStudyHindi #CorporateFinance #KoshvyuhHindi",
       "tags": [
-        "Tata Motors",
-        "JLR case study Hindi",
-        "Ratan Tata",
-        "business case study",
-        "Indian business",
+        "Tata Motors JLR case study Hindi",
+        "Ratan Tata Ford story",
+        "corporate strategy Hindi",
+        "turnaround case study",
+        "business finance Hindi",
         "Koshvyuh Hindi"
       ],
-      "pinned_comment": "अगली केस स्टडी किस भारतीय कंपनी पर चाहिए? कमेंट में बताएं!",
+      "pinned_comment": "आपकी नज़र में असली गेम-चेंजर क्या था — 56% डिस्काउंट पर खरीद, या चीन का लग्ज़री बूम?",
       "scenes": [
         {
           "id": "hook",
@@ -213,19 +227,20 @@
           "backdrop": "hook_suv.jpg",
           "mood": "amber",
           "layout": "hero",
-          "kicker": "केस स्टडी • 1999 → 2008",
-          "headline": "2.3 अरब डॉलर का\nऐतिहासिक दांव!",
-          "narration": "1999 में टाटा कार डिवीजन फोर्ड को बेचने वाले थे। 9 साल बाद उन्होंने उसी फोर्ड से JLR को 2.3 बिलियन डॉलर में खरीद लिया।",
+          "broll_query": "luxury dark suv headlights mist night",
+          "kicker": "M&A केस स्टडी • 1999 → 2008",
+          "headline": "फोर्ड ने $5.3B लगाए।\nटाटा ने $2.3B में खरीदा।",
+          "narration": "1999 में टाटा अपनी घाटे की कार डिवीजन बेचने डेट्रॉइट गए थे—और वहां के अधिकारियों के मुताबिक उनसे पूछा गया कि बिना अनुभव के कार बिज़नेस में आए ही क्यों। ठीक नौ साल बाद, फोर्ड खुद कैश संकट में था—और उसने जगुआर व लैंड रोवर को लगभग छप्पन प्रतिशत डिस्काउंट पर, सिर्फ 2.3 बिलियन डॉलर कैश में टाटा को बेच दिया।",
           "visual": {
             "type": "big_stat",
-            "badge": "ऑल-कैश डील • 2008",
+            "badge": "56% डिस्काउंट डील • 2008",
             "value": "$2.3B",
-            "count_from": 0.0,
+            "count_from": 5.3,
             "count_to": 2.3,
             "count_prefix": "$",
             "count_suffix": "B",
-            "label": "टाटा मोटर्स ने फोर्ड से JLR खरीदा",
-            "sub": "दुनिया के सबसे साहसी बिज़नेस फैसलों में से एक"
+            "label": "फोर्ड की कुल लागत: ~$5.3B (जगुआर $2.5B + लैंड रोवर $2.75B)",
+            "sub": "2008 कैश क्रंच के दौरान टाटा मोटर्स ने ऑल-कैश डील की"
           }
         },
         {
@@ -234,15 +249,16 @@
           "backdrop": "victory_studio.jpg",
           "mood": "gold",
           "layout": "hero",
-          "kicker": "कोषव्यूह • प्रस्तुतकर्ता: कुबेर",
-          "headline": "मैं हूँ कुबेर,\nकोषव्यूह पर",
-          "narration": "नमस्ते, आप देख रहे हैं कोषव्यूह, मैं हूँ कुबेर, और आज हम बात करेंगे कि टाटा मोटर्स ने Jaguar Land Rover को कैसे पलट दिया।",
+          "broll_query": "dark gold architectural light rays minimal",
+          "kicker": "कोषव्यूह • स्ट्रैटेजी डेस्क: कुबेर",
+          "headline": "Tata × JLR का\nअसली फाइनेंशियल मॉडल",
+          "narration": "नमस्ते, आप देख रहे हैं कोषव्यूह, मैं हूँ कुबेर—और आज हम किसी किताबी कहानी की नहीं, बल्कि इस डील के कर्ज़ संकट, मार्जिन रीसेट और ग्लोबल स्ट्रैटेजी का असली हिसाब खोलेंगे।",
           "visual": {
             "type": "big_stat",
-            "badge": "आज का विषय",
+            "badge": "केस स्टडी #001",
             "value": "TATA × JLR",
-            "label": "टाटा ने फोर्ड से $2.3B में JLR खरीदकर इतिहास कैसे बदला?",
-            "sub": "फाइनेंस • रणनीति • इंडिया व ग्लोबल बिज़नेस"
+            "label": "ब्रिज-लोन संकट • प्रोडक्ट मार्जिन • चीन आर्बिट्राज",
+            "sub": "एक घाटे की ब्रिटिश कंपनी कैसे बनी टाटा मोटर्स का ~70% रेवेन्यू इंजन"
           }
         },
         {
@@ -251,23 +267,24 @@
           "backdrop": "crash_2008.jpg",
           "mood": "crimson",
           "layout": "split_right",
-          "kicker": "असली कहानी",
-          "headline": "बाज़ार को यह पागलपन\nक्यों लगा था?",
-          "narration": "2008 की मंदी में लग्ज़री बिक्री गिर गई थी। कई एक्सपर्ट्स ने कहा था कि JLR टाटा को डुबो देगा।",
+          "broll_query": "rainy night financial district skyscrapers red",
+          "kicker": "2008 का लिक्विडिटी ट्रैप",
+          "headline": "मार्केट को डील के डूबने\nका डर क्यों था?",
+          "narration": "डील के कुछ ही महीनों बाद लेहमैन ब्रदर्स गिर गया। लग्ज़री कारों की बिक्री ठप पड़ी, JLR कैश जलाने लगा, और टाटा के सामने तीन बिलियन डॉलर के शॉर्ट-टर्म ब्रिज लोन की दीवार खड़ी थी—जबकि ग्लोबल बैंक नए कर्ज़ देने से पीछे हट रहे थे। समस्या ब्रांड नहीं, बैलेंस-शीट पर कैश का दबाव था।",
           "visual": {
             "type": "timeline",
             "items": [
               {
                 "year": "1999",
-                "label": "कार डिवीजन बेचने की बातचीत हुई"
+                "label": "शुरुआती घाटे के बाद डेट्रॉइट बातचीत टूटी"
               },
               {
                 "year": "2008",
-                "label": "मंदी के बीच कैश में JLR खरीदा"
+                "label": "लेहमैन मंदी और $3B ब्रिज-लोन का दबाव"
               },
               {
                 "year": "2011",
-                "label": "Range Rover Evoque ने बिक्री पलट दी"
+                "label": "Evoque ने यूनिट मार्जिन और कैश-फ्लो पलटा"
               }
             ]
           }
@@ -278,29 +295,30 @@
           "backdrop": "factory.jpg",
           "mood": "cyan",
           "layout": "split_left",
-          "kicker": "जीत की रणनीति",
-          "headline": "टाटा के 3\nमास्टर स्ट्रोक",
-          "narration": "टाटा ने ब्रिटिश टीम को आज़ाद रखा, Evoque जैसे नए मॉडल्स में निवेश किया और ग्लोबल बिक्री बढ़ाई।",
+          "broll_query": "automotive assembly factory moody amber lights",
+          "kicker": "3-पार्ट टर्नअराउंड प्लेबुक",
+          "headline": "पहले कैश बचाया,\nफिर मार्जिन बदला",
+          "narration": "आम बायर्स संकट में R&D काटकर ब्रांड की वैल्यू मार देते हैं। टाटा ने उल्टा खेल खेला। पहला, ब्रिज लोन रीफाइनेंस किए और वर्किंग कैपिटल व खर्चों को सख्ती से कसा। दूसरा, ब्रिटिश इंजीनियरिंग बचाकर हाई-मार्जिन रेंज रोवर इवोक लॉन्च किया। और तीसरा, 2012 में चीन की चेरी कंपनी के साथ ज्वाइंट वेंचर बनाकर तेजी से बढ़ते लग्ज़री मार्केट में घुसपैठ की।",
           "visual": {
             "type": "steps",
             "show_map_route": true,
             "route_from": "भारत",
-            "route_to": "यूके",
+            "route_to": "यूके → चीन",
             "items": [
               {
                 "num": "01",
-                "title": "ब्रांड का भरोसा बचाया",
-                "detail": "ब्रिटिश डिज़ाइन टीम को पूरा सम्मान दिया"
+                "title": "ब्रिज-डेट सर्वाइवल",
+                "detail": "$3B शॉर्ट लोन रीफाइनेंस व वर्किंग-कैपिटल कटौती"
               },
               {
                 "num": "02",
-                "title": "नए मॉडल्स पर निवेश",
-                "detail": "Evoque और Defender से मांग बढ़ाई"
+                "title": "हाई-मार्जिन रीसेट",
+                "detail": "UK R&D सुरक्षित; Evoque व Defender से प्रॉफिट बढ़ा"
               },
               {
                 "num": "03",
-                "title": "ग्लोबल स्केल",
-                "detail": "चीन, अमेरिका और यूरोप में मज़बूत बिक्री"
+                "title": "चीन लग्ज़री आर्बिट्राज",
+                "detail": "2012 Chery JV ने ग्लोबल कैश-फ्लो खोला"
               }
             ]
           }
@@ -311,28 +329,35 @@
           "backdrop": "global_skyline.jpg",
           "mood": "amber",
           "layout": "focus_data",
-          "kicker": "नतीजा",
-          "headline": "घाटे की कंपनी बनी\nग्रोथ इंजन",
-          "narration": "वित्त वर्ष 24 में JLR की कमाई 29 बिलियन पाउंड पहुंची—टाटा मोटर्स के रेवेन्यू का लगभग सत्तर प्रतिशत।",
+          "broll_query": "global financial city skyline twilight aerial",
+          "kicker": "FY24 के ऑडिटेड आंकड़े",
+          "headline": "एक साल का रेवेन्यू:\nखरीद मूल्य से 15×",
+          "narration": "FY24 की एनुअल रिपोर्ट देखिए। JLR का सालाना रेवेन्यू 29 बिलियन पाउंड—यानी करीब 36 बिलियन डॉलर—और प्री-टैक्स प्रॉफिट 2.2 बिलियन पाउंड पहुंचा। मतलब आज कंपनी एक ही साल में अपनी 2008 की पूरी खरीद कीमत से पंद्रह गुना ज़्यादा रेवेन्यू बनाती है।",
           "visual": {
             "type": "bars",
             "unit": "USD",
-            "hero_ratio": "~15×",
+            "hero_ratio": "~15.6×",
             "items": [
               {
-                "label": "JLR खरीद मूल्य (2008)",
+                "label": "2008 कैश खरीद मूल्य",
                 "value": 2.3,
                 "display": "$2.3B",
                 "color": "secondary"
               },
               {
-                "label": "FY24 सालाना रेवेन्यू",
+                "label": "फोर्ड की मूल लागत (1989–2000)",
+                "value": 5.3,
+                "display": "~$5.3B",
+                "color": "accent"
+              },
+              {
+                "label": "FY24 सालाना रेवेन्यू (£29B)",
                 "value": 36.0,
-                "display": "~$36B (£29B)",
+                "display": "~$36B",
                 "color": "primary"
               }
             ],
-            "note": "दोनों आंकड़े USD में • FY24 ≈ £29B"
+            "note": "सभी USD स्केल में • FY24 प्री-टैक्स प्रॉफिट: £2.2B"
           }
         },
         {
@@ -341,22 +366,23 @@
           "backdrop": "factory.jpg",
           "mood": "emerald",
           "layout": "split_right",
-          "kicker": "बिज़नेस सबक",
-          "headline": "धैर्य + सही ब्रांड =\nलॉन्ग-टर्म वेल्थ",
-          "narration": "धैर्य और सही ग्लोबल ब्रांड का मेल कठिन समय को भी बड़ा अवसर बना देता है।",
+          "broll_query": "modern glass corporate boardroom night",
+          "kicker": "असली M&A सबक",
+          "headline": "सस्ती डील भी बैलेंस-शीट\nके बिना फंस सकती है",
+          "narration": "सिर्फ डिस्काउंट पर खरीदना जीत की गारंटी नहीं होता। अगर टाटा शॉर्ट-टर्म कर्ज़ नहीं संभालता, तो नए मॉडल आने से पहले ही खेल खत्म हो जाता। असली जीत थी मंदी के बॉटम पर प्राइसिंग पावर खरीदना और प्रोडक्ट साइकिल तक टिके रहना।",
           "visual": {
             "type": "comparison",
-            "left_title": "कमज़ोर सोच",
+            "left_title": "आम डिस्ट्रेस बायर",
             "left_points": [
-              "R&D में कटौती",
-              "डर में फैसले",
-              "छोटे मुनाफे का पीछा"
+              "जल्द प्रॉफिट के लिए R&D काटना",
+              "शॉर्ट-टर्म ब्रिज लोन का जोखिम",
+              "लग्ज़री प्राइसिंग पावर खोना"
             ],
-            "right_title": "टाटा मॉडल",
+            "right_title": "टाटा × JLR मॉडल",
             "right_points": [
-              "टीम पर भरोसा",
-              "मंदी में निवेश",
-              "ग्लोबल ब्रांड निर्माण"
+              "पहले कैश व कर्ज़ संभालना",
+              "हाई-मार्जिन फ्लैगशिप फंड करना",
+              "ग्लोबल लग्ज़री मांग पकड़ना"
             ]
           }
         },
@@ -366,28 +392,29 @@
           "backdrop": "victory_studio.jpg",
           "mood": "gold",
           "layout": "hero",
-          "kicker": "रोज़ नई केस स्टडी",
-          "headline": "बिज़नेस को\nगहराई से समझें",
-          "narration": "भारत और दुनिया के स्मार्ट बिज़नेस केस स्टडी के लिए कोषव्यूह हिंदी को फॉलो करें।",
+          "broll_query": "dark gold dust bokeh luxury studio",
+          "kicker": "आपकी राय",
+          "headline": "रणनीति, टाइमिंग,\nया चीन का बूम?",
+          "narration": "आपको क्या लगता है—असली गेम-चेंजर 56 प्रतिशत डिस्काउंट पर खरीद थी, या चीन का लग्ज़री बूम? कमेंट में बताइए, और असली आंकड़ों वाली केस स्टडी के लिए कोषव्यूह हिंदी को फॉलो करें।",
           "visual": {
             "type": "cta_card",
-            "title": "हर दिन एक नई बिज़नेस कहानी",
-            "subtitle": "केस स्टडी • फाइनेंस • इंडिया मार्केट"
+            "title": "असली स्ट्रैटेजी। ऑडिटेड आंकड़े।",
+            "subtitle": "रोज़ नई केस स्टडी • इंडिया व ग्लोबल मार्केट"
           }
         }
       ]
     },
     "ta": {
-      "title": "ஃபோர்டிடமிருந்து $2.3B-க்கு JLR வாங்கி டாடா சாதித்தது எப்படி? | Case Study",
-      "description": "1999-ல் தனது கார் பிரிவை விற்க நினைத்த டாடா, 9 ஆண்டுகளுக்குப் பிறகு அதே ஃபோர்டிடமிருந்து Jaguar Land Rover நிறுவனத்தை $2.3 பில்லியனுக்கு வாங்கி மாபெரும் திருப்பத்தை உருவாக்கியது.\n\nகல்வி நோக்கத்திற்காக மட்டுமே — நிதி ஆலோசனை அல்ல.\n\n#BusinessTamil #TataMotors #JLR #CaseStudyTamil #IndiaBusiness #KoshvyuhTamil",
+      "title": "ஃபோர்டு ஏன் 56% நஷ்டத்தில் JLR-ஐ விற்றது? | Tata × JLR நிதி ஆய்வு",
+      "description": "ஜாகுவார் மற்றும் லேண்ட் ரோவரை வாங்க ஃபோர்டு ~$5.3B செலவழித்தது—பின் 2008-ல் டாடாவிடம் $2.3B ரொக்கத்திற்கு விற்றது. $3B கடன் நெருக்கடி, Range Rover Evoque மார்ஜின் திருப்பம், 2012 Chery சீன JV, மற்றும் FY24-ன் £29B (~$36B) வருவாய் & £2.2B வரிக்கு முந்தைய லாபத்தை விரிவாகப் பார்ப்போம்.\n\nகல்வி நோக்கத்திற்காக மட்டுமே — நிதி ஆலோசனை அல்ல.\n\n#BusinessTamil #TataMotors #JLR #CaseStudyTamil #CorporateStrategy #KoshvyuhTamil",
       "tags": [
-        "Tata Motors Tamil",
-        "JLR case study Tamil",
-        "Ratan Tata",
-        "business Tamil",
+        "Tata Motors JLR Tamil",
+        "Ratan Tata Ford story Tamil",
+        "business case study Tamil",
+        "turnaround strategy Tamil",
         "Koshvyuh Tamil"
       ],
-      "pinned_comment": "அடுத்த கேஸ் ஸ்டடி எந்த இந்திய நிறுவனம் பற்றி வேண்டும்?",
+      "pinned_comment": "உங்கள் பார்வையில் பெரிய திருப்பம் எது — 56% தள்ளுபடி விலையா, இல்லை சீனாவின் வளர்ச்சியா?",
       "scenes": [
         {
           "id": "hook",
@@ -395,19 +422,20 @@
           "backdrop": "hook_suv.jpg",
           "mood": "amber",
           "layout": "hero",
-          "kicker": "கேஸ் ஸ்டடி • 1999 → 2008",
-          "headline": "2.3 பில்லியன் டாலர்\nவரலாற்றுத் திருப்பம்!",
-          "narration": "1999-ல் டாடா தனது கார் பிரிவை ஃபோர்டுக்கு விற்க நினைத்தது. ஆனால் 9 ஆண்டுகளுக்குப் பிறகு, அதே ஃபோர்டிடமிருந்து Jaguar Land Rover-ஐ 2.3 பில்லியன் டாலருக்கு வாங்கியது.",
+          "broll_query": "luxury dark suv headlights mist night",
+          "kicker": "M&A ஆய்வு • 1999 → 2008",
+          "headline": "ஃபோர்டு $5.3B செலவழித்தது.\nடாடா $2.3B-க்கு வாங்கியது.",
+          "narration": "1999-ல் டாடா தனது கார் பிரிவை விற்க டெட்ராய்ட் சென்றபோது, அனுபவமில்லாமல் ஏன் கார் தொழிலில் இறங்கினீர்கள் எனக் கேட்டதாக நிர்வாகிகள் தெரிவித்தனர். ஒன்பதே ஆண்டுகளில், பண நெருக்கடியில் இருந்த ஃபோர்டு, ஜாகுவார் மற்றும் லேண்ட் ரோவரை சுமார் ஐம்பத்தாறு சதவீதத் தள்ளுபடியில் வெறும் 2.3 பில்லியன் டாலருக்கு டாடாவிடம் விற்றது.",
           "visual": {
             "type": "big_stat",
-            "badge": "ரொக்க ஒப்பந்தம் • 2008",
+            "badge": "56% தள்ளுபடி ஒப்பந்தம் • 2008",
             "value": "$2.3B",
-            "count_from": 0.0,
+            "count_from": 5.3,
             "count_to": 2.3,
             "count_prefix": "$",
             "count_suffix": "B",
-            "label": "ஃபோர்டிடமிருந்து JLR வாங்கிய டாடா",
-            "sub": "உலக வணிக வரலாற்றின் துணிச்சலான முடிவு"
+            "label": "ஃபோர்டின் மொத்த செலவு: ~$5.3B (Jaguar $2.5B + Land Rover $2.75B)",
+            "sub": "2008 பண நெருக்கடியில் டாடா மோட்டார்ஸின் ரொக்கக் கொள்முதல்"
           }
         },
         {
@@ -416,15 +444,16 @@
           "backdrop": "victory_studio.jpg",
           "mood": "gold",
           "layout": "hero",
+          "broll_query": "dark gold architectural light rays minimal",
           "kicker": "கோஷ்வியூஹ் • தொகுப்பாளர்: குபேர்",
-          "headline": "நான் குபேர்,\nகோஷ்வியூஹ்",
-          "narration": "வணக்கம், நீங்கள் பார்ப்பது கோஷ்வியூஹ், நான் குபேர், இன்று நாம் பார்க்கப்போவது டாடா மோட்டார்ஸ் Jaguar Land Rover நிறுவனத்தை எப்படி உயர்த்தியது என்பதைப் பற்றி.",
+          "headline": "Tata × JLR\nஉண்மையான நிதி கணக்கு",
+          "narration": "வணக்கம், நீங்கள் பார்ப்பது கோஷ்வியூஹ், நான் குபேர்—இன்று இந்த ஒப்பந்தத்தின் கடன் நெருக்கடி, லாப மார்ஜின் திருப்பம் மற்றும் உலகளாவிய வணிக உத்தியை நேரடி எண்களுடன் பார்ப்போம்.",
           "visual": {
             "type": "big_stat",
-            "badge": "இன்றைய தலைப்பு",
+            "badge": "வணிக ஆய்வு #001",
             "value": "TATA × JLR",
-            "label": "ஃபோர்டிடமிருந்து $2.3B-க்கு JLR வாங்கி டாடா சாதித்தது எப்படி?",
-            "sub": "நிதி • உத்தி • இந்தியா & உலக வணிகம்"
+            "label": "கடன் நெருக்கடி • மார்ஜின் திருப்பம் • சீன விரிவாக்கம்",
+            "sub": "நஷ்ட நிறுவனத்திலிருந்து டாடா மோட்டார்ஸின் ~70% வருவாய் வரை"
           }
         },
         {
@@ -433,23 +462,24 @@
           "backdrop": "crash_2008.jpg",
           "mood": "crimson",
           "layout": "split_right",
-          "kicker": "பின்னணி",
-          "headline": "உலகம் ஏன் இதை\nஆபத்து என்றது?",
-          "narration": "2008 பொருளாதார மந்தநிலையில் ஆடம்பர கார் விற்பனை சரிந்தது. JLR நஷ்டம் டாடாவையும் பாதிக்கும் எனப் பலர் எச்சரித்தனர்.",
+          "broll_query": "rainy night financial district skyscrapers red",
+          "kicker": "2008 பணப்புழக்க நெருக்கடி",
+          "headline": "சந்தை ஏன் இதை\nஅபாயம் என்றது?",
+          "narration": "ஒப்பந்தம் முடிந்த சில மாதங்களிலேயே லெஹ்மன் பிரதர்ஸ் வீழ்ந்தது. ஆடம்பர கார் விற்பனை சரிந்தது; JLR பணத்தை இழந்தது; மூன்று பில்லியன் டாலர் குறுகிய காலக் கடனைத் திருப்பிக் கட்டும் அழுத்தம் டாடாவுக்கு வந்தது. பிரச்சனை பிராண்ட் அல்ல—பணப்புழக்க அழுத்தமே.",
           "visual": {
             "type": "timeline",
             "items": [
               {
                 "year": "1999",
-                "label": "கார் பிரிவை விற்க டெட்ராய்ட் பயணம்"
+                "label": "ஆரம்ப நஷ்டத்தால் டெட்ராய்ட் பேச்சு முறிந்தது"
               },
               {
                 "year": "2008",
-                "label": "மந்தநிலையில் JLR கையகப்படுத்தல்"
+                "label": "லெஹ்மன் வீழ்ச்சி & $3B குறுகிய காலக் கடன்"
               },
               {
                 "year": "2011",
-                "label": "Range Rover Evoque மாபெரும் வெற்றி"
+                "label": "Evoque லாப மார்ஜினைத் திருப்பியது"
               }
             ]
           }
@@ -460,29 +490,30 @@
           "backdrop": "factory.jpg",
           "mood": "cyan",
           "layout": "split_left",
-          "kicker": "வெற்றி உத்தி",
-          "headline": "டாடாவின் 3\nமுக்கிய நகர்வுகள்",
-          "narration": "தரத்தைக் குறைக்காமல், பிரிட்டிஷ் பொறியாளர்களுக்கு சுதந்திரம் அளித்து, புதிய மாடல்களில் முதலீடு செய்து, சீனா போன்ற உலகச் சந்தைகளில் விற்பனையை விரிவுபடுத்தியது.",
+          "broll_query": "automotive assembly factory moody amber lights",
+          "kicker": "3-படி திருப்ப உத்தி",
+          "headline": "முதலில் பணத்தைக் காப்போம்,\nபின் மார்ஜினை உயர்த்துவோம்",
+          "narration": "வழக்கமாக நெருக்கடியில் ஆய்வுச் செலவைக் குறைப்பார்கள். டாடா நேர்மாறாகச் செய்தது. முதல்படி, கடனை மறுசீரமைத்து செயல்பாட்டுச் செலவுகளைக் குறைத்தது. இரண்டாம்படி, பிரிட்டிஷ் பொறியியல் குழுவைக் காத்து Evoque போன்ற அதிக மார்ஜின் மாடல்களில் முதலீடு செய்தது. மூன்றாம்படி, 2012-ல் Chery உடன் கூட்டு சேர்ந்து சீனச் சந்தையில் நுழைந்தது.",
           "visual": {
             "type": "steps",
             "show_map_route": true,
             "route_from": "இந்தியா",
-            "route_to": "யுகே",
+            "route_to": "யுகே → சீனா",
             "items": [
               {
                 "num": "01",
-                "title": "பிராண்ட் மதிப்பு",
-                "detail": "யுகே டிசைன் குழுவுக்கு முழு சுதந்திரம்"
+                "title": "கடன் மறுசீரமைப்பு",
+                "detail": "$3B குறுகிய காலக் கடன் & செலவுக் கட்டுப்பாடு"
               },
               {
                 "num": "02",
-                "title": "புதிய முதலீடு",
-                "detail": "Evoque, Defender மாடல்களை உருவாக்கியது"
+                "title": "அதிக மார்ஜின் மாடல்கள்",
+                "detail": "UK R&D பாதுகாப்பு; Evoque & Defender வளர்ச்சி"
               },
               {
                 "num": "03",
-                "title": "உலக விரிவாக்கம்",
-                "detail": "சீனா, அமெரிக்கா, ஐரோப்பாவில் வளர்ச்சி"
+                "title": "சீனச் சந்தை விரிவாக்கம்",
+                "detail": "2012 Chery JV மூலம் உலக வருவாய் உயர்வு"
               }
             ]
           }
@@ -493,28 +524,35 @@
           "backdrop": "global_skyline.jpg",
           "mood": "amber",
           "layout": "focus_data",
-          "kicker": "முடிவு",
-          "headline": "நஷ்ட நிறுவனம்\nவளர்ச்சி இயந்திரம் ஆனது",
-          "narration": "FY24-ல் JLR ஆண்டு வருவாய் சுமார் 29 பில்லியன் பவுண்டாக உயர்ந்தது — டாடா மோட்டார்ஸின் மொத்த வருவாயில் சுமார் எழுபது சதவீதம்.",
+          "broll_query": "global financial city skyline twilight aerial",
+          "kicker": "FY24 தணிக்கை எண்கள்",
+          "headline": "ஒரு வருட வருவாய்:\nவாங்கிய விலையில் 15×",
+          "narration": "FY24 ஆண்டு அறிக்கையின்படி, JLR-ன் வருவாய் 29 பில்லியன் பவுண்ட்—சுமார் 36 பில்லியன் டாலர்—மற்றும் வரிக்கு முந்தைய லாபம் 2.2 பில்லியன் பவுண்ட். அதாவது ஒரே ஆண்டின் வருவாய், வாங்கிய விலையை விடப் பதினைந்து மடங்குக்கும் அதிகம்.",
           "visual": {
             "type": "bars",
             "unit": "USD",
-            "hero_ratio": "~15×",
+            "hero_ratio": "~15.6×",
             "items": [
               {
-                "label": "JLR வாங்கிய விலை (2008)",
+                "label": "2008 ரொக்கக் கொள்முதல் விலை",
                 "value": 2.3,
                 "display": "$2.3B",
                 "color": "secondary"
               },
               {
-                "label": "FY24 ஆண்டு வருவாய்",
+                "label": "ஃபோர்டின் ஆரம்ப செலவு (1989–2000)",
+                "value": 5.3,
+                "display": "~$5.3B",
+                "color": "accent"
+              },
+              {
+                "label": "FY24 ஆண்டு வருவாய் (£29B)",
                 "value": 36.0,
-                "display": "~$36B (£29B)",
+                "display": "~$36B",
                 "color": "primary"
               }
             ],
-            "note": "இரண்டும் USD-ல் • FY24 ≈ £29B"
+            "note": "அனைத்தும் USD கணக்கில் • FY24 லாபம்: £2.2B"
           }
         },
         {
@@ -523,22 +561,23 @@
           "backdrop": "factory.jpg",
           "mood": "emerald",
           "layout": "split_right",
-          "kicker": "வணிகப் பாடம்",
-          "headline": "பொறுமை + பிராண்ட்\n= நீண்டகால வெற்றி",
-          "narration": "நீண்டகாலப் பொறுமையும் உலகத்தரமான பிராண்டும் இணையும்போது, நெருக்கடி காலமும் மிகப்பெரிய வாய்ப்பாக மாறும்.",
+          "broll_query": "modern glass corporate boardroom night",
+          "kicker": "உண்மையான M&A பாடம்",
+          "headline": "குறைந்த விலை மட்டும்\nவெற்றி தராது",
+          "narration": "தள்ளுபடியில் வாங்குவது மட்டும் போதாது; கடன் அழுத்தத்தைத் தாங்க நிதி ஒழுக்கம் அவசியம். விலை நிர்ணய சக்தியுள்ள பிராண்டை மந்த நிலையில் வாங்கி, புதிய மாடல்களும் உலகச் சந்தையும் கைகொடுக்கும் வரை காத்திருந்ததே டாடாவின் உண்மையான பலம்.",
           "visual": {
             "type": "comparison",
-            "left_title": "குறுகிய பார்வை",
+            "left_title": "வழக்கமான அணுகுமுறை",
             "left_points": [
-              "ஆய்வு செலவு குறைப்பு",
-              "அதிக கட்டுப்பாடு",
-              "பயத்தால் பின்வாங்குதல்"
+              "ஆய்வுச் செலவைக் குறைத்தல்",
+              "குறுகிய காலக் கடன் அபாயம்",
+              "பிராண்ட் மதிப்பை இழத்தல்"
             ],
-            "right_title": "டாடா வழி",
+            "right_title": "டாடா × JLR வழி",
             "right_points": [
-              "திறமைக்கு மரியாதை",
-              "தொடர் முதலீடு",
-              "உலகளாவிய வளர்ச்சி"
+              "முதலில் கடனைக் கட்டுப்படுத்துதல்",
+              "அதிக மார்ஜின் தயாரிப்பு முதலீடு",
+              "உலக ஆடம்பரத் தேவை வளர்ச்சி"
             ]
           }
         },
@@ -548,13 +587,14 @@
           "backdrop": "victory_studio.jpg",
           "mood": "gold",
           "layout": "hero",
-          "kicker": "தினமும் ஒரு பாடம்",
-          "headline": "வணிகத்தை\nதெளிவாக அறிவோம்",
-          "narration": "இந்தியா மற்றும் உலக வணிக உத்திகளைத் தினமும் தெளிவாகத் தெரிந்துகொள்ள கோஷ்வியூஹ் தமிழை இப்போதே ஃபாலோ செய்யுங்கள்.",
+          "broll_query": "dark gold dust bokeh luxury studio",
+          "kicker": "உங்கள் கருத்து",
+          "headline": "உத்தியா, நேரமா,\nசீன வளர்ச்சியா?",
+          "narration": "இதில் பெரிய திருப்பம் எது—56 சதவீதத் தள்ளுபடி விலையா, இல்லை சீனாவின் வளர்ச்சியா? கருத்தில் சொல்லுங்கள்; உண்மையான எண்களுடனான வணிக ஆய்வுகளுக்கு கோஷ்வியூஹ் தமிழை ஃபாலோ செய்யுங்கள்.",
           "visual": {
             "type": "cta_card",
-            "title": "தினமும் புதிய கேஸ் ஸ்டடி",
-            "subtitle": "நிதி • உத்தி • இந்திய வணிகம்"
+            "title": "நேரடி உத்தி. தணிக்கை எண்கள்.",
+            "subtitle": "தினமும் புதிய வணிக ஆய்வு • இந்தியா & உலகச் சந்தை"
           }
         }
       ]
