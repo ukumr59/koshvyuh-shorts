@@ -227,7 +227,7 @@ export const FinSutraShort: React.FC<EpisodeManifest> = (props) => {
       <div
         style={{
           position: "absolute",
-          top: 944,
+          top: 938,
           left: 64,
           right: 136,
           display: "flex",
@@ -235,7 +235,12 @@ export const FinSutraShort: React.FC<EpisodeManifest> = (props) => {
           zIndex: 10,
         }}
       >
-        <Captions words={scene.words} theme={channel} fontFamily={fontFamily} />
+        <Captions
+          words={scene.words}
+          theme={channel}
+          fontFamily={fontFamily}
+          chunkSize={props.language === "ta" ? 3 : 4}
+        />
       </div>
 
       {/* Discreet Monetization-Safety Disclaimer (Always visible above platform UI) */}
@@ -243,7 +248,7 @@ export const FinSutraShort: React.FC<EpisodeManifest> = (props) => {
         <div
           style={{
             position: "absolute",
-            top: 1086,
+            top: 1122,
             left: 64,
             right: 136,
             textAlign: "center",

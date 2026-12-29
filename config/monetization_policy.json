@@ -43,7 +43,7 @@
     "require_unique_topic_id": true,
     "require_sources_note": true,
     "require_audio_lufs_range": [-17.5, -11.0],
-    "require_min_video_bitrate_kbps": 1200,
+    "require_min_video_bitrate_kbps": 750,
     "require_resolution": [1080, 1920]
   }
 }

@@ -6,11 +6,10 @@ interface Props {
   words: WordTiming[];
   theme: ChannelTheme;
   fontFamily: string;
+  chunkSize?: number;
 }
 
-const CHUNK_SIZE = 4;
-
-export const Captions: React.FC<Props> = ({ words, theme, fontFamily }) => {
+export const Captions: React.FC<Props> = ({ words, theme, fontFamily, chunkSize = 4 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -29,8 +28,8 @@ export const Captions: React.FC<Props> = ({ words, theme, fontFamily }) => {
   }
   if (activeIndex === -1) activeIndex = 0;
 
-  const chunkStart = Math.floor(activeIndex / CHUNK_SIZE) * CHUNK_SIZE;
-  const chunk = words.slice(chunkStart, chunkStart + CHUNK_SIZE);
+  const chunkStart = Math.floor(activeIndex / chunkSize) * chunkSize;
+  const chunk = words.slice(chunkStart, chunkStart + chunkSize);
 
   return (
     <div
