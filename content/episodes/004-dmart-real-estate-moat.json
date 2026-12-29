@@ -1,0 +1,245 @@
+{
+  "id": "004-dmart-real-estate-moat",
+  "category": "Unit Economics",
+  "audience": "global_and_india",
+  "requires_disclaimer": true,
+  "sources": [
+    "Avenue Supermarts (DMart) public annual reports & investor presentations"
+  ],
+  "languages": {
+    "en": {
+      "title": "D-Mart's Hidden Real Estate Secret (Why Owning Stores Beats Renting)",
+      "description": "Most retail chains rent stores and drown in rising leases. D-Mart owns most of its real estate—and uses that savings to crush competitors on price.\n\nEducational business breakdown—not financial advice.\n\n#DMart #RetailBusiness #UnitEconomics #IndiaBusiness #FinSutra",
+      "tags": ["DMart case study", "Radhakishan Damani", "India retail", "unit economics", "business strategy", "FinSutra"],
+      "pinned_comment": "If you were building a retail chain in India today, would you rent fast or buy slow?",
+      "scenes": [
+        {
+          "id": "hook",
+          "pose": "hook_point",
+          "kicker": "UNIT ECONOMICS",
+          "headline": "D-Mart Isn't Just Retail.\nIt's Real Estate.",
+          "narration": "While rival supermarkets rush to rent shiny mall space, D-Mart quietly plays a completely different game: owning most of its stores outright.",
+          "visual": {
+            "type": "big_stat",
+            "badge": "CLUSTER + OWN MODEL",
+            "value": "OWNED",
+            "label": "Vast majority of stores sit on company-owned land",
+            "sub": "Zero compounding 5–10% annual lease escalations"
+          }
+        },
+        {
+          "id": "context",
+          "pose": "think",
+          "kicker": "THE RENT TRAP",
+          "headline": "Why Rented Stores\nKill Thin Margins",
+          "narration": "Grocery retail runs on razor-thin margins. A landlord raising rent every few years eats straight into profits—forcing rivals to raise shelf prices.",
+          "visual": {
+            "type": "comparison",
+            "left_title": "LEASED CHAINS",
+            "left_points": ["Rising annual rent", "Expensive mall decor", "Forced higher prices"],
+            "right_title": "D-MART MOAT",
+            "right_points": ["Owned store plots", "No-frills warehouse look", "Everyday low prices"]
+          }
+        },
+        {
+          "id": "flywheel",
+          "pose": "explain",
+          "kicker": "THE FLYWHEEL",
+          "headline": "How Savings Feed\nMore Sales",
+          "narration": "Lower overhead lets D-Mart offer everyday low prices. Lower prices pull huge footfall. Huge footfall lets D-Mart buy directly from suppliers at better discounts.",
+          "visual": {
+            "type": "steps",
+            "items": [
+              { "num": "01", "title": "Own the Store", "detail": "Eliminates recurring mall lease bloat" },
+              { "num": "02", "title": "Cut Prices (EDLP)", "detail": "Consistent daily discounts build habit" },
+              { "num": "03", "title": "Pay Suppliers Fast", "detail": "Quick cash cycles earn deeper bulk discounts" }
+            ]
+          }
+        },
+        {
+          "id": "lesson",
+          "pose": "shocked",
+          "kicker": "GLOBAL TAKEAWAY",
+          "headline": "Slow Expansion.\nUnbreakable Margins.",
+          "narration": "D-Mart opened fewer stores than flashier rivals—yet built one of India's most profitable retail empires. Sometimes boring unit economics beats fast hype.",
+          "visual": {
+            "type": "timeline",
+            "items": [
+              { "year": "2002", "label": "First store opens in Powai, Mumbai" },
+              { "year": "CLUSTER", "label": "Expands slowly in tight, dense regions" },
+              { "year": "MOAT", "label": "Profitable scale across hundreds of stores" }
+            ]
+          }
+        },
+        {
+          "id": "cta",
+          "pose": "win",
+          "kicker": "BUSINESS BREAKDOWNS",
+          "headline": "Think Like an Owner,\nNot a Renter.",
+          "narration": "Follow FinSutra for crisp daily breakdowns of Indian and global business moats that actually last.",
+          "visual": {
+            "type": "cta_card",
+            "title": "Daily Business Moats",
+            "subtitle": "English • Hindi • Tamil"
+          }
+        }
+      ]
+    },
+    "hi": {
+      "title": "D-Mart का छुपा रियल एस्टेट सीक्रेट: किराये की बजाय खरीदना क्यों जीता?",
+      "description": "जहां ज़्यादातर सुपरमार्केट किराये की दुकानों में फंस जाते हैं, वहीं D-Mart अपनी ज़्यादातर ज़मीन खुद खरीदता है। जानें यह शानदार यूनिट इकोनॉमिक्स।\n\nकेवल शिक्षा के लिए — वित्तीय सलाह नहीं।\n\n#DMart #BusinessHindi #CaseStudyHindi #RetailIndia #FinSutraHindi",
+      "tags": ["DMart case study Hindi", "Radhakishan Damani", "retail business Hindi", "FinSutra Hindi"],
+      "pinned_comment": "अगर आप रिटेल बिज़नेस शुरू करें, तो तेज़ी से किराये पर खोलेंगे या धीरे-धीरे खरीदकर?",
+      "scenes": [
+        {
+          "id": "hook",
+          "pose": "hook_point",
+          "kicker": "यूनिट इकोनॉमिक्स",
+          "headline": "D-Mart सिर्फ रिटेल नहीं,\nरियल एस्टेट गेम है!",
+          "narration": "जब बाकी रिटेल कंपनियां महंगे मॉल किराये पर लेती रहीं, तब D-Mart ने चुपचाप एक अलग रणनीति अपनाई: ज़्यादातर स्टोर की ज़मीन खुद खरीदना।",
+          "visual": {
+            "type": "big_stat",
+            "badge": "ओनरशिप मॉडल",
+            "value": "OWNED",
+            "label": "ज़्यादातर स्टोर कंपनी की अपनी ज़मीन पर",
+            "sub": "हर साल बढ़ने वाले भारी किराये से आज़ादी"
+          }
+        },
+        {
+          "id": "context",
+          "pose": "think",
+          "kicker": "किराये का जाल",
+          "headline": "किराया क्यों खा जाता है\nरिटेल का मुनाफा?",
+          "narration": "ग्रोसरी बिज़नेस में मार्जिन बहुत कम होता है। हर कुछ साल में बढ़ता किराया सीधे मुनाफा कम करता है और ग्राहकों के लिए दाम बढ़ाने पड़ते हैं।",
+          "visual": {
+            "type": "comparison",
+            "left_title": "किराये वाले स्टोर",
+            "left_points": ["हर साल बढ़ता किराया", "महंगी सजावट का खर्च", "मज़बूरी में ऊँचे दाम"],
+            "right_title": "D-Mart मॉडल",
+            "right_points": ["अपनी ज़मीन व भवन", "साधारण वेयरहाउस लुक", "हर दिन कम कीमत"]
+          }
+        },
+        {
+          "id": "flywheel",
+          "pose": "explain",
+          "kicker": "जीत का चक्र",
+          "headline": "बचत से कैसे बढ़ती है\nबिक्री और ताकत?",
+          "narration": "कम खर्च से D-Mart रोज़ाना कम कीमत देता है। भारी भीड़ से सप्लायर को जल्दी पेमेंट मिलती है, जिससे उसे और बड़ी छूट मिल जाती है।",
+          "visual": {
+            "type": "steps",
+            "items": [
+              { "num": "01", "title": "अपनी प्रॉपर्टी", "detail": "हर महीने के भारी किराये से बचत" },
+              { "num": "02", "title": "EDLP कम दाम", "detail": "ग्राहकों में हर दिन भरोसा बनता है" },
+              { "num": "03", "title": "तेज़ कैश पेमेंट", "detail": "सप्लायर से अतिरिक्त थोक डिस्काउंट" }
+            ]
+          }
+        },
+        {
+          "id": "lesson",
+          "pose": "shocked",
+          "kicker": "असली सबक",
+          "headline": "धीमा विस्तार,\nमज़बूत मुनाफा",
+          "narration": "D-Mart ने तेज़ी के पीछे भागने के बजाय मज़बूत मुनाफे पर ध्यान दिया। यही वजह है कि सादगी अक्सर चमक-दमक से जीत जाती है।",
+          "visual": {
+            "type": "timeline",
+            "items": [
+              { "year": "2002", "label": "मुंबई के पवई में पहला स्टोर" },
+              { "year": "क्लस्टर", "label": "आस-पास के इलाकों में स्मार्ट विस्तार" },
+              { "year": "परिणाम", "label": "सैकड़ों प्रॉफिटेबल स्टोर का नेटवर्क" }
+            ]
+          }
+        },
+        {
+          "id": "cta",
+          "pose": "win",
+          "kicker": "बिज़नेस इनसाइट्स",
+          "headline": "किरायेदार नहीं,\nमालिक की तरह सोचें",
+          "narration": "हर दिन ऐसी ही दमदार बिज़नेस रणनीतियां सीखने के लिए फिनसूत्र हिंदी को फॉलो करें।",
+          "visual": {
+            "type": "cta_card",
+            "title": "हर दिन नई बिज़नेस रणनीति",
+            "subtitle": "सेव करें • शेयर करें"
+          }
+        }
+      ]
+    },
+    "ta": {
+      "title": "D-Mart-ன் ரியல் எஸ்டேட் ரகசியம்: வாடகையை விட சொந்த இடம் வென்றது எப்படி?",
+      "description": "பெரும்பாலான சூப்பர்மார்க்கெட்டுகள் வாடகைச் செலவில் சிக்கிக்கொள்ளும்போது, D-Mart பெரும்பாலான கடைகளைச் சொந்தமாக வாங்கி விலையைக் குறைக்கிறது.\n\nகல்வி நோக்கத்திற்காக மட்டுமே — நிதி ஆலோசனை அல்ல.\n\n#DMart #BusinessTamil #UnitEconomics #RetailTamil #FinSutraTamil",
+      "tags": ["DMart case study Tamil", "Radhakishan Damani Tamil", "business Tamil", "FinSutra Tamil"],
+      "pinned_comment": "நீங்கள் கடை தொடங்கினால் வேகமாக வாடகை எடுப்பீர்களா, அல்லது மெதுவாகச் சொந்த இடம் வாங்குவீர்களா?",
+      "scenes": [
+        {
+          "id": "hook",
+          "pose": "hook_point",
+          "kicker": "யூனிட் எக்கனாமிக்ஸ்",
+          "headline": "D-Mart வெறும் கடை அல்ல,\nரியல் எஸ்டேட் உத்தி!",
+          "narration": "மற்ற நிறுவனங்கள் ஆடம்பர மால்களை வாடகைக்கு எடுக்கும்போது, D-Mart தனது பெரும்பாலான கடைகளின் இடத்தைச் சொந்தமாக வாங்குகிறது.",
+          "visual": {
+            "type": "big_stat",
+            "badge": "சொந்த இட மாடல்",
+            "value": "OWNED",
+            "label": "பெரும்பாலான கடைகள் சொந்த நிலத்தில் உள்ளன",
+            "sub": "ஆண்டுதோறும் உயரும் வாடகை சுமை இல்லை"
+          }
+        },
+        {
+          "id": "context",
+          "pose": "think",
+          "kicker": "வாடகைச் சிக்கல்",
+          "headline": "வாடகை ஏன் லாபத்தைக்\nகுறைக்கிறது?",
+          "narration": "மளிகை வியாபாரத்தில் லாப வரம்பு மிகக் குறைவு. உயரும் வாடகை நேரடியாக லாபத்தைக் குறைத்து பொருட்களின் விலையை உயர வைக்கிறது.",
+          "visual": {
+            "type": "comparison",
+            "left_title": "வாடகைக் கடைகள்",
+            "left_points": ["உயரும் வாடகை", "ஆடம்பர செலவுகள்", "அதிக பொருள் விலை"],
+            "right_title": "D-Mart வழி",
+            "right_points": ["சொந்த இடம்", "எளிய வடிவமைப்பு", "தினமும் குறைந்த விலை"]
+          }
+        },
+        {
+          "id": "flywheel",
+          "pose": "explain",
+          "kicker": "வெற்றிச் சுழற்சி",
+          "headline": "சேமிப்பு எப்படி\nவிற்பனையை உயர்த்துகிறது?",
+          "narration": "குறைந்த செலவால் தினமும் தள்ளுபடி விலை வழங்க முடிகிறது. அதிக கூட்டத்தால் சப்ளையர்களுக்கு விரைவாகப் பணம் கொடுத்து கூடுதல் தள்ளுபடி பெறுகிறது.",
+          "visual": {
+            "type": "steps",
+            "items": [
+              { "num": "01", "title": "சொந்தக் கட்டிடம்", "detail": "தொடர் வாடகைச் செலவு இல்லை" },
+              { "num": "02", "title": "தினசரி குறைந்த விலை", "detail": "நுகர்வோரிடம் தொடர் நம்பிக்கை" },
+              { "num": "03", "title": "விரைவான பணம்", "detail": "சப்ளையரிடம் அதிக தள்ளுபடி" }
+            ]
+          }
+        },
+        {
+          "id": "lesson",
+          "pose": "shocked",
+          "kicker": "வணிகப் பாடம்",
+          "headline": "மெதுவான வளர்ச்சி,\nநிலையான லாபம்",
+          "narration": "வேகமாக வளர்வதை விட, உறுதியான லாபக் கட்டமைப்பை உருவாக்குவதே நீண்டகால வெற்றிக்கு வழி என்பதை D-Mart நிரூபித்தது.",
+          "visual": {
+            "type": "timeline",
+            "items": [
+              { "year": "2002", "label": "மும்பை பவாய் பகுதியில் முதல் கடை" },
+              { "year": "CLUSTER", "label": "குறிப்பிட்ட பகுதிகளில் அடர்த்தியான வளர்ச்சி" },
+              { "year": "MOAT", "label": "நூற்றுக்கணக்கான லாபகரமான கடைகள்" }
+            ]
+          }
+        },
+        {
+          "id": "cta",
+          "pose": "win",
+          "kicker": "தினசரி வணிகப் பாடம்",
+          "headline": "உரிமையாளரைப் போல\nசிந்தியுங்கள்",
+          "narration": "தினமும் இதுபோன்ற உண்மையான வணிக உத்திகளைக் கற்க ஃபின்சூத்ரா தமிழை இப்போதே ஃபாலோ செய்யுங்கள்.",
+          "visual": {
+            "type": "cta_card",
+            "title": "தினமும் வணிக ரகசியங்கள்",
+            "subtitle": "சேவ் செய்யுங்கள் • பகிருங்கள்"
+          }
+        }
+      ]
+    }
+  }
+}

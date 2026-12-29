@@ -1,0 +1,245 @@
+{
+  "id": "005-zerodha-zero-ad-engine",
+  "category": "Bootstrap Strategy",
+  "audience": "global_and_india",
+  "requires_disclaimer": true,
+  "sources": [
+    "Zerodha public company filings & founder blog disclosures"
+  ],
+  "languages": {
+    "en": {
+      "title": "How Zerodha Built a Profit Machine With $0 in Ad Spend",
+      "description": "Most startups raise millions in VC cash and burn it on ads. Zerodha took zero VC funding, priced brokerage simply, and educated users into loyal customers.\n\nEducational only—not financial advice.\n\n#Zerodha #Bootstrap #StartupIndia #BusinessCaseStudy #FinSutra",
+      "tags": ["Zerodha case study", "Nithin Kamath", "bootstrapped startup India", "business strategy", "FinSutra"],
+      "pinned_comment": "What product have you recommended purely because it didn't annoy you with spam?",
+      "scenes": [
+        {
+          "id": "hook",
+          "pose": "hook_point",
+          "kicker": "BOOTSTRAP CASE STUDY",
+          "headline": "Zero VC Cash.\nZero Paid Ads.",
+          "narration": "While fintech rivals raised hundreds of millions and plastered ads everywhere, India's biggest brokerage quietly took zero venture capital.",
+          "visual": {
+            "type": "big_stat",
+            "badge": "BOOTSTRAPPED GIANT",
+            "value": "$0 VC",
+            "label": "No outside investors forcing reckless ad burn",
+            "sub": "Profitable, disciplined growth since day one"
+          }
+        },
+        {
+          "id": "problem",
+          "pose": "think",
+          "kicker": "THE OLD INDUSTRY",
+          "headline": "Confusing Fees &\nEndless Sales Calls",
+          "narration": "Legacy brokers charged percentage commissions and pushed aggressive tips. Active traders wanted clarity, speed, and honest flat pricing.",
+          "visual": {
+            "type": "comparison",
+            "left_title": "LEGACY BROKERS",
+            "left_points": ["Percentage fees", "Heavy branch overhead", "Aggressive cold calling"],
+            "right_title": "ZERODHA MODEL",
+            "right_points": ["Simple flat fee", "Fast clean platform", "No spam or tips"]
+          }
+        },
+        {
+          "id": "engine",
+          "pose": "explain",
+          "kicker": "THE GROWTH ENGINE",
+          "headline": "Content + Trust\nReplaced Ad Spend",
+          "narration": "Instead of buying billboards, Zerodha built Varsity—free high-quality finance lessons—turning learners into organic word-of-mouth advocates.",
+          "visual": {
+            "type": "steps",
+            "items": [
+              { "num": "01", "title": "Fix the Pain", "detail": "Cut friction with transparent flat pricing" },
+              { "num": "02", "title": "Educate Free", "detail": "Varsity teaches markets without pushy sales" },
+              { "num": "03", "title": "Compound Trust", "detail": "Organic referrals crush paid acquisition cost" }
+            ]
+          }
+        },
+        {
+          "id": "takeaway",
+          "pose": "shocked",
+          "kicker": "GLOBAL LESSON",
+          "headline": "Trust Is the Cheapest\nGrowth Channel",
+          "narration": "When you have no VCs demanding growth at any cost, you can say no to dark patterns—and customers reward you with loyalty and high margins.",
+          "visual": {
+            "type": "timeline",
+            "items": [
+              { "year": "2010", "label": "Launched lean in Bengaluru" },
+              { "year": "NO ADS", "label": "Grew via community, Kite UX & Varsity" },
+              { "year": "EDGE", "label": "Clean brand trust beats noisy spending" }
+            ]
+          }
+        },
+        {
+          "id": "cta",
+          "pose": "win",
+          "kicker": "DAILY CASE STUDIES",
+          "headline": "Build Value First.\nRevenue Follows.",
+          "narration": "Follow FinSutra for honest, high-signal business breakdowns across India and global markets.",
+          "visual": {
+            "type": "cta_card",
+            "title": "Zero-Hype Business Strategy",
+            "subtitle": "New Short Every Day"
+          }
+        }
+      ]
+    },
+    "hi": {
+      "title": "बिना एक रुपया विज्ञापन पर खर्च किए Zerodha कैसे बना प्रॉफिट मशीन?",
+      "description": "जहां बाकी स्टार्टअप्स करोड़ों की फंडिंग विज्ञापनों में फूंक देते हैं, वहीं Zerodha ने बिना VC फंडिंग और बिना पेड ऐड के विश्वास से बड़ा बिज़नेस खड़ा किया।\n\nकेवल शिक्षा के लिए — वित्तीय सलाह नहीं।\n\n#Zerodha #StartupHindi #Bootstrap #BusinessHindi #FinSutraHindi",
+      "tags": ["Zerodha case study Hindi", "Nithin Kamath", "startup India Hindi", "FinSutra Hindi"],
+      "pinned_comment": "आपको सबसे ज़्यादा किस चीज़ ने प्रभावित किया — बिना VC या बिना Ads?",
+      "scenes": [
+        {
+          "id": "hook",
+          "pose": "hook_point",
+          "kicker": "बूटस्ट्रैप केस स्टडी",
+          "headline": "न VC फंडिंग,\nन बड़े विज्ञापन!",
+          "narration": "जहां बाकी फिनटेक कंपनियां करोड़ों रुपये विज्ञापनों पर खर्च करती हैं, वहीं भारत के सबसे बड़े ब्रोकर ने बिना बाहर की फंडिंग के रिकॉर्ड मुनाफा बनाया।",
+          "visual": {
+            "type": "big_stat",
+            "badge": "बूटस्ट्रैप्ड सफलता",
+            "value": "$0 VC",
+            "label": "कोई बाहरी निवेशक नहीं, कोई बेकार खर्च नहीं",
+            "sub": "पहले दिन से मज़बूत और टिकाऊ मॉडल"
+          }
+        },
+        {
+          "id": "problem",
+          "pose": "think",
+          "kicker": "पुरानी समस्या",
+          "headline": "जटिल फीस और\nबार-बार सेल्स कॉल्स",
+          "narration": "पुराने ब्रोकर्स प्रतिशत कमीशन लेते थे और ग्राहकों को टिप्स देते थे। लोग एक साफ़, तेज़ और ईमानदार प्लेटफॉर्म चाहते थे।",
+          "visual": {
+            "type": "comparison",
+            "left_title": "पुराने ब्रोकर्स",
+            "left_points": ["परसेंटेज कमीशन", "महंगे ऑफिस", "अनचाही सेल्स कॉल्स"],
+            "right_title": "Zerodha मॉडल",
+            "right_points": ["सीधी फ्लैट फीस", "तेज़ डिजिटल ऐप", "कोई स्पैम नहीं"]
+          }
+        },
+        {
+          "id": "engine",
+          "pose": "explain",
+          "kicker": "असली ग्रोथ इंजन",
+          "headline": "विज्ञापन की जगह\nएजुकेशन और भरोसा",
+          "narration": "बड़े होर्डिंग लगाने के बजाय Zerodha ने Varsity बनाया—फ्री फाइनेंस लर्निंग। सीखने वाले ग्राहक खुद ब्रांड का प्रचार करने लगे।",
+          "visual": {
+            "type": "steps",
+            "items": [
+              { "num": "01", "title": "सही समाधान", "detail": "पारदर्शी और आसान प्राइसिंग" },
+              { "num": "02", "title": "फ्री शिक्षा", "detail": "Varsity से बिना दबाव के सीखें" },
+              { "num": "03", "title": "वर्ड-ऑफ-माउथ", "detail": "ग्राहक ही सबसे बड़ी मार्केटिंग बने" }
+            ]
+          }
+        },
+        {
+          "id": "takeaway",
+          "pose": "shocked",
+          "kicker": "ग्लोबल सबक",
+          "headline": "भरोसा सबसे सस्ता\nमार्केटिंग चैनल है",
+          "narration": "जब निवेशकों का दबाव नहीं होता, तो कंपनी सही फैसले लेती है—और लंबे समय में ग्राहक सबसे बड़ा मुनाफा देते हैं।",
+          "visual": {
+            "type": "timeline",
+            "items": [
+              { "year": "2010", "label": "बेंगलुरु में सादगी से शुरुआत" },
+              { "year": "NO ADS", "label": "कम्युनिटी और शिक्षा से ग्रोथ" },
+              { "year": "नतीजा", "label": "ऊंचा मुनाफा और गहरा भरोसा" }
+            ]
+          }
+        },
+        {
+          "id": "cta",
+          "pose": "win",
+          "kicker": "रोज़ नया ज्ञान",
+          "headline": "पहले वैल्यू दें,\nग्रोथ खुद आएगी",
+          "narration": "ऐसी ही असली बिज़नेस कहानियां रोज़ देखने के लिए फिनसूत्र हिंदी को फॉलो करें।",
+          "visual": {
+            "type": "cta_card",
+            "title": "हर दिन असली बिज़नेस लॉजिक",
+            "subtitle": "सेव करें • शेयर करें"
+          }
+        }
+      ]
+    },
+    "ta": {
+      "title": "விளம்பரத்திற்கு ₹0 செலவில் Zerodha லாப இயந்திரமாக மாறியது எப்படி?",
+      "description": "பல ஸ்டார்ட்அப்கள் முதலீட்டை விளம்பரங்களில் செலவிடும்போது, Zerodha VC முதலீடு இல்லாமலும் விளம்பரம் இல்லாமலும் நம்பிக்கையால் வளர்ந்தது.\n\nகல்வி நோக்கத்திற்காக மட்டுமே — நிதி ஆலோசனை அல்ல.\n\n#Zerodha #StartupTamil #BusinessTamil #Bootstrap #FinSutraTamil",
+      "tags": ["Zerodha case study Tamil", "Nithin Kamath Tamil", "business Tamil", "FinSutra Tamil"],
+      "pinned_comment": "விளம்பரம் இல்லாமல் நம்பிக்கையால் மட்டுமே வளர்ந்த உங்களுக்குப் பிடித்த பிராண்ட் எது?",
+      "scenes": [
+        {
+          "id": "hook",
+          "pose": "hook_point",
+          "kicker": "பூட்ஸ்ட்ராப் கேஸ் ஸ்டடி",
+          "headline": "VC முதலீடும் இல்லை,\nபெரிய விளம்பரமும் இல்லை!",
+          "narration": "மற்ற நிறுவனங்கள் கோடி கணக்கில் விளம்பரம் செய்தபோது, இந்தியாவின் முன்னணி புரோக்கர் நிறுவனம் வெளி முதலீடு இல்லாமலே சாதனை லாபம் ஈட்டியது.",
+          "visual": {
+            "type": "big_stat",
+            "badge": "சுயநிதி வெற்றி",
+            "value": "$0 VC",
+            "label": "வீண் விளம்பரச் செலவுக்கு அழுத்தம் இல்லை",
+            "sub": "முதல் நாளிலிருந்தே நிலையான வளர்ச்சி"
+          }
+        },
+        {
+          "id": "problem",
+          "pose": "think",
+          "kicker": "பழைய பிரச்சனை",
+          "headline": "குழப்பமான கட்டணமும்\nதொல்லை தரும் அழைப்புகளும்",
+          "narration": "பழைய நிறுவனங்கள் சதவீதக் கமிஷனும் விற்பனை அழைப்புகளும் செய்தன. வாடிக்கையாளர்கள் வெளிப்படையான, வேகமான தளத்தை விரும்பினர்.",
+          "visual": {
+            "type": "comparison",
+            "left_title": "பழைய முறை",
+            "left_points": ["சதவீதக் கமிஷன்", "அதிக கிளை செலவு", "விற்பனை தொல்லை"],
+            "right_title": "Zerodha வழி",
+            "right_points": ["எளிய நிலையான கட்டணம்", "வேகமான தளம்", "ஸ்பேம் இல்லை"]
+          }
+        },
+        {
+          "id": "engine",
+          "pose": "explain",
+          "kicker": "வளர்ச்சி உத்தி",
+          "headline": "விளம்பரத்திற்குப் பதில்\nகல்வியும் நம்பிக்கையும்",
+          "narration": "Zerodha உருவாக்கிய Varsity என்ற இலவசக் கல்வித் தளம், கற்றுக்கொள்ளும் பயனர்களை விசுவாசமான வாடிக்கையாளர்களாக மாற்றியது.",
+          "visual": {
+            "type": "steps",
+            "items": [
+              { "num": "01", "title": "வெளிப்படைத்தன்மை", "detail": "தெளிவான கட்டண அமைப்பு" },
+              { "num": "02", "title": "இலவசக் கல்வி", "detail": "Varsity மூலம் எளிய புரிதல்" },
+              { "num": "03", "title": "நம்பிக்கை வளர்ச்சி", "detail": "பயனர்களின் பரிந்துரையே விளம்பரம்" }
+            ]
+          }
+        },
+        {
+          "id": "takeaway",
+          "pose": "shocked",
+          "kicker": "உலகப் பாடம்",
+          "headline": "நம்பிக்கையே மிக\nமலிவான வளர்ச்சி வழி",
+          "narration": "வெளி அழுத்தம் இல்லாததால் நேர்மையான முடிவுகள் எடுக்க முடிந்தது; அதுவே நீண்டகால லாபத்திற்கு வழிவகுத்தது.",
+          "visual": {
+            "type": "timeline",
+            "items": [
+              { "year": "2010", "label": "பெங்களூருவில் எளிய தொடக்கம்" },
+              { "year": "NO ADS", "label": "சமூகம் மற்றும் கல்வியால் வளர்ச்சி" },
+              { "year": "EDGE", "label": "ஆழமான நம்பிக்கை + உயர்ந்த லாபம்" }
+            ]
+          }
+        },
+        {
+          "id": "cta",
+          "pose": "win",
+          "kicker": "தினசரி கேஸ் ஸ்டடி",
+          "headline": "முதலில் மதிப்பு தாருங்கள்,\nவளர்ச்சி தானாக வரும்",
+          "narration": "இதுபோன்ற தெளிவான வணிக உத்திகளைத் தினமும் தெரிந்துகொள்ள ஃபின்சூத்ரா தமிழை ஃபாலோ செய்யுங்கள்.",
+          "visual": {
+            "type": "cta_card",
+            "title": "தினமும் உண்மையான வணிகப் பாடம்",
+            "subtitle": "சேவ் செய்யுங்கள் • பகிருங்கள்"
+          }
+        }
+      ]
+    }
+  }
+}

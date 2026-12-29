@@ -1,0 +1,105 @@
+{
+  "brand_name": "FinSutra",
+  "character_name": "Sutra",
+  "default_target_duration_sec": [32, 58],
+  "resolution": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "safe_zone": {
+    "top_px": 170,
+    "bottom_px": 340,
+    "left_px": 64,
+    "right_px": 136
+  },
+  "audio": {
+    "target_lufs": -14.0,
+    "true_peak_db": -1.5,
+    "sfx_gain_db": -16.0,
+    "bgm_gain_db": -25.0
+  },
+  "channels": {
+    "en": {
+      "code": "en",
+      "label": "FinSutra Global",
+      "handle": "@FinSutraGlobal",
+      "language_name": "English",
+      "tts_voice": "en-IN-PrabhatNeural",
+      "tts_fallback_voices": ["en-IN-NeerjaNeural", "en-US-AndrewNeural"],
+      "tts_rate": "+6%",
+      "tts_pitch": "+0Hz",
+      "font_family": "Plus Jakarta Sans",
+      "font_fallback": "Noto Sans",
+      "accent_primary": "#F59E0B",
+      "accent_secondary": "#10B981",
+      "bg_glow": "#0D3B32",
+      "disclaimer": "Educational breakdown • Not financial advice",
+      "cta_badge": "FOLLOW @FinSutraGlobal",
+      "youtube_category_id": "27",
+      "default_hashtags": ["#BusinessCaseStudy", "#IndiaBusiness", "#FinanceShorts", "#GlobalBusiness", "#FinSutra"],
+      "env": {
+        "yt_client_id": "YT_CLIENT_ID",
+        "yt_client_secret": "YT_CLIENT_SECRET",
+        "yt_refresh_token": "YT_REFRESH_TOKEN_EN",
+        "ig_user_id": "IG_USER_ID_EN",
+        "ig_access_token": "IG_ACCESS_TOKEN_EN",
+        "ig_fallback_token": "META_SYSTEM_USER_TOKEN"
+      }
+    },
+    "hi": {
+      "code": "hi",
+      "label": "FinSutra Hindi",
+      "handle": "@FinSutraHindi",
+      "language_name": "Hindi",
+      "tts_voice": "hi-IN-MadhurNeural",
+      "tts_fallback_voices": ["hi-IN-SwaraNeural"],
+      "tts_rate": "+4%",
+      "tts_pitch": "+0Hz",
+      "font_family": "Noto Sans Devanagari",
+      "font_fallback": "Plus Jakarta Sans",
+      "accent_primary": "#FB923C",
+      "accent_secondary": "#14B8A6",
+      "bg_glow": "#103D37",
+      "disclaimer": "केवल शिक्षा के लिए • वित्तीय सलाह नहीं",
+      "cta_badge": "FOLLOW • @FinSutraHindi",
+      "youtube_category_id": "27",
+      "default_hashtags": ["#BusinessHindi", "#FinanceHindi", "#CaseStudyHindi", "#IndianBusiness", "#FinSutraHindi"],
+      "env": {
+        "yt_client_id": "YT_CLIENT_ID",
+        "yt_client_secret": "YT_CLIENT_SECRET",
+        "yt_refresh_token": "YT_REFRESH_TOKEN_HI",
+        "ig_user_id": "IG_USER_ID_HI",
+        "ig_access_token": "IG_ACCESS_TOKEN_HI",
+        "ig_fallback_token": "META_SYSTEM_USER_TOKEN"
+      }
+    },
+    "ta": {
+      "code": "ta",
+      "label": "FinSutra Tamil",
+      "handle": "@FinSutraTamil",
+      "language_name": "Tamil",
+      "tts_voice": "ta-IN-ValluvarNeural",
+      "tts_fallback_voices": ["ta-IN-PallaviNeural"],
+      "tts_rate": "+2%",
+      "tts_pitch": "+0Hz",
+      "font_family": "Noto Sans Tamil",
+      "font_fallback": "Plus Jakarta Sans",
+      "accent_primary": "#FBBF24",
+      "accent_secondary": "#2DD4BF",
+      "bg_glow": "#0C3A38",
+      "disclaimer": "கல்வி நோக்கத்திற்காக • நிதி ஆலோசனை அல்ல",
+      "cta_badge": "FOLLOW • @FinSutraTamil",
+      "youtube_category_id": "27",
+      "default_hashtags": ["#BusinessTamil", "#FinanceTamil", "#CaseStudyTamil", "#IndiaBusiness", "#FinSutraTamil"],
+      "env": {
+        "yt_client_id": "YT_CLIENT_ID",
+        "yt_client_secret": "YT_CLIENT_SECRET",
+        "yt_refresh_token": "YT_REFRESH_TOKEN_TA",
+        "ig_user_id": "IG_USER_ID_TA",
+        "ig_access_token": "IG_ACCESS_TOKEN_TA",
+        "ig_fallback_token": "META_SYSTEM_USER_TOKEN"
+      }
+    }
+  }
+}

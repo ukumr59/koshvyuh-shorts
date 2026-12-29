@@ -1,0 +1,247 @@
+{
+  "id": "002-foreign-brand-india-entry",
+  "category": "India Market Playbook",
+  "audience": "global_and_india",
+  "requires_disclaimer": true,
+  "sources": [
+    "DPIIT Consolidated FDI Policy Framework (India)",
+    "Maruti-Suzuki & Tata-Starbucks public JV structures",
+    "Jubilant FoodWorks public franchise disclosures"
+  ],
+  "languages": {
+    "en": {
+      "title": "3 Legal Ways Global Brands Enter India (Without Burning Cash)",
+      "description": "Want to launch a global business in India? Here are the 3 proven entry structures—Wholly Owned Subsidiary, Joint Venture, and Master Franchise—with real examples.\n\nEducational only—not legal or financial advice.\n\n#IndiaBusiness #DoingBusinessInIndia #GlobalFounders #BusinessStrategy #FinSutra",
+      "tags": ["doing business in India", "India market entry", "foreign company India", "JV vs franchise", "India FDI", "FinSutra"],
+      "pinned_comment": "If you were launching a global brand in India tomorrow, which route would you pick: WOS, JV, or Franchise?",
+      "scenes": [
+        {
+          "id": "hook",
+          "pose": "hook_point",
+          "kicker": "INDIA MARKET PLAYBOOK",
+          "headline": "Want to Enter India?\nPick the Right Door.",
+          "narration": "Over 1.4 billion consumers make India irresistible—but global brands lose millions picking the wrong legal entry structure on day one.",
+          "visual": {
+            "type": "big_stat",
+            "badge": "WORLD'S #1 POPULATION",
+            "value": "1.4B+",
+            "label": "Massive diverse market — 22 major languages",
+            "sub": "Distribution & regulation vary state by state"
+          }
+        },
+        {
+          "id": "options",
+          "pose": "explain",
+          "kicker": "THE 3 ENTRY MODELS",
+          "headline": "Choose Based on\nControl vs Speed",
+          "narration": "There are three proven ways foreign companies enter India: a Wholly Owned Subsidiary, a Joint Venture, or a Master Franchise model.",
+          "visual": {
+            "type": "steps",
+            "items": [
+              { "num": "01", "title": "Wholly Owned (WOS)", "detail": "Up to 100% ownership in eligible sectors (tech, mfg)" },
+              { "num": "02", "title": "Joint Venture (JV)", "detail": "Pair global IP with trusted Indian partner" },
+              { "num": "03", "title": "Master Franchise", "detail": "Zero heavy capex—local operator scales stores" }
+            ]
+          }
+        },
+        {
+          "id": "examples",
+          "pose": "think",
+          "kicker": "REAL EXAMPLES",
+          "headline": "How Giants Did It\nin India",
+          "narration": "Suzuki partnered with Maruti for mass-market trust. Starbucks teamed up with Tata for prime real estate. Domino's scaled thousands of stores via a local master franchise.",
+          "visual": {
+            "type": "timeline",
+            "items": [
+              { "year": "JV", "label": "Maruti Suzuki & Tata Starbucks — shared strength" },
+              { "year": "FRN", "label": "Domino's via Jubilant — rapid store rollout" },
+              { "year": "WOS", "label": "Global SaaS & R&D centers — full IP control" }
+            ]
+          }
+        },
+        {
+          "id": "tradeoff",
+          "pose": "shocked",
+          "kicker": "THE BIGGEST MISTAKE",
+          "headline": "Don't Copy-Paste\nYour US/EU Pricing",
+          "narration": "The legal entity only gets you inside. Winning requires local unit economics—smaller pack sizes, UPI-first checkout, and price tiers built for Indian volume.",
+          "visual": {
+            "type": "comparison",
+            "left_title": "WRONG MOVE",
+            "left_points": ["Copy Western pricing", "Ignore state taxes", "Skip local partner"],
+            "right_title": "SMART MOVE",
+            "right_points": ["Design for volume", "UPI-native billing", "Localize early"]
+          }
+        },
+        {
+          "id": "cta",
+          "pose": "win",
+          "kicker": "GLOBAL × INDIA",
+          "headline": "Master India's\nBusiness Rules",
+          "narration": "Save this before pitching India expansion, and follow FinSutra for practical business guides made for global founders and Indian builders.",
+          "visual": {
+            "type": "cta_card",
+            "title": "India Business Playbooks Daily",
+            "subtitle": "Save • Share with a founder"
+          }
+        }
+      ]
+    },
+    "hi": {
+      "title": "विदेशी कंपनियां भारत में बिज़नेस कैसे शुरू करती हैं? 3 कानूनी तरीके",
+      "description": "दुनिया भर के बड़े ब्रांड भारत के 140 करोड़+ बाज़ार में एंट्री के लिए कौन-से 3 कानूनी मॉडल इस्तेमाल करते हैं? WOS, JV और फ्रैंचाइज़ मॉडल का आसान विश्लेषण।\n\nकेवल शिक्षा के लिए — कानूनी या वित्तीय सलाह नहीं।\n\n#BusinessHindi #IndiaMarket #StartupIndia #GlobalBusiness #FinSutraHindi",
+      "tags": ["foreign brand India entry", "joint venture Hindi", "franchise model India", "business Hindi", "FinSutra Hindi"],
+      "pinned_comment": "आपकी नज़र में भारत में एंट्री का सबसे तेज़ तरीका कौन सा है — JV या Franchise?",
+      "scenes": [
+        {
+          "id": "hook",
+          "pose": "hook_point",
+          "kicker": "इंडिया मार्केट प्लेबुक",
+          "headline": "भारत में एंट्री?\nसही मॉडल चुनें!",
+          "narration": "140 करोड़ से ज़्यादा ग्राहक भारत को दुनिया का सबसे बड़ा अवसर बनाते हैं—लेकिन गलत स्ट्रक्चर चुनने पर विदेशी कंपनियां करोड़ों गंवा देती हैं।",
+          "visual": {
+            "type": "big_stat",
+            "badge": "दुनिया का सबसे बड़ा बाज़ार",
+            "value": "140Cr+",
+            "label": "विशाल उपभोक्ता बाज़ार — अलग-अलग राज्य व भाषाएं",
+            "sub": "सही पार्टनर और नियम समझना ज़रूरी है"
+          }
+        },
+        {
+          "id": "options",
+          "pose": "explain",
+          "kicker": "3 मुख्य रास्ते",
+          "headline": "कंट्रोल बनाम रफ़्तार\nका चुनाव",
+          "narration": "विदेशी ब्रांड तीन तरीकों से भारत आते हैं: हंड्रेड परसेंट सब्सिडियरी, जॉइंट वेंचर, या मास्टर फ्रैंचाइज़ी मॉडल।",
+          "visual": {
+            "type": "steps",
+            "items": [
+              { "num": "01", "title": "Wholly Owned (WOS)", "detail": "मंज़ूर सेक्टर में 100% विदेशी मालिकाना हक" },
+              { "num": "02", "title": "Joint Venture (JV)", "detail": "ग्लोबल ब्रांड + भारतीय पार्टनर का भरोसा" },
+              { "num": "03", "title": "Master Franchise", "detail": "कम निवेश में लोकल ऑपरेटर से तेज़ विस्तार" }
+            ]
+          }
+        },
+        {
+          "id": "examples",
+          "pose": "think",
+          "kicker": "असली उदाहरण",
+          "headline": "बड़े ब्रांड्स ने\nकैसे किया?",
+          "narration": "सुज़ुकी ने मारुति के साथ हाथ मिलाया। स्टारबक्स ने टाटा से साझेदारी की। और डोमिनोज़ ने लोकल मास्टर फ्रैंचाइज़ी के ज़रिये हज़ारों स्टोर खोले।",
+          "visual": {
+            "type": "timeline",
+            "items": [
+              { "year": "JV", "label": "मारुति सुज़ुकी और टाटा स्टारबक्स मॉडल" },
+              { "year": "FRN", "label": "जुबिलेंट के ज़रिये डोमिनोज़ का विस्तार" },
+              { "year": "WOS", "label": "टेक और R&D सेंटर्स पर पूरा नियंत्रण" }
+            ]
+          }
+        },
+        {
+          "id": "tradeoff",
+          "pose": "shocked",
+          "kicker": "सबसे बड़ी गलती",
+          "headline": "पश्चिमी कीमतें सीधे\nमत कॉपी करें",
+          "narration": "सिर्फ रजिस्ट्रेशन से जीत नहीं मिलती। भारत में छोटे पैक, UPI पेमेंट और वॉल्यूम के हिसाब से सही कीमत रखना सबसे बड़ा सीक्रेट है।",
+          "visual": {
+            "type": "comparison",
+            "left_title": "गलत तरीका",
+            "left_points": ["सीधे विदेशी कीमत", "नियमों की अनदेखी", "लोकल समझ न होना"],
+            "right_title": "स्मार्ट तरीका",
+            "right_points": ["वॉल्यूम प्राइसिंग", "UPI-रेडी सिस्टम", "लोकल पार्टनरशिप"]
+          }
+        },
+        {
+          "id": "cta",
+          "pose": "win",
+          "kicker": "ग्लोबल × इंडिया",
+          "headline": "बिज़नेस की असली\nरणनीति सीखें",
+          "narration": "यह वीडियो किसी फाउंडर दोस्त को शेयर करें और रोज़ प्रैक्टिकल बिज़नेस नॉलेज के लिए फिनसूत्र हिंदी को फॉलो करें।",
+          "visual": {
+            "type": "cta_card",
+            "title": "हर दिन नया इंडिया मार्केट लेसन",
+            "subtitle": "सेव करें • दोस्तों के साथ शेयर करें"
+          }
+        }
+      ]
+    },
+    "ta": {
+      "title": "வெளிநாட்டு நிறுவனங்கள் இந்தியாவில் நுழையும் 3 சட்டப்பூர்வ வழிகள்",
+      "description": "உலகப் பிராண்டுகள் இந்திய சந்தையில் நுழையப் பயன்படுத்தும் 3 முக்கிய வணிக அமைப்புகள் — WOS, Joint Venture மற்றும் Master Franchise.\n\nகல்வி நோக்கத்திற்காக மட்டுமே — சட்ட அல்லது நிதி ஆலோசனை அல்ல.\n\n#BusinessTamil #IndiaBusiness #GlobalFounders #StartupTamil #FinSutraTamil",
+      "tags": ["doing business in India Tamil", "India market entry Tamil", "JV franchise Tamil", "FinSutra Tamil"],
+      "pinned_comment": "இந்தியாவில் தொழில் தொடங்க சிறந்த வழி எது: JV அல்லது Franchise?",
+      "scenes": [
+        {
+          "id": "hook",
+          "pose": "hook_point",
+          "kicker": "இந்திய சந்தை வழிகாட்டி",
+          "headline": "இந்திய சந்தையில் நுழைய\nசரியான வழி எது?",
+          "narration": "140 கோடிக்கும் அதிகமான மக்கள் தொகை கொண்ட இந்தியா மிகப்பெரிய சந்தை. ஆனால் தவறான வணிக அமைப்பைத் தேர்ந்தெடுத்தால் கோடி கணக்கில் இழப்பு ஏற்படும்.",
+          "visual": {
+            "type": "big_stat",
+            "badge": "உலகின் மிகப்பெரிய சந்தை",
+            "value": "140Cr+",
+            "label": "விரிவான நுகர்வோர் சந்தை — பல மாநில மொழிகள்",
+            "sub": "சரியான சட்ட அமைப்பும் கூட்டாளரும் அவசியம்"
+          }
+        },
+        {
+          "id": "options",
+          "pose": "explain",
+          "kicker": "3 முக்கிய மாதிரிகள்",
+          "headline": "கட்டுப்பாடு vs வேகம்\nஎதைத் தேர்ந்தெடுப்பது?",
+          "narration": "வெளிநாட்டு நிறுவனங்கள் மூன்று வழிகளில் இந்தியாவில் நுழைகின்றன: முழு உரிமை நிறுவனம், கூட்டு முயற்சி, அல்லது மாஸ்டர் ஃபிரான்சைஸ்.",
+          "visual": {
+            "type": "steps",
+            "items": [
+              { "num": "01", "title": "Wholly Owned (WOS)", "detail": "அனுமதிக்கப்பட்ட துறைகளில் 100% உரிமை" },
+              { "num": "02", "title": "Joint Venture (JV)", "detail": "உலகப் பிராண்ட் + இந்தியக் கூட்டாளி" },
+              { "num": "03", "title": "Master Franchise", "detail": "குறைந்த மூலதனத்தில் வேகமான விரிவாக்கம்" }
+            ]
+          }
+        },
+        {
+          "id": "examples",
+          "pose": "think",
+          "kicker": "உண்மை உதாரணங்கள்",
+          "headline": "பெரிய நிறுவனங்கள்\nசெய்தது என்ன?",
+          "narration": "சுஸுகி மாருதியுடன் இணைந்தது. ஸ்டார்பக்ஸ் டாடாவுடன் கூட்டணி அமைத்தது. டோமினோஸ் உள்ளூர் ஃபிரான்சைஸ் மூலம் ஆயிரக்கணக்கான கிளைகளைத் திறந்தது.",
+          "visual": {
+            "type": "timeline",
+            "items": [
+              { "year": "JV", "label": "மாருதி சுஸுகி & டாடா ஸ்டார்பக்ஸ்" },
+              { "year": "FRN", "label": "ஜூபிலண்ட் மூலம் டோமினோஸ் வளர்ச்சி" },
+              { "year": "WOS", "label": "டெக் மற்றும் R&D மையங்களில் முழு உரிமை" }
+            ]
+          }
+        },
+        {
+          "id": "tradeoff",
+          "pose": "shocked",
+          "kicker": "பெரிய தவறு",
+          "headline": "மேற்கத்திய விலையை\nஅப்படியே வைக்காதீர்கள்",
+          "narration": "பதிவு செய்வது முதல் படி மட்டுமே. இந்தியாவில் சிறிய பேக், UPI கட்டணம் மற்றும் அளவுக்கேற்ற விலை நிர்ணயம்தான் வெற்றியின் ரகசியம்.",
+          "visual": {
+            "type": "comparison",
+            "left_title": "தவறான வழி",
+            "left_points": ["அதிக வெளிநாட்டு விலை", "விதிகளைத் தவிர்ப்பது", "உள்ளூர் புரிதல் இல்லாமை"],
+            "right_title": "சிறந்த வழி",
+            "right_points": ["மக்களுக்கு ஏற்ப விலை", "UPI வசதி", "உள்ளூர் கூட்டணி"]
+          }
+        },
+        {
+          "id": "cta",
+          "pose": "win",
+          "kicker": "உலகம் × இந்தியா",
+          "headline": "இந்திய வணிகத்தை\nஎளிதில் கற்போம்",
+          "narration": "இதை சேவ் செய்து வைத்து, தினமும் தெளிவான வணிக அறிவுக்கு ஃபின்சூத்ரா தமிழை ஃபாலோ செய்யுங்கள்.",
+          "visual": {
+            "type": "cta_card",
+            "title": "தினமும் இந்திய வணிக வழிகாட்டி",
+            "subtitle": "சேவ் செய்யுங்கள் • பகிருங்கள்"
+          }
+        }
+      ]
+    }
+  }
+}

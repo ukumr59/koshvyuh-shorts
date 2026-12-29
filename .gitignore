@@ -1,0 +1,29 @@
+# Secrets & tokens
+.env
+.env.*
+*.secret.json
+client_secret*.json
+youtube_token*.json
+
+# Build & runtime outputs
+output/
+tmp/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Node / Remotion
+node_modules/
+renderer/node_modules/
+renderer/build/
+renderer/out/
+renderer/public/episodes/
+*.log
+
+# Raw unkeyed character source images (keep processed transparent poses/)
+# Wait: keep raw/ tracked only if small; ignore temp scratch
+*.tmp
+.DS_Store
+Thumbs.db

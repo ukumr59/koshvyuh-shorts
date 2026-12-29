@@ -1,0 +1,49 @@
+{
+  "description": "Strict guardrails to protect YouTube Partner Program (YPP) and Instagram monetization eligibility for finance/business content.",
+  "min_duration_sec": 28.0,
+  "max_duration_sec": 59.0,
+  "min_scenes": 5,
+  "min_visual_types": 3,
+  "min_words_by_lang": {
+    "en": 85,
+    "hi": 75,
+    "ta": 55
+  },
+  "max_words_by_lang": {
+    "en": 185,
+    "hi": 180,
+    "ta": 140
+  },
+  "banned_phrases": [
+    "guaranteed profit",
+    "guaranteed returns",
+    "get rich quick",
+    "get rich overnight",
+    "double your money",
+    "100% sure shot",
+    "risk free money",
+    "secret loophole",
+    "zero risk profit",
+    "free money hack",
+    "instant millionaire",
+    "buy this stock now",
+    "crypto pump",
+    "गारंटीड मुनाफा",
+    "रातों-रात अमीर",
+    "पैसा दोगुना",
+    "पक्का रिटर्न",
+    "100% गारंटी",
+    "உறுதியான லாபம்",
+    "ஒரே இரவில் பணக்காரர்",
+    "பணம் இரட்டிப்பு",
+    "100% உறுதி"
+  ],
+  "required_editorial_signals": {
+    "require_disclaimer": true,
+    "require_unique_topic_id": true,
+    "require_sources_note": true,
+    "require_audio_lufs_range": [-17.5, -11.0],
+    "require_min_video_bitrate_kbps": 1200,
+    "require_resolution": [1080, 1920]
+  }
+}

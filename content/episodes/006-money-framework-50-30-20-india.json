@@ -1,0 +1,254 @@
+{
+  "id": "006-money-framework-50-30-20-india",
+  "category": "Personal Finance Framework",
+  "audience": "global_and_india",
+  "requires_disclaimer": true,
+  "sources": [
+    "Standard 50/30/20 budgeting framework adapted for Indian household structure"
+  ],
+  "languages": {
+    "en": {
+      "title": "Why Classic 50/30/20 Fails in India (And the Smarter Fix)",
+      "description": "The Western 50/30/20 budgeting rule forgets one huge reality in Indian households: supporting family. Here is the practical adjusted framework.\n\nEducational budgeting framework—not personalized financial advice.\n\n#PersonalFinance #MoneyHabits #IndiaFinance #BudgetingTips #FinSutra",
+      "tags": ["50 30 20 rule India", "personal finance India", "budgeting framework", "money management", "FinSutra"],
+      "pinned_comment": "What percentage split actually works best for your monthly budget?",
+      "scenes": [
+        {
+          "id": "hook",
+          "pose": "hook_point",
+          "kicker": "PRACTICAL MONEY FRAMEWORK",
+          "headline": "50/30/20 Fails in India.\nHere's the Fix.",
+          "narration": "The classic Western 50-30-20 money rule sounds simple—until you remember rent inflation, parents' healthcare, and family responsibilities in India.",
+          "visual": {
+            "type": "big_stat",
+            "badge": "REAL-WORLD BUDGETING",
+            "value": "50/20/10/20",
+            "label": "A more realistic split built for Indian earners",
+            "sub": "Educational framework — adjust to your income"
+          }
+        },
+        {
+          "id": "breakdown",
+          "pose": "explain",
+          "kicker": "HOW IT WORKS",
+          "headline": "Give Every Rupee\na Clear Job",
+          "narration": "Keep fifty percent for core needs, twenty percent for personal wants, reserve ten percent as a family and health buffer, and automate twenty percent into long-term goals.",
+          "visual": {
+            "type": "bars",
+            "unit": "%",
+            "items": [
+              { "label": "Needs (Rent, Food, Bills)", "value": 50, "display": "50%", "color": "secondary" },
+              { "label": "Lifestyle & Wants", "value": 20, "display": "20%", "color": "muted" },
+              { "label": "Family & Health Buffer", "value": 10, "display": "10%", "color": "accent" },
+              { "label": "Emergency & Long-Term", "value": 20, "display": "20%", "color": "primary" }
+            ],
+            "note": "Illustrative split — not financial advice"
+          }
+        },
+        {
+          "id": "rule",
+          "pose": "think",
+          "kicker": "THE SECRET HABIT",
+          "headline": "Automate First.\nSpend What's Left.",
+          "narration": "Most earners save whatever survives at month-end—usually nothing. Moving your emergency buffer and long-term goals out on payday flips the math automatically.",
+          "visual": {
+            "type": "comparison",
+            "left_title": "OLD HABIT",
+            "left_points": ["Pay bills & wants", "Spend freely", "Save zero at month-end"],
+            "right_title": "SMART SYSTEM",
+            "right_points": ["Auto-save on payday", "Protect family buffer", "Spend guilt-free after"]
+          }
+        },
+        {
+          "id": "steps",
+          "pose": "shocked",
+          "kicker": "ORDER OF OPERATIONS",
+          "headline": "Build Safety Before\nChasing Returns",
+          "narration": "Before worrying about complex investments, lock in three basics: six months of emergency cash, solid health insurance, and zero high-interest card debt.",
+          "visual": {
+            "type": "steps",
+            "items": [
+              { "num": "01", "title": "Health Protection", "detail": "One hospital bill shouldn't erase savings" },
+              { "num": "02", "title": "6-Month Cushion", "detail": "Liquid emergency fund for peace of mind" },
+              { "num": "03", "title": "Kill High-APR Debt", "detail": "Stop leaking 30%+ on revolving cards" }
+            ]
+          }
+        },
+        {
+          "id": "cta",
+          "pose": "win",
+          "kicker": "CALM, CLEAR FINANCE",
+          "headline": "Boring Habits Build\nReal Freedom.",
+          "narration": "Save this framework for next payday and follow FinSutra for grounded, hype-free finance and business insights every day.",
+          "visual": {
+            "type": "cta_card",
+            "title": "Hype-Free Finance Daily",
+            "subtitle": "Save for payday • Follow FinSutra"
+          }
+        }
+      ]
+    },
+    "hi": {
+      "title": "भारत में 50/30/20 नियम क्यों फेल होता है? जानें बेहतर तरीका",
+      "description": "पश्चिमी देशों का 50/30/20 बजट नियम भारत की पारिवारिक ज़िम्मेदारियों को भूल जाता है। जानें एक ज़्यादा व्यावहारिक मनी मैनेजमेंट फ्रेमवर्क।\n\nकेवल शिक्षा के लिए — व्यक्तिगत वित्तीय सलाह नहीं।\n\n#PersonalFinanceHindi #MoneyManagement #BudgetHindi #FinanceHindi #FinSutraHindi",
+      "tags": ["50 30 20 rule Hindi", "budgeting Hindi", "money management Hindi", "FinSutra Hindi"],
+      "pinned_comment": "आपकी सैलरी के लिए कौन-सा बजट बंटवारा सबसे सही बैठता है?",
+      "scenes": [
+        {
+          "id": "hook",
+          "pose": "hook_point",
+          "kicker": "मनी मैनेजमेंट फ्रेमवर्क",
+          "headline": "50/30/20 भारत में\nक्यों फेल होता है?",
+          "narration": "विदेशी 50-30-20 बजट नियम सुनने में आसान है—लेकिन इसमें भारत के परिवार, माता-पिता की सेहत और ज़रूरी ज़िम्मेदारियों की जगह नहीं होती।",
+          "visual": {
+            "type": "big_stat",
+            "badge": "भारत के लिए बेहतर तरीका",
+            "value": "50/20/10/20",
+            "label": "भारतीय परिवारों के हिसाब से व्यावहारिक बंटवारा",
+            "sub": "केवल शिक्षा के लिए — अपनी आय के अनुसार बदलें"
+          }
+        },
+        {
+          "id": "breakdown",
+          "pose": "explain",
+          "kicker": "कैसे बांटें आय",
+          "headline": "हर रुपये को दें\nएक साफ़ ज़िम्मेदारी",
+          "narration": "50% ज़रूरतें, 20% व्यक्तिगत इच्छाएं, 10% परिवार व स्वास्थ्य बफर, और 20% इमरजेंसी व लंबे समय के लक्ष्यों के लिए अलग रखें।",
+          "visual": {
+            "type": "bars",
+            "unit": "%",
+            "items": [
+              { "label": "मूल ज़रूरतें (किराया, राशन)", "value": 50, "display": "50%", "color": "secondary" },
+              { "label": "लाइफस्टाइल और इच्छाएं", "value": 20, "display": "20%", "color": "muted" },
+              { "label": "परिवार व हेल्थ बफर", "value": 10, "display": "10%", "color": "accent" },
+              { "label": "इमरजेंसी व लॉन्ग-टर्म", "value": 20, "display": "20%", "color": "primary" }
+            ],
+            "note": "शैक्षणिक उदाहरण — वित्तीय सलाह नहीं"
+          }
+        },
+        {
+          "id": "rule",
+          "pose": "think",
+          "kicker": "असली आदत",
+          "headline": "पहले बचाएं,\nफिर खर्च करें",
+          "narration": "ज़्यादातर लोग महीने के अंत में बचे पैसे बचाते हैं—जो लगभग शून्य होता है। सैलरी आते ही ऑटो-ट्रांसफर करना खेल बदल देता है।",
+          "visual": {
+            "type": "comparison",
+            "left_title": "पुरानी आदत",
+            "left_points": ["पहले सारे खर्च", "मनमर्जी की शॉपिंग", "अंत में कुछ नहीं बचा"],
+            "right_title": "स्मार्ट सिस्टम",
+            "right_points": ["पहले दिन ऑटो-बचत", "परिवार का सुरक्षा फंड", "बाकी बिना चिंता खर्च"]
+          }
+        },
+        {
+          "id": "steps",
+          "pose": "shocked",
+          "kicker": "सही क्रम",
+          "headline": "रिटर्न से पहले\nसुरक्षा मज़बूत करें",
+          "narration": "कठिन निवेश से पहले तीन बुनियादी काम पूरे करें: स्वास्थ्य बीमा, छह महीने का इमरजेंसी फंड, और महंगे क्रेडिट कार्ड कर्ज़ से आज़ादी।",
+          "visual": {
+            "type": "steps",
+            "items": [
+              { "num": "01", "title": "हेल्थ प्रोटेक्शन", "detail": "एक मेडिकल बिल आपकी बचत न मिटाए" },
+              { "num": "02", "title": "6 माह का फंड", "detail": "मुश्किल समय के लिए लिक्विड बचत" },
+              { "num": "03", "title": "महंगा कर्ज़ हटाएं", "detail": "क्रेडिट कार्ड के भारी ब्याज से बचें" }
+            ]
+          }
+        },
+        {
+          "id": "cta",
+          "pose": "win",
+          "kicker": "साफ़ व शांत फाइनेंस",
+          "headline": "अच्छी आदतें बनाती हैं\nअसली आज़ादी",
+          "narration": "इस वीडियो को अगली सैलरी के लिए सेव करें और रोज़ प्रैक्टिकल फाइनेंस ज्ञान के लिए फिनसूत्र हिंदी को फॉलो करें।",
+          "visual": {
+            "type": "cta_card",
+            "title": "बिना शोर वाला स्मार्ट फाइनेंस",
+            "subtitle": "सेव करें • फॉलो करें"
+          }
+        }
+      ]
+    },
+    "ta": {
+      "title": "இந்தியாவில் 50/30/20 விதி ஏன் தோற்கிறது? இதோ சரியான வழி",
+      "description": "மேற்கத்திய 50/30/20 பட்ஜெட் விதியில் இந்திய குடும்பப் பொறுப்புகளுக்கு இடம் இல்லை. இதோ நடைமுறைக்கு ஏற்ற புதிய பிரிப்பு முறை.\n\nகல்வி நோக்கத்திற்காக மட்டுமே — நிதி ஆலோசனை அல்ல.\n\n#PersonalFinanceTamil #BudgetTamil #MoneyTamil #FinanceTamil #FinSutraTamil",
+      "tags": ["50 30 20 rule Tamil", "budgeting Tamil", "personal finance Tamil", "FinSutra Tamil"],
+      "pinned_comment": "உங்கள் வருமானத்திற்கு எந்தப் பிரிப்பு முறை சிறப்பாகப் பொருந்துகிறது?",
+      "scenes": [
+        {
+          "id": "hook",
+          "pose": "hook_point",
+          "kicker": "நிதி மேலாண்மை",
+          "headline": "50/30/20 இந்தியாவில்\nஏன் தோற்கிறது?",
+          "narration": "50-30-20 பட்ஜெட் விதி கேட்க எளிதாக இருக்கும். ஆனால் இந்திய குடும்பங்களில் பெற்றோர் மற்றும் மருத்துவப் பொறுப்புகள் முக்கியமானவை.",
+          "visual": {
+            "type": "big_stat",
+            "badge": "நடைமுறை பட்ஜெட்",
+            "value": "50/20/10/20",
+            "label": "இந்திய குடும்பங்களுக்கு ஏற்ற எளிய பிரிப்பு",
+            "sub": "கல்வி வழிகாட்டி — உங்கள் வருமானத்திற்கு ஏற்ப மாற்றவும்"
+          }
+        },
+        {
+          "id": "breakdown",
+          "pose": "explain",
+          "kicker": "பணப் பிரிப்பு",
+          "headline": "ஒவ்வொரு ரூபாய்க்கும்\nதெளிவான வேலை கொடுங்கள்",
+          "narration": "50% அடிப்படைத் தேவைகள், 20% விருப்பங்கள், 10% குடும்பம் மற்றும் மருத்துவ பாதுகாப்பு, 20% அவசர நிதி மற்றும் நீண்டகால இலக்குகள்.",
+          "visual": {
+            "type": "bars",
+            "unit": "%",
+            "items": [
+              { "label": "அடிப்படைத் தேவைகள்", "value": 50, "display": "50%", "color": "secondary" },
+              { "label": "விருப்பங்கள்", "value": 20, "display": "20%", "color": "muted" },
+              { "label": "குடும்ப & மருத்துவ நிதி", "value": 10, "display": "10%", "color": "accent" },
+              { "label": "அவசர & நீண்டகால சேமிப்பு", "value": 20, "display": "20%", "color": "primary" }
+            ],
+            "note": "உதாரணப் பிரிப்பு — நிதி ஆலோசனை அல்ல"
+          }
+        },
+        {
+          "id": "rule",
+          "pose": "think",
+          "kicker": "முக்கிய பழக்கம்",
+          "headline": "முதலில் சேமியுங்கள்,\nபிறகு செலவிடுங்கள்",
+          "narration": "மாத இறுதியில் மீதமிருப்பதைச் சேமித்தால் எதுவும் மிஞ்சாது. சம்பளம் வந்தவுடன் சேமிப்பைத் தனியே பிரிப்பது பழக்கத்தை மாற்றும்.",
+          "visual": {
+            "type": "comparison",
+            "left_title": "பழைய பழக்கம்",
+            "left_points": ["முதலில் செலவுகள்", "திட்டமில்லாத வாங்குதல்", "இறுதியில் பூஜ்யம்"],
+            "right_title": "ஸ்மார்ட் வழி",
+            "right_points": ["முதல் நாள் சேமிப்பு", "குடும்ப பாதுகாப்பு நிதி", "மீதியைக் கவலையின்றி செலவிடு"]
+          }
+        },
+        {
+          "id": "steps",
+          "pose": "shocked",
+          "kicker": "சரியான வரிசை",
+          "headline": "முதலீட்டிற்கு முன்\nபாதுகாப்பை உறுதிசெய்க",
+          "narration": "முதலில் மூன்று அடிப்படைகளை அமைக்கவும்: மருத்துவக் காப்பீடு, 6 மாத அவசர நிதி, மற்றும் அதிக வட்டிக் கடன்களில் இருந்து விடுதலை.",
+          "visual": {
+            "type": "steps",
+            "items": [
+              { "num": "01", "title": "மருத்துவக் காப்பீடு", "detail": "ஒரு அவசர செலவு சேமிப்பை அழிக்கக்கூடாது" },
+              { "num": "02", "title": "6 மாத அவசர நிதி", "detail": "மன அமைதிக்கான பாதுகாப்பு நிதி" },
+              { "num": "03", "title": "அதிக வட்டிக் கடன் நீக்கம்", "detail": "கிரெடிட் கார்டு வட்டியைத் தவிர்க்கவும்" }
+            ]
+          }
+        },
+        {
+          "id": "cta",
+          "pose": "win",
+          "kicker": "தெளிவான நிதி அறிவு",
+          "headline": "எளிய பழக்கங்களே\nஉண்மையான சுதந்திரம்",
+          "narration": "அடுத்த சம்பள நாளுக்காக இதை சேவ் செய்து, தினசரி நிதி அறிவுக்கு ஃபின்சூத்ரா தமிழை ஃபாலோ செய்யுங்கள்.",
+          "visual": {
+            "type": "cta_card",
+            "title": "தினமும் எளிய நிதி வழிகாட்டி",
+            "subtitle": "சேவ் செய்யுங்கள் • ஃபாலோ செய்யுங்கள்"
+          }
+        }
+      ]
+    }
+  }
+}
