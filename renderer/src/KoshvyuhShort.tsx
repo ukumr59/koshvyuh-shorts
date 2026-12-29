@@ -3,6 +3,8 @@ import {
   AbsoluteFill,
   Audio,
   Img,
+  Loop,
+  OffthreadVideo,
   interpolate,
   spring,
   staticFile,
@@ -118,19 +120,37 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
       {/* Audio Track */}
       {props.audioFile ? <Audio src={staticFile(props.audioFile)} /> : null}
 
-      {/* FULL-BLEED CINEMATIC BACKDROP with Ken Burns Motion */}
-      <Img
-        src={staticFile(backdropFile)}
-        style={{
-          position: "absolute",
-          inset: -24,
-          width: "calc(100% + 48px)",
-          height: "calc(100% + 48px)",
-          objectFit: "cover",
-          transform: `scale(${kenScale}) translate(${kenX}px, ${kenY}px)`,
-          filter: "brightness(0.62) contrast(1.12) saturate(1.08)",
-        }}
-      />
+      {/* FULL-BLEED CINEMATIC BACKDROP (Looping HD Video B-roll when available, else editorial JPG + Ken Burns) */}
+      {scene.backdropVideo ? (
+        <Loop durationInFrames={fps * 10}>
+          <OffthreadVideo
+            src={staticFile(scene.backdropVideo)}
+            muted
+            style={{
+              position: "absolute",
+              inset: -24,
+              width: "calc(100% + 48px)",
+              height: "calc(100% + 48px)",
+              objectFit: "cover",
+              transform: `scale(${kenScale * 0.98})`,
+              filter: "brightness(0.54) contrast(1.14) saturate(1.08)",
+            }}
+          />
+        </Loop>
+      ) : (
+        <Img
+          src={staticFile(backdropFile)}
+          style={{
+            position: "absolute",
+            inset: -24,
+            width: "calc(100% + 48px)",
+            height: "calc(100% + 48px)",
+            objectFit: "cover",
+            transform: `scale(${kenScale}) translate(${kenX}px, ${kenY}px)`,
+            filter: "brightness(0.62) contrast(1.12) saturate(1.08)",
+          }}
+        />
+      )}
 
       {/* Cinematic Mood Tint + Readability Scrims */}
       <div

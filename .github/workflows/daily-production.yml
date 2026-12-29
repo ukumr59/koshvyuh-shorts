@@ -102,6 +102,9 @@ jobs:
       - name: Build TTS audio, render 9:16 video & run HARD QA gate
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
         run: |
           set -euo pipefail
           mkdir -p output

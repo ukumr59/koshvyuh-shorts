@@ -73,6 +73,7 @@ export interface RenderedScene {
   narration: string;
   visual: SceneVisual;
   backdrop?: string;
+  backdropVideo?: string;
   mood?: "amber" | "emerald" | "crimson" | "cyan" | "gold";
   layout?: "hero" | "split_left" | "split_right" | "focus_data";
   startSec: number;

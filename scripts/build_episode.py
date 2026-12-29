@@ -32,6 +32,8 @@ import edge_tts
 import numpy as np
 import requests
 
+from fetch_broll import fetch_scene_broll
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_DIR = ROOT / "config"
 RENDERER_PUBLIC = ROOT / "renderer" / "public"
@@ -589,6 +591,7 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
                 "narration": scene["narration"],
                 "visual": scene["visual"],
                 "backdrop": scene.get("backdrop"),
+                "backdropVideo": fetch_scene_broll(scene, episode["id"], RENDERER_PUBLIC / "broll"),
                 "mood": scene.get("mood"),
                 "layout": scene.get("layout"),
                 "startSec": round(cursor_sec, 3),

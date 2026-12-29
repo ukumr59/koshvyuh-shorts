@@ -21,9 +21,11 @@ jobs:
         run: pip install requests
       - name: Fetch latest YouTube autocomplete & Google Trends SEO keywords
         run: python scripts/seo_optimizer.py --refresh
-      - name: Commit updated SEO trends
+      - name: Discover & rank untapped India/global business case-study topics
+        run: python scripts/discover_topics.py --refresh
+      - name: Commit updated SEO trends & topic queue
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add config/seo_trends.json
-          git diff --cached --quiet || (git commit -m "chore(seo): refresh live EN/HI/TA search trends" && git push)
+          git add config/seo_trends.json state/topic_queue.json
+          git diff --cached --quiet || (git commit -m "chore(trends): refresh SEO keywords & ranked business topic queue" && git push)
