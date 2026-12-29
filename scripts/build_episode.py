@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG_DIR = ROOT / "config"
 RENDERER_PUBLIC = ROOT / "renderer" / "public"
 POSE_SRC_DIR = ROOT / "assets" / "character" / "poses"
-PAUSE_BETWEEN_SCENES_SEC = 0.24
+PAUSE_BETWEEN_SCENES_SEC = 0.14
 FPS = 30
 
 

@@ -20,7 +20,7 @@
           "pose": "hook_point",
           "kicker": "CASE STUDY • 1999 → 2008",
           "headline": "A $2.3B Revenge\nTurnaround?",
-          "narration": "In 1999, Tata almost sold its car division to Ford. Nine years later, Tata bought Jaguar Land Rover from Ford for 2.3 billion dollars.",
+          "narration": "In 1999, Tata almost sold its car unit to Ford. Nine years later, Tata bought Jaguar Land Rover for 2.3 billion dollars.",
           "visual": {
             "type": "big_stat",
             "badge": "ALL-CASH DEAL • 2008",
@@ -34,7 +34,7 @@
           "pose": "think",
           "kicker": "THE BACKSTORY",
           "headline": "Why Wall Street\nCalled It Crazy",
-          "narration": "When the 2008 financial crisis hit, luxury car demand collapsed. Analysts thought an Indian automaker would sink under JLR's massive debt and losses.",
+          "narration": "As the 2008 crisis hit, luxury sales crashed. Analysts warned JLR's losses would sink Tata.",
           "visual": {
             "type": "timeline",
             "items": [
@@ -49,7 +49,7 @@
           "pose": "explain",
           "kicker": "THE PLAYBOOK",
           "headline": "3 Smart Moves\nTata Made",
-          "narration": "Instead of cutting quality, Tata kept British engineering independent, injected fresh capital, and focused obsessively on profitable SUVs and global markets like China.",
+          "narration": "Tata kept British engineering independent, funded new SUVs like the Evoque, and scaled sales across China and the US.",
           "visual": {
             "type": "steps",
             "items": [
@@ -64,7 +64,7 @@
           "pose": "shocked",
           "kicker": "THE RESULT",
           "headline": "The Student Became\nthe Engine",
-          "narration": "Fast forward to FY24: JLR hit roughly 29 billion pounds in annual revenue—driving around seventy percent of Tata Motors' total consolidated business.",
+          "narration": "By FY24, JLR hit roughly 29 billion pounds in revenue—nearly seventy percent of Tata Motors' business.",
           "visual": {
             "type": "bars",
             "unit": "",
@@ -80,7 +80,7 @@
           "pose": "explain",
           "kicker": "INDIA + GLOBAL LESSON",
           "headline": "Buy Struggling Icons.\nScale With Patience.",
-          "narration": "Here is the global lesson: when Indian capital pairs long-term patience with world-class Western brand equity, turnarounds beat short-term hype every single time.",
+          "narration": "When Indian patience backs global brand equity, long-term turnarounds beat short-term hype.",
           "visual": {
             "type": "comparison",
             "left_title": "SHORT-TERM PLAY",
@@ -94,7 +94,7 @@
           "pose": "win",
           "kicker": "DAILY INDIA BUSINESS",
           "headline": "Decode India.\nThink Global.",
-          "narration": "Follow FinSutra for sharp, no-hype business breakdowns connecting India and the global economy every single day.",
+          "narration": "Follow FinSutra for sharp daily business stories connecting India and the world.",
           "visual": {
             "type": "cta_card",
             "title": "New Case Study Every Day",
@@ -114,7 +114,7 @@
           "pose": "hook_point",
           "kicker": "केस स्टडी • 1999 → 2008",
           "headline": "2.3 अरब डॉलर का\nऐतिहासिक दांव!",
-          "narration": "1999 में टाटा अपना कार बिज़नेस फोर्ड को बेचने ही वाले थे। ठीक नौ साल बाद, टाटा ने उसी फोर्ड से Jaguar Land Rover को 2.3 बिलियन डॉलर में खरीद लिया।",
+          "narration": "1999 में टाटा कार डिवीजन फोर्ड को बेचने वाले थे। 9 साल बाद उन्होंने उसी फोर्ड से JLR को 2.3 बिलियन डॉलर में खरीद लिया।",
           "visual": {
             "type": "big_stat",
             "badge": "ऑल-कैश डील • 2008",
@@ -128,7 +128,7 @@
           "pose": "think",
           "kicker": "असली कहानी",
           "headline": "बाज़ार को यह पागलपन\nक्यों लगा था?",
-          "narration": "2008 की वैश्विक मंदी में लग्ज़री कारों की बिक्री गिर गई थी। कई एक्सपर्ट्स ने कहा था कि JLR का नुकसान टाटा को भी डुबो देगा।",
+          "narration": "2008 की मंदी में लग्ज़री बिक्री गिर गई थी। कई एक्सपर्ट्स ने कहा था कि JLR टाटा को डुबो देगा।",
           "visual": {
             "type": "timeline",
             "items": [
@@ -143,7 +143,7 @@
           "pose": "explain",
           "kicker": "जीत की रणनीति",
           "headline": "टाटा के 3\nमास्टर स्ट्रोक",
-          "narration": "टाटा ने क्वालिटी कम करने के बजाय ब्रिटिश इंजीनियरिंग को आज़ाद रखा, नए मॉडल्स में निवेश किया और चीन जैसे ग्लोबल बाज़ारों पर फोकस बढ़ाया।",
+          "narration": "टाटा ने ब्रिटिश टीम को आज़ाद रखा, Evoque जैसे नए मॉडल्स में निवेश किया और ग्लोबल बिक्री बढ़ाई।",
           "visual": {
             "type": "steps",
             "items": [
@@ -158,7 +158,7 @@
           "pose": "shocked",
           "kicker": "नतीजा",
           "headline": "घाटे की कंपनी बनी\nग्रोथ इंजन",
-          "narration": "वित्त वर्ष 24 तक JLR की सालाना कमाई करीब 29 बिलियन पाउंड पहुंच गई—जो टाटा मोटर्स के कुल रेवेन्यू का लगभग सत्तर प्रतिशत है।",
+          "narration": "वित्त वर्ष 24 में JLR की कमाई 29 बिलियन पाउंड पहुंची—टाटा मोटर्स के रेवेन्यू का लगभग सत्तर प्रतिशत।",
           "visual": {
             "type": "bars",
             "unit": "",
@@ -174,7 +174,7 @@
           "pose": "explain",
           "kicker": "बिज़नेस सबक",
           "headline": "धैर्य + सही ब्रांड =\nलॉन्ग-टर्म वेल्थ",
-          "narration": "सबक साफ है: जब धैर्य के साथ सही ग्लोबल ब्रांड और बेहतर प्रोडक्ट जोड़े जाते हैं, तो कठिन समय भी सबसे बड़ा अवसर बन जाता है।",
+          "narration": "धैर्य और सही ग्लोबल ब्रांड का मेल कठिन समय को भी बड़ा अवसर बना देता है।",
           "visual": {
             "type": "comparison",
             "left_title": "कमज़ोर सोच",
@@ -188,7 +188,7 @@
           "pose": "win",
           "kicker": "रोज़ नई केस स्टडी",
           "headline": "बिज़नेस को\nगहराई से समझें",
-          "narration": "भारत और दुनिया के सबसे स्मार्ट बिज़नेस केस स्टडी और फाइनेंस लॉजिक के लिए फिनसूत्र हिंदी को अभी फॉलो करें।",
+          "narration": "भारत और दुनिया के स्मार्ट बिज़नेस केस स्टडी के लिए फिनसूत्र हिंदी को फॉलो करें।",
           "visual": {
             "type": "cta_card",
             "title": "हर दिन एक नई बिज़नेस कहानी",

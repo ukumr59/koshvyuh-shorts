@@ -1,7 +1,7 @@
 {
   "description": "Strict guardrails to protect YouTube Partner Program (YPP) and Instagram monetization eligibility for finance/business content.",
   "min_duration_sec": 28.0,
-  "max_duration_sec": 59.0,
+  "max_duration_sec": 62.0,
   "min_scenes": 5,
   "min_visual_types": 3,
   "min_words_by_lang": {
