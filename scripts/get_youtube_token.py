@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 from pathlib import Path
 
 from google_auth_oauthlib.flow import InstalledAppFlow
@@ -30,6 +31,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--client-secret", type=Path, required=True)
     ap.add_argument("--lang", choices=["en", "hi", "ta"], required=True)
+    ap.add_argument(
+        "--save-to-gh",
+        action="store_true",
+        help="Automatically save the verified refresh token into GitHub Actions Secrets via gh CLI",
+    )
     args = ap.parse_args()
 
     cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))["channels"][args.lang]
@@ -41,7 +47,11 @@ def main() -> None:
     print("Select THAT exact Brand Channel in the browser window that opens...\n")
 
     flow = InstalledAppFlow.from_client_secrets_file(str(args.client_secret), SCOPES)
-    creds = flow.run_local_server(port=0, access_type="offline", prompt="consent")
+    creds = flow.run_local_server(
+        port=0,
+        access_type="offline",
+        prompt="select_account consent",
+    )
 
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
     items = yt.channels().list(part="id,snippet", mine=True).execute().get("items", [])
@@ -53,10 +63,23 @@ def main() -> None:
     if actual_cid != expected_cid:
         raise SystemExit(
             f"\nMISMATCH! You selected '{actual_title}' ({actual_cid}), "
-            f"NOT {cfg['label']} ({expected_cid}). Re-run and pick the right channel."
+            f"NOT {cfg['label']} ({expected_cid}).\n"
+            f"Re-run and, after clicking your Gmail account, choose '{cfg['label']}' "
+            f"(not your personal channel). If Google still skips the channel picker, "
+            f"switch your active channel at https://www.youtube.com/channel_switcher first."
         )
 
     print(f"\nVERIFIED MATCH: {actual_title} ({actual_cid})")
+    if args.save_to_gh:
+        subprocess.run(
+            ["gh", "secret", "set", secret_name, "-R", "ukumr59/koshvyuh-shorts"],
+            input=creds.refresh_token,
+            text=True,
+            check=True,
+        )
+        print(f"SAVED TO GITHUB ACTIONS SECRET: {secret_name} (no copy-paste needed!)\n")
+        return
+
     print(f"\nAdd this GitHub Actions secret at:")
     print("  https://github.com/ukumr59/koshvyuh-shorts/settings/secrets/actions")
     print(f"\n  Secret Name : {secret_name}")
