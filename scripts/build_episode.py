@@ -114,6 +114,13 @@ def split_into_natural_clauses(text: str) -> list[tuple[str, float]]:
     return clauses or [(text, 0.0)]
 
 
+GEMINI_TTS_MODELS = [
+    "gemini-3.8-flash-tts",
+    "gemini-3.1-flash-tts-preview",
+    "gemini-2.5-flash-preview-tts",
+]
+
+
 def synth_scene_gemini_tts(
     text: str,
     pose: str,
@@ -122,14 +129,13 @@ def synth_scene_gemini_tts(
     api_key: str,
     out_wav: Path,
 ) -> tuple[bool, str]:
-    """Call Gemini 2.5 Flash Native Expressive TTS (free tier, 24kHz PCM mono)."""
+    """Call Gemini Native Expressive TTS (3.8 Flash -> 3.1 Flash -> 2.5 Flash)."""
     lang_label = {"en": "natural Indian English", "hi": "natural spoken Hindi", "ta": "natural spoken Tamil"}[lang]
     direction = POSE_ACTING.get(pose, POSE_ACTING["explain"])["direction"]
     prompt = (
         f"Acting direction ({lang_label}): {direction} "
         f"Do NOT read the direction aloud. Speak ONLY the narration below naturally like a real human host:\n\n{text}"
     )
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key={api_key}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -143,37 +149,47 @@ def synth_scene_gemini_tts(
             },
         },
     }
-    try:
-        resp = requests.post(url, json=payload, timeout=90)
-        if resp.status_code >= 400:
-            print(f"GEMINI_TTS_FALLBACK status={resp.status_code} body={resp.text[:220]}", flush=True)
-            return False, ""
-        data = resp.json()
-        parts = data["candidates"][0]["content"]["parts"]
-        inline = next((p["inlineData"] for p in parts if "inlineData" in p), None)
-        if not inline or not inline.get("data"):
-            print("GEMINI_TTS_FALLBACK missing inlineData", flush=True)
-            return False, ""
-        pcm = base64.b64decode(inline["data"])
-        if len(pcm) < 4000:
-            print("GEMINI_TTS_FALLBACK pcm too short", flush=True)
-            return False, ""
+    headers = {"Content-Type": "application/json", "x-goog-api-key": api_key}
+    for model in GEMINI_TTS_MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        try:
+            resp = requests.post(url, headers=headers, json=payload, timeout=60)
+            if resp.status_code >= 400:
+                print(f"GEMINI_TTS_FALLBACK model={model} status={resp.status_code} body={resp.text[:220]}", flush=True)
+                continue
+            data = resp.json()
+            parts = data["candidates"][0]["content"]["parts"]
+            inline = next((p["inlineData"] for p in parts if "inlineData" in p), None)
+            if not inline or not inline.get("data"):
+                print(f"GEMINI_TTS_FALLBACK model={model} missing inlineData", flush=True)
+                continue
+            audio_bytes = base64.b64decode(inline["data"])
+            if len(audio_bytes) < 4000:
+                print(f"GEMINI_TTS_FALLBACK model={model} audio too short", flush=True)
+                continue
 
-        pcm_wav = out_wav.with_suffix(".24k.wav")
-        with wave.open(str(pcm_wav), "wb") as wf:
-            wf.setnchannels(1)
-            wf.setsampwidth(2)
-            wf.setframerate(24000)
-            wf.writeframes(pcm)
-        subprocess.run(
-            ["ffmpeg", "-y", "-v", "error", "-i", str(pcm_wav), "-ar", "44100", "-ac", "1", str(out_wav)],
-            check=True,
-        )
-        pcm_wav.unlink(missing_ok=True)
-        return True, f"gemini:{voice_name}"
-    except Exception as exc:
-        print(f"GEMINI_TTS_FALLBACK err={exc}", flush=True)
-        return False, ""
+            mime = str(inline.get("mimeType", "")).lower()
+            pcm_wav = out_wav.with_suffix(".src.wav")
+            if "wav" in mime or audio_bytes[:4] == b"RIFF":
+                pcm_wav.write_bytes(audio_bytes)
+            else:
+                sr_match = re.search(r"rate=(\d+)", mime)
+                sr = int(sr_match.group(1)) if sr_match else 24000
+                with wave.open(str(pcm_wav), "wb") as wf:
+                    wf.setnchannels(1)
+                    wf.setsampwidth(2)
+                    wf.setframerate(sr)
+                    wf.writeframes(audio_bytes)
+            subprocess.run(
+                ["ffmpeg", "-y", "-v", "error", "-i", str(pcm_wav), "-ar", "44100", "-ac", "1", str(out_wav)],
+                check=True,
+            )
+            pcm_wav.unlink(missing_ok=True)
+            print(f"GEMINI_TTS_OK model={model} voice={voice_name} mime={mime} bytes={len(audio_bytes)}", flush=True)
+            return True, f"gemini:{voice_name}"
+        except Exception as exc:
+            print(f"GEMINI_TTS_FALLBACK model={model} err={exc}", flush=True)
+    return False, ""
 
 
 async def synth_clause_edge_tts(
