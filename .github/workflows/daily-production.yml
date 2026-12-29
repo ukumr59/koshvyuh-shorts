@@ -100,6 +100,8 @@ jobs:
         working-directory: renderer
         run: npm install --no-audit --no-fund
       - name: Build TTS audio, render 9:16 video & run HARD QA gate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -euo pipefail
           mkdir -p output
