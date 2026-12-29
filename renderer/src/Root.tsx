@@ -1,6 +1,7 @@
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
 import { KoshvyuhShort } from "./KoshvyuhShort";
+import { ChannelBanner } from "./ChannelBanner";
 import type { EpisodeManifest } from "./types";
 
 const defaultManifest: EpisodeManifest = {
@@ -92,22 +93,69 @@ const defaultManifest: EpisodeManifest = {
 
 export const RemotionRoot: React.FC = () => {
   return (
-    <Composition
-      id="KoshvyuhShort"
-      component={KoshvyuhShort}
-      width={1080}
-      height={1920}
-      fps={30}
-      durationInFrames={360}
-      defaultProps={defaultManifest}
-      calculateMetadata={({ props }) => {
-        const fps = props.fps || 30;
-        const frames = Math.max(90, Math.ceil((props.durationSec || 12) * fps));
-        return {
-          fps,
-          durationInFrames: frames,
-        };
-      }}
-    />
+    <>
+      <Composition
+        id="KoshvyuhShort"
+        component={KoshvyuhShort}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={360}
+        defaultProps={defaultManifest}
+        calculateMetadata={({ props }) => {
+          const fps = props.fps || 30;
+          const frames = Math.max(90, Math.ceil((props.durationSec || 12) * fps));
+          return {
+            fps,
+            durationInFrames: frames,
+          };
+        }}
+      />
+      <Still
+        id="BannerEN"
+        component={ChannelBanner}
+        width={2560}
+        height={1440}
+        defaultProps={{
+          lang: "en",
+          title: "Koshvyuh Global",
+          tagline: "Business Case Studies • Finance Frameworks • India Market Playbooks",
+          schedule: "Hosted by Kuber  •  Daily Insights  •  Educational Content",
+          accentPrimary: "#F59E0B",
+          accentSecondary: "#10B981",
+          pose: "explain",
+        }}
+      />
+      <Still
+        id="BannerHI"
+        component={ChannelBanner}
+        width={2560}
+        height={1440}
+        defaultProps={{
+          lang: "hi",
+          title: "कोषव्यूह (Koshvyuh)",
+          tagline: "बिज़नेस केस स्टडी • फाइनेंस मॉडल • इंडिया व ग्लोबल रणनीति",
+          schedule: "प्रस्तुतकर्ता: कुबेर  •  रोज़ नए वीडियो  •  केवल शिक्षा के लिए",
+          accentPrimary: "#FB923C",
+          accentSecondary: "#14B8A6",
+          pose: "hook_point",
+        }}
+      />
+      <Still
+        id="BannerTA"
+        component={ChannelBanner}
+        width={2560}
+        height={1440}
+        defaultProps={{
+          lang: "ta",
+          title: "கோஷ்வியூஹ் (Koshvyuh Tamil)",
+          tagline: "வணிக கேஸ் ஸ்டடிகள் • நிதி உத்திகள் • இந்தியா & உலக வணிகம்",
+          schedule: "தொகுப்பாளர்: குபேர்  •  தினசரி பதிவுகள்  •  கல்வி நோக்கத்திற்காக",
+          accentPrimary: "#FBBF24",
+          accentSecondary: "#2DD4BF",
+          pose: "win",
+        }}
+      />
+    </>
   );
 };

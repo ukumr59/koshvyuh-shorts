@@ -1,0 +1,47 @@
+name: Build Koshvyuh Channel Banners
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  banners:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Noto Indic fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-core fonts-noto-ui-core
+          fc-cache -f
+      - name: Stage Kuber pose PNGs for Remotion
+        run: |
+          mkdir -p renderer/public/character assets/branding
+          cp assets/character/poses/*.png renderer/public/character/
+      - name: Install Remotion renderer dependencies
+        working-directory: renderer
+        run: npm install --no-audit --no-fund
+      - name: Render 3 crisp 2560x1440 YouTube channel banners (EN / HI / TA)
+        working-directory: renderer
+        run: |
+          npx remotion still src/index.ts BannerEN ../assets/branding/koshvyuh-global-en-banner.png
+          npx remotion still src/index.ts BannerHI ../assets/branding/koshvyuh-hindi-hi-banner.png
+          npx remotion still src/index.ts BannerTA ../assets/branding/koshvyuh-tamil-ta-banner.png
+      - name: Upload banner artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: koshvyuh-banners-${{ github.run_id }}
+          path: assets/branding/*-banner.png
+          retention-days: 30
+      - name: Commit banners to assets/branding
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/branding/*-banner.png
+          git diff --cached --quiet || (git commit -m "chore(branding): add rendered 2560x1440 YouTube banners (EN/HI/TA)" && git push)
