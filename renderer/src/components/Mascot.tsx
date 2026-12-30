@@ -24,7 +24,6 @@ export const Mascot: React.FC<Props> = ({
   sceneStartFrame,
   words,
   mouthOpen,
-  glowColor,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -42,18 +41,16 @@ export const Mascot: React.FC<Props> = ({
   const entrance = spring({
     frame: localFrame,
     fps,
-    config: { damping: 14, stiffness: 125, mass: 0.82 },
+    config: { damping: 16, stiffness: 135, mass: 0.85 },
   });
 
   const target = LAYOUT_TARGET[layout] || LAYOUT_TARGET.hero;
-  const breathe = 1 + Math.sin(frame / 22) * 0.013;
-  const speakBounce = isSpeaking ? Math.abs(Math.sin(frame * 0.52)) * 5.5 : 0;
-  const tilt = isSpeaking ? Math.sin(frame * 0.16) * 0.95 : Math.sin(frame * 0.06) * 0.4;
-  // Subtle dramatic camera push during scene
-  const camPush = interpolate(localFrame, [0, 180], [1, 1.04], { extrapolateRight: "clamp" });
+  const breathe = 1 + Math.sin(frame / 22) * 0.01;
+  const speakBounce = isSpeaking ? Math.abs(Math.sin(frame * 0.50)) * 4.5 : 0;
+  const tilt = isSpeaking ? Math.sin(frame * 0.16) * 0.75 : Math.sin(frame * 0.06) * 0.3;
 
-  const translateY = interpolate(entrance, [0, 1], [54, 0]) - speakBounce;
-  const scale = interpolate(entrance, [0, 1], [0.91, 1.0]) * breathe * camPush;
+  const translateY = interpolate(entrance, [0, 1], [40, 0]) - speakBounce;
+  const scale = interpolate(entrance, [0, 1], [0.94, 1.0]) * breathe;
 
   const closedSrc = staticFile(`character/${pose}.png`);
   const openSrc = staticFile(`character/${pose}_talk.png`);
@@ -74,18 +71,7 @@ export const Mascot: React.FC<Props> = ({
         zIndex: 8,
       }}
     >
-      {/* Dynamic mood-lit studio rim halo so Kuber blends physically into the scene lighting */}
-      <div
-        style={{
-          position: "absolute",
-          bottom: target.size * 0.08,
-          width: target.size * 0.82,
-          height: target.size * 0.82,
-          borderRadius: "50%",
-          background: `radial-gradient(circle, ${glowColor}66 0%, ${glowColor}1E 44%, transparent 70%)`,
-          filter: "blur(18px)",
-        }}
-      />
+      {/* Clean natural soft key-light shadow behind host (no neon halo orb) */}
       <div
         style={{
           position: "relative",
@@ -93,7 +79,7 @@ export const Mascot: React.FC<Props> = ({
           height: target.size,
           transformOrigin: "bottom center",
           transform: `translateY(${translateY}px) scale(${scale}) rotate(${tilt}deg)`,
-          filter: `drop-shadow(0 24px 44px rgba(0, 0, 0, 0.72)) drop-shadow(0 -2px 18px ${glowColor}28)`,
+          filter: "drop-shadow(0 18px 34px rgba(0, 0, 0, 0.65))",
         }}
       >
         <Img

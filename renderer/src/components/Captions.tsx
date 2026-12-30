@@ -9,7 +9,7 @@ interface Props {
   chunkSize?: number;
 }
 
-/** Break captions on punctuation & phrase boundaries so chunks never look sliced awkwardly. */
+/** Break captions on punctuation & phrase boundaries so chunks read naturally like broadcast subtitles. */
 function buildPhraseChunks(words: WordTiming[], maxWords: number): WordTiming[][] {
   const chunks: WordTiming[][] = [];
   let cur: WordTiming[] = [];
@@ -26,7 +26,7 @@ function buildPhraseChunks(words: WordTiming[], maxWords: number): WordTiming[][
   return chunks;
 }
 
-export const Captions: React.FC<Props> = ({ words, theme, fontFamily, chunkSize = 4 }) => {
+export const Captions: React.FC<Props> = ({ words, theme, fontFamily, chunkSize = 5 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -57,18 +57,22 @@ export const Captions: React.FC<Props> = ({ words, theme, fontFamily, chunkSize 
     cursor += c.length;
   }
 
-  const fontSizeBase = theme.code === "ta" ? 36 : theme.code === "hi" ? 44 : 48;
+  const fontSizeBase = theme.code === "ta" ? 34 : theme.code === "hi" ? 40 : 42;
 
   return (
     <div
       style={{
-        display: "flex",
+        display: "inline-flex",
         justifyContent: "center",
         alignItems: "center",
         flexWrap: "wrap",
-        gap: "8px 14px",
-        padding: "6px 14px",
-        maxWidth: "100%",
+        gap: "4px 10px",
+        padding: "10px 22px",
+        borderRadius: 6,
+        background: "rgba(9, 13, 18, 0.84)",
+        borderBottom: `3px solid ${theme.accent_primary}`,
+        boxShadow: "0 8px 24px rgba(0, 0, 0, 0.55)",
+        maxWidth: "96%",
       }}
     >
       {chunk.map((w, idx) => {
@@ -80,19 +84,12 @@ export const Captions: React.FC<Props> = ({ words, theme, fontFamily, chunkSize 
             key={globalIdx}
             style={{
               fontFamily,
-              fontSize: isActive ? fontSizeBase + 6 : fontSizeBase,
-              fontWeight: 800,
-              lineHeight: 1.22,
-              padding: isActive ? "2px 12px" : "2px 2px",
-              borderRadius: 10,
-              background: isActive ? theme.accent_primary : "transparent",
-              color: isActive ? "#071115" : isPast ? "#FFFFFF" : "rgba(255, 255, 255, 0.72)",
-              transform: isActive ? "scale(1.06)" : "scale(1)",
-              WebkitTextStroke: isActive ? "0px transparent" : "3px rgba(4, 8, 12, 0.85)",
-              paintOrder: "stroke fill",
-              textShadow: isActive
-                ? `0 6px 24px ${theme.accent_primary}88`
-                : "0 4px 16px rgba(0, 0, 0, 0.92), 0 0 8px rgba(0,0,0,0.8)",
+              fontSize: fontSizeBase,
+              fontWeight: isActive ? 800 : 700,
+              lineHeight: 1.24,
+              color: isActive ? theme.accent_primary : isPast ? "#FFFFFF" : "rgba(241, 245, 249, 0.78)",
+              borderBottom: isActive ? `3px solid ${theme.accent_primary}` : "3px solid transparent",
+              paddingBottom: 1,
             }}
           >
             {w.word}

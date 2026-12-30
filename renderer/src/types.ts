@@ -76,6 +76,7 @@ export interface RenderedScene {
   backdropVideo?: string;
   logos?: string[];
   logoJoiner?: string;
+  sourceNote?: string;
   mood?: "amber" | "emerald" | "crimson" | "cyan" | "gold";
   layout?: "hero" | "split_left" | "split_right" | "focus_data";
   startSec: number;

@@ -140,6 +140,35 @@ def validate_episode_and_video(
     max_w = policy["max_words_by_lang"][lang]
     record("word_count_range", min_w <= total_words <= max_w, f"words={total_words} allowed=[{min_w},{max_w}]")
 
+    # 1b. Hard narration-to-graphic number sync guard (never show unspoken stats on screen!)
+    spoken_all = " ".join(s.get("narration", "") for s in scenes).lower()
+    # Allow spelled-out English/Hindi/Tamil equivalents of 1/2/3/24 etc.
+    spoken_nums = set(re.findall(r"\d+(?:\.\d+)?", spoken_all))
+    ignore_nums = {"0", "1", "2", "3", "01", "02", "03", "001", "002", "003", "1999", "24"}
+    unspoken: list[str] = []
+    for s in scenes:
+        vis = s.get("visual", {})
+        graphic_text = " ".join(
+            [
+                s.get("headline", ""),
+                str(vis.get("badge", "")),
+                str(vis.get("value", "")),
+                str(vis.get("label", "")),
+                str(vis.get("hero_ratio", "")),
+                str(vis.get("route_badge", "")),
+                " ".join(str(i.get("display", "")) for i in vis.get("items", []) if isinstance(i, dict)),
+            ]
+        )
+        for num in re.findall(r"\d+(?:\.\d+)?", graphic_text):
+            norm = num.lstrip("0") or "0"
+            if num in ignore_nums or norm in ignore_nums:
+                continue
+            if num not in spoken_nums and norm not in spoken_nums:
+                tag = f"{s.get('id')}:{num}"
+                if tag not in unspoken:
+                    unspoken.append(tag)
+    record("numbers_match_narration", not unspoken, f"unspoken={unspoken}")
+
     # 2. Technical Video checks
     if not video_path.exists() or video_path.stat().st_size == 0:
         record("video_file_exists", False, f"missing={video_path}")
