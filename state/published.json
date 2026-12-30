@@ -1,6 +1,7 @@
 {
   "published_episodes": [
-    "001-tata-jlr-acquisition"
+    "001-tata-jlr-acquisition",
+    "002-foreign-brand-india-entry"
   ],
   "history": [
     {
@@ -9,6 +10,14 @@
       "results": {
         "run_id": "52504363213",
         "tag": "ep-001-tata-jlr-acquisition-52504363213"
+      }
+    },
+    {
+      "episode_id": "002-foreign-brand-india-entry",
+      "timestamp_utc": "2026-12-30T16:37:23.781925+00:00",
+      "results": {
+        "run_id": "52790421134",
+        "tag": "ep-002-foreign-brand-india-entry-52790421134"
       }
     }
   ]
