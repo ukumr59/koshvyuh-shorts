@@ -74,6 +74,8 @@ export interface RenderedScene {
   visual: SceneVisual;
   backdrop?: string;
   backdropVideo?: string;
+  logos?: string[];
+  logoJoiner?: string;
   mood?: "amber" | "emerald" | "crimson" | "cyan" | "gold";
   layout?: "hero" | "split_left" | "split_right" | "focus_data";
   startSec: number;
@@ -86,6 +88,7 @@ export interface ChannelTheme {
   label: string;
   brand_display?: string;
   category_label?: string;
+  logoFile?: string;
   handle: string;
   language_name: string;
   font_family: string;

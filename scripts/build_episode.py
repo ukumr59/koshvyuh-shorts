@@ -42,6 +42,13 @@ CONFIG_DIR = ROOT / "config"
 RENDERER_PUBLIC = ROOT / "renderer" / "public"
 POSE_SRC_DIR = ROOT / "assets" / "character" / "poses"
 BACKDROPS_SRC_DIR = ROOT / "assets" / "backdrops"
+BRANDING_SRC_DIR = ROOT / "assets" / "branding"
+BRAND_LOGOS_SRC_DIR = ROOT / "assets" / "brand_logos"
+CHANNEL_LOGO_FILES = {
+    "en": "koshvyuh-global-en-logo.png",
+    "hi": "koshvyuh-hindi-hi-logo.png",
+    "ta": "koshvyuh-tamil-ta-logo.png",
+}
 PAUSE_BETWEEN_SCENES_SEC = 0.20
 FPS = 30
 
@@ -156,43 +163,50 @@ def synth_scene_gemini_tts(
     headers = {"Content-Type": "application/json", "x-goog-api-key": api_key}
     for model in GEMINI_TTS_MODELS:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        try:
-            resp = requests.post(url, headers=headers, json=payload, timeout=180)
-            if resp.status_code >= 400:
-                print(f"GEMINI_TTS_FALLBACK model={model} status={resp.status_code} body={resp.text[:220]}", flush=True)
-                continue
-            data = resp.json()
-            parts = data["candidates"][0]["content"]["parts"]
-            inline = next((p["inlineData"] for p in parts if "inlineData" in p), None)
-            if not inline or not inline.get("data"):
-                print(f"GEMINI_TTS_FALLBACK model={model} missing inlineData", flush=True)
-                continue
-            audio_bytes = base64.b64decode(inline["data"])
-            if len(audio_bytes) < 4000:
-                print(f"GEMINI_TTS_FALLBACK model={model} audio too short", flush=True)
-                continue
+        for attempt in range(2):
+            try:
+                resp = requests.post(url, headers=headers, json=payload, timeout=180)
+                if resp.status_code == 429 and attempt == 0:
+                    print(f"GEMINI_TTS_429_RETRY model={model} waiting 15s...", flush=True)
+                    import time
+                    time.sleep(15)
+                    continue
+                if resp.status_code >= 400:
+                    print(f"GEMINI_TTS_FALLBACK model={model} status={resp.status_code} body={resp.text[:220]}", flush=True)
+                    break
+                data = resp.json()
+                parts = data["candidates"][0]["content"]["parts"]
+                inline = next((p["inlineData"] for p in parts if "inlineData" in p), None)
+                if not inline or not inline.get("data"):
+                    print(f"GEMINI_TTS_FALLBACK model={model} missing inlineData", flush=True)
+                    break
+                audio_bytes = base64.b64decode(inline["data"])
+                if len(audio_bytes) < 4000:
+                    print(f"GEMINI_TTS_FALLBACK model={model} audio too short", flush=True)
+                    break
 
-            mime = str(inline.get("mimeType", "")).lower()
-            pcm_wav = out_wav.with_suffix(".src.wav")
-            if "wav" in mime or audio_bytes[:4] == b"RIFF":
-                pcm_wav.write_bytes(audio_bytes)
-            else:
-                sr_match = re.search(r"rate=(\d+)", mime)
-                sr = int(sr_match.group(1)) if sr_match else 24000
-                with wave.open(str(pcm_wav), "wb") as wf:
-                    wf.setnchannels(1)
-                    wf.setsampwidth(2)
-                    wf.setframerate(sr)
-                    wf.writeframes(audio_bytes)
-            subprocess.run(
-                ["ffmpeg", "-y", "-v", "error", "-i", str(pcm_wav), "-ar", "44100", "-ac", "1", str(out_wav)],
-                check=True,
-            )
-            pcm_wav.unlink(missing_ok=True)
-            print(f"GEMINI_TTS_OK model={model} voice={voice_name} mime={mime} bytes={len(audio_bytes)}", flush=True)
-            return True, f"gemini:{voice_name}"
-        except Exception as exc:
-            print(f"GEMINI_TTS_FALLBACK model={model} err={exc}", flush=True)
+                mime = str(inline.get("mimeType", "")).lower()
+                pcm_wav = out_wav.with_suffix(".src.wav")
+                if "wav" in mime or audio_bytes[:4] == b"RIFF":
+                    pcm_wav.write_bytes(audio_bytes)
+                else:
+                    sr_match = re.search(r"rate=(\d+)", mime)
+                    sr = int(sr_match.group(1)) if sr_match else 24000
+                    with wave.open(str(pcm_wav), "wb") as wf:
+                        wf.setnchannels(1)
+                        wf.setsampwidth(2)
+                        wf.setframerate(sr)
+                        wf.writeframes(audio_bytes)
+                subprocess.run(
+                    ["ffmpeg", "-y", "-v", "error", "-i", str(pcm_wav), "-ar", "44100", "-ac", "1", str(out_wav)],
+                    check=True,
+                )
+                pcm_wav.unlink(missing_ok=True)
+                print(f"GEMINI_TTS_OK model={model} voice={voice_name} mime={mime} bytes={len(audio_bytes)}", flush=True)
+                return True, f"gemini:{voice_name}"
+            except Exception as exc:
+                print(f"GEMINI_TTS_FALLBACK model={model} err={exc}", flush=True)
+                break
     return False, ""
 
 
@@ -645,6 +659,8 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
                         "visual": scene["visual"],
                         "backdrop": scene.get("backdrop"),
                         "backdropVideo": fetch_scene_broll(scene, episode["id"], RENDERER_PUBLIC / "broll"),
+                        "logos": scene.get("logos", []),
+                        "logoJoiner": scene.get("logoJoiner"),
                         "mood": scene.get("mood"),
                         "layout": scene.get("layout"),
                         "startSec": round(s0, 3),
@@ -851,6 +867,20 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
         for img in BACKDROPS_SRC_DIR.glob("*.jpg"):
             shutil.copy2(img, bd_public_dir / img.name)
 
+    logo_rel = ""
+    logo_name = CHANNEL_LOGO_FILES.get(lang, "")
+    if logo_name and (BRANDING_SRC_DIR / logo_name).exists():
+        brand_public_dir = RENDERER_PUBLIC / "branding"
+        brand_public_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(BRANDING_SRC_DIR / logo_name, brand_public_dir / "channel_logo.png")
+        logo_rel = "branding/channel_logo.png"
+
+    if BRAND_LOGOS_SRC_DIR.exists():
+        comp_public_dir = RENDERER_PUBLIC / "brand_logos"
+        comp_public_dir.mkdir(parents=True, exist_ok=True)
+        for svg in BRAND_LOGOS_SRC_DIR.glob("*.svg"):
+            shutil.copy2(svg, comp_public_dir / svg.name)
+
     unique_voices = sorted(set(voices_seen))
     manifest = {
         "episodeId": episode["id"],
@@ -868,6 +898,7 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
             "label": ch["label"],
             "brand_display": ch.get("brand_display", "KoshVyuh"),
             "category_label": ch.get("category_label", episode["category"].upper()),
+            "logoFile": logo_rel,
             "handle": ch["handle"],
             "language_name": ch["language_name"],
             "font_family": ch["font_family"],

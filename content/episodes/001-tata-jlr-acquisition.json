@@ -27,7 +27,7 @@
         {
           "id": "hook",
           "pose": "hook_point",
-          "backdrop": "hook_suv.jpg",
+          "backdrop": "evoque_street.jpg",
           "mood": "amber",
           "layout": "hero",
           "broll_query": "luxury dark suv headlights mist night",
@@ -44,12 +44,17 @@
             "count_suffix": "B",
             "label": "Ford spent ~$5.3B on Jaguar and Land Rover",
             "sub": "Sold in cash to Tata Motors when Detroit ran short of money"
-          }
+          },
+          "logos": [
+            "ford.svg",
+            "tata.svg"
+          ],
+          "logoJoiner": "→"
         },
         {
           "id": "intro",
           "pose": "explain",
-          "backdrop": "victory_studio.jpg",
+          "backdrop": "boardroom_twilight.jpg",
           "mood": "gold",
           "layout": "hero",
           "broll_query": "dark gold architectural light rays minimal",
@@ -62,12 +67,17 @@
             "value": "TATA × JLR",
             "label": "The Real Story Behind India's Boldest Takeover",
             "sub": "1999 Detroit Rejection → FY24 £29B Revenue"
-          }
+          },
+          "logos": [
+            "tata.svg",
+            "jlr.svg"
+          ],
+          "logoJoiner": "×"
         },
         {
           "id": "context",
           "pose": "think",
-          "backdrop": "crash_2008.jpg",
+          "backdrop": "trading_crash_2008.jpg",
           "mood": "crimson",
           "layout": "split_right",
           "broll_query": "rainy night financial district skyscrapers red",
@@ -90,12 +100,17 @@
                 "label": "Range Rover Evoque changes everything"
               }
             ]
-          }
+          },
+          "logos": [
+            "ford.svg",
+            "land_rover.svg"
+          ],
+          "logoJoiner": "•"
         },
         {
           "id": "strategy",
           "pose": "explain",
-          "backdrop": "factory.jpg",
+          "backdrop": "robotics_plant.jpg",
           "mood": "cyan",
           "layout": "split_left",
           "broll_query": "automotive assembly factory moody amber lights",
@@ -124,12 +139,17 @@
                 "detail": "2012 Chery joint venture opened massive demand"
               }
             ]
-          }
+          },
+          "logos": [
+            "range_rover.svg",
+            "land_rover.svg"
+          ],
+          "logoJoiner": "•"
         },
         {
           "id": "data",
           "pose": "shocked",
-          "backdrop": "global_skyline.jpg",
+          "backdrop": "shanghai_boom.jpg",
           "mood": "amber",
           "layout": "focus_data",
           "broll_query": "global financial city skyline twilight aerial",
@@ -161,12 +181,17 @@
               }
             ],
             "note": "USD scale • FY24 profit before tax: £2.2B (Tata Motors)"
-          }
+          },
+          "logos": [
+            "tata.svg",
+            "jlr.svg"
+          ],
+          "logoJoiner": "×"
         },
         {
           "id": "lesson",
           "pose": "explain",
-          "backdrop": "factory.jpg",
+          "backdrop": "global_skyline.jpg",
           "mood": "emerald",
           "layout": "split_right",
           "broll_query": "modern glass corporate boardroom night",
@@ -187,12 +212,17 @@
               "Fund high-margin cars",
               "Scale globally in China"
             ]
-          }
+          },
+          "logos": [
+            "tata.svg",
+            "range_rover.svg"
+          ],
+          "logoJoiner": "×"
         },
         {
           "id": "cta",
           "pose": "win",
-          "backdrop": "victory_studio.jpg",
+          "backdrop": "highlands_drive.jpg",
           "mood": "gold",
           "layout": "hero",
           "broll_query": "dark gold dust bokeh luxury studio",
@@ -203,7 +233,8 @@
             "type": "cta_card",
             "title": "Real Stories. Real Numbers.",
             "subtitle": "Daily Case Studies • India & Global Business"
-          }
+          },
+          "logos": []
         }
       ]
     },
@@ -222,7 +253,7 @@
         {
           "id": "hook",
           "pose": "hook_point",
-          "backdrop": "hook_suv.jpg",
+          "backdrop": "evoque_street.jpg",
           "mood": "amber",
           "layout": "hero",
           "broll_query": "luxury dark suv headlights mist night",
@@ -239,12 +270,17 @@
             "count_suffix": "B",
             "label": "फोर्ड की लागत करीब $5.3B थी",
             "sub": "नकदी संकट में फोर्ड ने टाटा को आधे से भी कम में बेचा"
-          }
+          },
+          "logos": [
+            "ford.svg",
+            "tata.svg"
+          ],
+          "logoJoiner": "→"
         },
         {
           "id": "intro",
           "pose": "explain",
-          "backdrop": "victory_studio.jpg",
+          "backdrop": "boardroom_twilight.jpg",
           "mood": "gold",
           "layout": "hero",
           "broll_query": "dark gold architectural light rays minimal",
@@ -257,12 +293,17 @@
             "value": "TATA × JLR",
             "label": "भारत के सबसे बड़े टेकओवर की असली कहानी",
             "sub": "1999 का इनकार → FY24 का £29B रेवेन्यू"
-          }
+          },
+          "logos": [
+            "tata.svg",
+            "jlr.svg"
+          ],
+          "logoJoiner": "×"
         },
         {
           "id": "context",
           "pose": "think",
-          "backdrop": "crash_2008.jpg",
+          "backdrop": "trading_crash_2008.jpg",
           "mood": "crimson",
           "layout": "split_right",
           "broll_query": "rainy night financial district skyscrapers red",
@@ -285,12 +326,17 @@
                 "label": "रेंज रोवर इवोक ने पूरा खेल पलट दिया"
               }
             ]
-          }
+          },
+          "logos": [
+            "ford.svg",
+            "land_rover.svg"
+          ],
+          "logoJoiner": "•"
         },
         {
           "id": "strategy",
           "pose": "explain",
-          "backdrop": "factory.jpg",
+          "backdrop": "robotics_plant.jpg",
           "mood": "cyan",
           "layout": "split_left",
           "broll_query": "automotive assembly factory moody amber lights",
@@ -319,12 +365,17 @@
                 "detail": "2012 चेरी साझेदारी से भारी डिमांड मिली"
               }
             ]
-          }
+          },
+          "logos": [
+            "range_rover.svg",
+            "land_rover.svg"
+          ],
+          "logoJoiner": "•"
         },
         {
           "id": "data",
           "pose": "shocked",
-          "backdrop": "global_skyline.jpg",
+          "backdrop": "shanghai_boom.jpg",
           "mood": "amber",
           "layout": "focus_data",
           "broll_query": "global financial city skyline twilight aerial",
@@ -356,12 +407,17 @@
               }
             ],
             "note": "सभी USD में • FY24 मुनाफा: £2.2B (Tata Motors)"
-          }
+          },
+          "logos": [
+            "tata.svg",
+            "jlr.svg"
+          ],
+          "logoJoiner": "×"
         },
         {
           "id": "lesson",
           "pose": "explain",
-          "backdrop": "factory.jpg",
+          "backdrop": "global_skyline.jpg",
           "mood": "emerald",
           "layout": "split_right",
           "broll_query": "modern glass corporate boardroom night",
@@ -382,12 +438,17 @@
               "बढ़िया नई कारें बनाईं",
               "चीन में ग्लोबल स्केल किया"
             ]
-          }
+          },
+          "logos": [
+            "tata.svg",
+            "range_rover.svg"
+          ],
+          "logoJoiner": "×"
         },
         {
           "id": "cta",
           "pose": "win",
-          "backdrop": "victory_studio.jpg",
+          "backdrop": "highlands_drive.jpg",
           "mood": "gold",
           "layout": "hero",
           "broll_query": "dark gold dust bokeh luxury studio",
@@ -398,7 +459,8 @@
             "type": "cta_card",
             "title": "असली कहानी। असली आंकड़े।",
             "subtitle": "रोज़ नई केस स्टडी • इंडिया व ग्लोबल बिज़नेस"
-          }
+          },
+          "logos": []
         }
       ]
     },
@@ -416,7 +478,7 @@
         {
           "id": "hook",
           "pose": "hook_point",
-          "backdrop": "hook_suv.jpg",
+          "backdrop": "evoque_street.jpg",
           "mood": "amber",
           "layout": "hero",
           "broll_query": "luxury dark suv headlights mist night",
@@ -433,12 +495,17 @@
             "count_suffix": "B",
             "label": "ஃபோர்டின் மொத்த செலவு சுமார் $5.3B",
             "sub": "பணத் தேவையில் ஃபோர்டு பாதியை விடக் குறைவாக விற்றது"
-          }
+          },
+          "logos": [
+            "ford.svg",
+            "tata.svg"
+          ],
+          "logoJoiner": "→"
         },
         {
           "id": "intro",
           "pose": "explain",
-          "backdrop": "victory_studio.jpg",
+          "backdrop": "boardroom_twilight.jpg",
           "mood": "gold",
           "layout": "hero",
           "broll_query": "dark gold architectural light rays minimal",
@@ -451,12 +518,17 @@
             "value": "TATA × JLR",
             "label": "இந்தியாவின் துணிச்சலான கையகப்படுத்தல் கதை",
             "sub": "1999 நிராகரிப்பு → FY24 £29B வருவாய்"
-          }
+          },
+          "logos": [
+            "tata.svg",
+            "jlr.svg"
+          ],
+          "logoJoiner": "×"
         },
         {
           "id": "context",
           "pose": "think",
-          "backdrop": "crash_2008.jpg",
+          "backdrop": "trading_crash_2008.jpg",
           "mood": "crimson",
           "layout": "split_right",
           "broll_query": "rainy night financial district skyscrapers red",
@@ -479,12 +551,17 @@
                 "label": "Range Rover Evoque ஆட்டத்தை மாற்றியது"
               }
             ]
-          }
+          },
+          "logos": [
+            "ford.svg",
+            "land_rover.svg"
+          ],
+          "logoJoiner": "•"
         },
         {
           "id": "strategy",
           "pose": "explain",
-          "backdrop": "factory.jpg",
+          "backdrop": "robotics_plant.jpg",
           "mood": "cyan",
           "layout": "split_left",
           "broll_query": "automotive assembly factory moody amber lights",
@@ -513,12 +590,17 @@
                 "detail": "2012 Chery கூட்டணி பெரிய வளர்ச்சியைத் தந்தது"
               }
             ]
-          }
+          },
+          "logos": [
+            "range_rover.svg",
+            "land_rover.svg"
+          ],
+          "logoJoiner": "•"
         },
         {
           "id": "data",
           "pose": "shocked",
-          "backdrop": "global_skyline.jpg",
+          "backdrop": "shanghai_boom.jpg",
           "mood": "amber",
           "layout": "focus_data",
           "broll_query": "global financial city skyline twilight aerial",
@@ -550,12 +632,17 @@
               }
             ],
             "note": "USD கணக்கில் • FY24 லாபம்: £2.2B (Tata Motors)"
-          }
+          },
+          "logos": [
+            "tata.svg",
+            "jlr.svg"
+          ],
+          "logoJoiner": "×"
         },
         {
           "id": "lesson",
           "pose": "explain",
-          "backdrop": "factory.jpg",
+          "backdrop": "global_skyline.jpg",
           "mood": "emerald",
           "layout": "split_right",
           "broll_query": "modern glass corporate boardroom night",
@@ -576,12 +663,17 @@
               "சிறந்த புதிய கார்கள் உருவாக்கம்",
               "சீனாவில் உலகளாவிய விரிவாக்கம்"
             ]
-          }
+          },
+          "logos": [
+            "tata.svg",
+            "range_rover.svg"
+          ],
+          "logoJoiner": "×"
         },
         {
           "id": "cta",
           "pose": "win",
-          "backdrop": "victory_studio.jpg",
+          "backdrop": "highlands_drive.jpg",
           "mood": "gold",
           "layout": "hero",
           "broll_query": "dark gold dust bokeh luxury studio",
@@ -592,7 +684,8 @@
             "type": "cta_card",
             "title": "உண்மைக் கதை. உண்மை எண்கள்.",
             "subtitle": "தினமும் புதிய வணிக ஆய்வு • இந்தியா & உலகம்"
-          }
+          },
+          "logos": []
         }
       ]
     }

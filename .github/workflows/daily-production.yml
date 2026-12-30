@@ -113,6 +113,10 @@ jobs:
           ep_id="${{ needs.select.outputs.episode_id }}"
           work_dir="output/work-${lang}"
 
+          # Stagger parallel runners slightly to avoid hitting Gemini 3.8 TTS burst 429 limits
+          if [ "$lang" = "hi" ]; then sleep 15; fi
+          if [ "$lang" = "ta" ]; then sleep 30; fi
+
           python -u scripts/build_episode.py --episode "$ep_path" --lang "$lang" --out-dir "$work_dir"
 
           raw_mp4="output/raw-${ep_id}-${lang}.mp4"

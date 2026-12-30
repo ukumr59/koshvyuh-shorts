@@ -18,11 +18,13 @@ import { SceneVisualCard } from "./components/SceneVisuals";
 import type { EpisodeManifest, RenderedScene } from "./types";
 
 const DEFAULT_BACKDROPS = [
-  "backdrops/hook_suv.jpg",
-  "backdrops/victory_studio.jpg",
-  "backdrops/crash_2008.jpg",
-  "backdrops/factory.jpg",
+  "backdrops/evoque_street.jpg",
+  "backdrops/boardroom_twilight.jpg",
+  "backdrops/trading_crash_2008.jpg",
+  "backdrops/robotics_plant.jpg",
+  "backdrops/shanghai_boom.jpg",
   "backdrops/global_skyline.jpg",
+  "backdrops/highlands_drive.jpg",
 ];
 
 function getMoodColor(
@@ -48,26 +50,21 @@ function getAutoLayout(scene: RenderedScene): "hero" | "split_left" | "split_rig
 
 function getAutoBackdrop(scene: RenderedScene, idx: number): string {
   if (scene.backdrop) return `backdrops/${scene.backdrop}`;
-  if (scene.id === "hook") return "backdrops/hook_suv.jpg";
-  if (scene.id === "intro" || scene.id === "cta") return "backdrops/victory_studio.jpg";
-  if (scene.id === "context") return "backdrops/crash_2008.jpg";
-  if (scene.id === "strategy" || scene.id === "lesson") return "backdrops/factory.jpg";
-  if (scene.id === "data") return "backdrops/global_skyline.jpg";
   return DEFAULT_BACKDROPS[idx % DEFAULT_BACKDROPS.length];
 }
 
-// Deterministic floating dust bokeh motes (zero flicker across renders)
-const MOTES = Array.from({ length: 16 }, (_, i) => ({
+// Deterministic subtle floating dust bokeh motes
+const MOTES = Array.from({ length: 14 }, (_, i) => ({
   x: (i * 73 + 19) % 100,
   y: (i * 41 + 11) % 92,
-  r: 2.5 + (i % 4) * 1.4,
+  r: 2.2 + (i % 4) * 1.2,
   speed: 0.14 + (i % 5) * 0.05,
-  op: 0.18 + (i % 4) * 0.09,
+  op: 0.16 + (i % 4) * 0.08,
 }));
 
 export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const t = frame / fps;
   const fontFamily = getFontStack(props.language);
   const { channel, scenes } = props;
@@ -80,6 +77,7 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
   const sceneDurationFrames = Math.max(1, sceneEndFrame - sceneStartFrame);
   const localFrame = Math.max(0, frame - sceneStartFrame);
   const sceneProgress = Math.min(1, localFrame / sceneDurationFrames);
+  const totalProgressPct = Math.min(100, Math.max(0, (frame / Math.max(1, durationInFrames - 1)) * 100));
 
   const moodColor = getMoodColor(
     scene.mood || (scene.id === "context" ? "crimson" : scene.id === "strategy" ? "cyan" : "amber"),
@@ -95,19 +93,22 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
     config: { damping: 16, stiffness: 145, mass: 0.8 },
   });
 
-  // Smooth Ken Burns camera push + subtle pan per scene
-  const kenScale = interpolate(sceneProgress, [0, 1], [1.03, 1.15]);
+  // Smooth Ken Burns camera push + gentle pan per scene
+  const kenScale = interpolate(sceneProgress, [0, 1], [1.03, 1.13]);
   const kenX = interpolate(sceneProgress, [0, 1], activeSceneIdx % 2 === 0 ? [-14, 14] : [14, -14]);
   const kenY = interpolate(sceneProgress, [0, 1], [10, -14]);
 
   // Crisp 5-frame luminous cut flash on every scene transition
-  const cutFlash = interpolate(localFrame, [0, 5], [0.32, 0], {
+  const cutFlash = interpolate(localFrame, [0, 5], [0.28, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   const brandText = channel.brand_display || "KoshVyuh";
   const categoryText = channel.category_label || props.category.toUpperCase();
+  const logoSrc = channel.logoFile ? staticFile(channel.logoFile) : null;
+  const companyLogos = scene.logos || [];
+  const logoJoiner = scene.logoJoiner || (scene.id === "hook" ? "→" : "×");
 
   return (
     <AbsoluteFill
@@ -120,7 +121,7 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
       {/* Audio Track */}
       {props.audioFile ? <Audio src={staticFile(props.audioFile)} /> : null}
 
-      {/* FULL-BLEED CINEMATIC BACKDROP (Looping HD Video B-roll when available, else editorial JPG + Ken Burns) */}
+      {/* FULL-BLEED UNIQUE SCENE BACKDROP (Looping HD Video B-roll OR Story-Specific Editorial Photo) */}
       {scene.backdropVideo ? (
         <Loop durationInFrames={fps * 10}>
           <OffthreadVideo
@@ -133,7 +134,7 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
               height: "calc(100% + 48px)",
               objectFit: "cover",
               transform: `scale(${kenScale * 0.98})`,
-              filter: "brightness(0.54) contrast(1.14) saturate(1.08)",
+              filter: "brightness(0.68) contrast(1.12) saturate(1.12)",
             }}
           />
         </Loop>
@@ -147,23 +148,23 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
             height: "calc(100% + 48px)",
             objectFit: "cover",
             transform: `scale(${kenScale}) translate(${kenX}px, ${kenY}px)`,
-            filter: "brightness(0.62) contrast(1.12) saturate(1.08)",
+            filter: "brightness(0.74) contrast(1.10) saturate(1.12)",
           }}
         />
       )}
 
-      {/* Cinematic Mood Tint + Readability Scrims */}
+      {/* Balanced Atmospheric Scrim — lets each unique car/city/plant backdrop really SHINE */}
       <div
         style={{
           position: "absolute",
           inset: 0,
-          background: `radial-gradient(ellipse at 50% 34%, ${moodColor}28 0%, transparent 56%),
-                       linear-gradient(180deg, rgba(4, 9, 13, 0.78) 0%, rgba(4, 9, 13, 0.36) 36%, rgba(4, 9, 13, 0.52) 66%, rgba(3, 6, 10, 0.96) 100%)`,
+          background: `radial-gradient(ellipse at 50% 34%, ${moodColor}22 0%, transparent 56%),
+                       linear-gradient(180deg, rgba(4, 9, 14, 0.72) 0%, rgba(4, 9, 14, 0.24) 38%, rgba(4, 9, 14, 0.34) 64%, rgba(3, 6, 10, 0.92) 100%)`,
           pointerEvents: "none",
         }}
       />
 
-      {/* Subtle atmospheric golden bokeh particles */}
+      {/* Subtle golden dust bokeh */}
       <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
         {MOTES.map((m, i) => {
           const py = ((m.y - t * m.speed * 18) % 100 + 100) % 100;
@@ -187,17 +188,17 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
         })}
       </div>
 
-      {/* Vignette edge frame */}
+      {/* Subtle cinematic vignette */}
       <div
         style={{
           position: "absolute",
           inset: 0,
-          boxShadow: "inset 0 0 180px rgba(0, 0, 0, 0.78)",
+          boxShadow: "inset 0 0 150px rgba(0, 0, 0, 0.68)",
           pointerEvents: "none",
         }}
       />
 
-      {/* Luminous cut-transition pulse */}
+      {/* Luminous cut flash */}
       {cutFlash > 0.01 && (
         <div
           style={{
@@ -212,52 +213,13 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
         />
       )}
 
-      {/* Instagram-Stories-style segmented scene progress bar (centered safe margin) */}
+      {/* Persistent Official Channel Logo Header (NO WhatsApp-status dashes!) */}
       <div
         style={{
           position: "absolute",
-          top: 72,
-          left: 58,
-          right: 58,
-          display: "flex",
-          gap: 8,
-          zIndex: 20,
-        }}
-      >
-        {scenes.map((_, idx) => {
-          const fill = idx < activeSceneIdx ? 100 : idx === activeSceneIdx ? sceneProgress * 100 : 0;
-          return (
-            <div
-              key={idx}
-              style={{
-                flex: 1,
-                height: 5,
-                borderRadius: 999,
-                background: "rgba(255, 255, 255, 0.22)",
-                overflow: "hidden",
-              }}
-            >
-              <div
-                style={{
-                  width: `${fill}%`,
-                  height: "100%",
-                  borderRadius: 999,
-                  background: `linear-gradient(90deg, ${themeOrMood(idx, activeSceneIdx, channel.accent_secondary)}, ${moodColor})`,
-                  boxShadow: idx === activeSceneIdx ? `0 0 10px ${moodColor}` : "none",
-                }}
-              />
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Minimal 100% Localized Broadcast Header */}
-      <div
-        style={{
-          position: "absolute",
-          top: 102,
-          left: 58,
-          right: 58,
+          top: 76,
+          left: 54,
+          right: 54,
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
@@ -268,40 +230,59 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
           style={{
             display: "flex",
             alignItems: "center",
-            gap: 11,
-            padding: "8px 20px",
+            gap: 12,
+            padding: "6px 20px 6px 6px",
             borderRadius: 999,
-            background: "rgba(5, 11, 16, 0.65)",
-            border: `1px solid ${channel.accent_primary}66`,
-            backdropFilter: "blur(10px)",
+            background: "rgba(5, 11, 16, 0.72)",
+            border: `1.5px solid ${channel.accent_primary}88`,
+            backdropFilter: "blur(12px)",
+            boxShadow: "0 10px 26px rgba(0,0,0,0.45)",
           }}
         >
-          <span
-            style={{
-              width: 12,
-              height: 12,
-              borderRadius: 3,
-              background: channel.accent_primary,
-              transform: "rotate(45deg)",
-              display: "inline-block",
-              boxShadow: `0 0 12px ${channel.accent_primary}`,
-            }}
-          />
-          <span style={{ fontSize: 23, fontWeight: 800, color: "#FFFFFF", letterSpacing: 0.3 }}>
-            {brandText}
-          </span>
+          {logoSrc ? (
+            <Img
+              src={logoSrc}
+              style={{
+                width: 48,
+                height: 48,
+                borderRadius: "50%",
+                objectFit: "cover",
+                border: `2px solid ${channel.accent_primary}`,
+              }}
+            />
+          ) : (
+            <span
+              style={{
+                width: 14,
+                height: 14,
+                marginLeft: 12,
+                borderRadius: 3,
+                background: channel.accent_primary,
+                transform: "rotate(45deg)",
+                display: "inline-block",
+              }}
+            />
+          )}
+          <div style={{ display: "flex", flexDirection: "column", lineHeight: 1.08 }}>
+            <span style={{ fontSize: 25, fontWeight: 800, color: "#FFFFFF", letterSpacing: 0.2 }}>
+              {brandText}
+            </span>
+            <span style={{ fontSize: 13, fontWeight: 700, color: channel.accent_primary, letterSpacing: 0.5 }}>
+              {channel.handle}
+            </span>
+          </div>
         </div>
 
         <div
           style={{
-            padding: "8px 18px",
+            padding: "9px 20px",
             borderRadius: 999,
-            background: "rgba(5, 11, 16, 0.60)",
-            border: "1px solid rgba(255,255,255,0.18)",
+            background: "rgba(5, 11, 16, 0.68)",
+            border: "1px solid rgba(255,255,255,0.22)",
             backdropFilter: "blur(10px)",
             fontSize: 19,
             fontWeight: 700,
-            color: "#F1F5F9",
+            color: "#F8FAFC",
             letterSpacing: 0.8,
           }}
         >
@@ -313,50 +294,145 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
       <div
         style={{
           position: "absolute",
-          top: 186,
+          top: 168,
           left: 58,
           right: 58,
           textAlign: layout === "hero" ? "center" : "left",
           opacity: headSpring,
-          transform: `translateY(${interpolate(headSpring, [0, 1], [28, 0])}px)`,
+          transform: `translateY(${interpolate(headSpring, [0, 1], [24, 0])}px)`,
           zIndex: 14,
         }}
       >
         <div
           style={{
-            fontSize: 22,
+            fontSize: 21,
             fontWeight: 800,
             letterSpacing: 2.2,
             color: moodColor,
             marginBottom: 8,
-            textShadow: "0 2px 14px rgba(0,0,0,0.85)",
+            textShadow: "0 2px 14px rgba(0,0,0,0.92)",
           }}
         >
           {scene.kicker}
         </div>
         <div
           style={{
-            fontSize: props.language === "ta" ? 46 : props.language === "hi" ? 56 : 62,
+            fontSize: props.language === "ta" ? 44 : props.language === "hi" ? 54 : 60,
             fontWeight: 800,
             color: "#FFFFFF",
             lineHeight: props.language === "en" ? 1.06 : 1.22,
             whiteSpace: "pre-line",
-            letterSpacing: props.language === "en" ? -1.5 : 0,
-            textShadow: "0 8px 32px rgba(0,0,0,0.85)",
+            letterSpacing: props.language === "en" ? -1.4 : 0,
+            textShadow: "0 8px 34px rgba(0,0,0,0.9)",
           }}
         >
           {scene.headline}
         </div>
       </div>
 
-      {/* Motion Graphics Story Visual Stage (Full balanced width!) */}
+      {/* Official Brand / Company Logo Strip (Ford -> TATA, TATA x JLR, Range Rover / Land Rover) */}
+      {companyLogos.length > 0 && (
+        <div
+          style={{
+            position: "absolute",
+            top: 344,
+            left: 58,
+            right: 58,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: layout === "hero" ? "center" : "flex-start",
+            gap: 18,
+            opacity: headSpring,
+            transform: `translateY(${interpolate(headSpring, [0, 1], [16, 0])}px)`,
+            zIndex: 15,
+          }}
+        >
+          {companyLogos.map((file, i) => (
+            <React.Fragment key={file}>
+              <div
+                style={{
+                  background: "rgba(255, 255, 255, 0.96)",
+                  borderRadius: 16,
+                  padding: "10px 22px",
+                  height: 62,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  boxShadow: "0 12px 28px rgba(0,0,0,0.52), 0 0 0 1px rgba(255,255,255,0.45)",
+                }}
+              >
+                <Img
+                  src={staticFile(`brand_logos/${file}`)}
+                  style={{
+                    height: 38,
+                    maxWidth: 152,
+                    objectFit: "contain",
+                  }}
+                />
+              </div>
+              {i < companyLogos.length - 1 && (
+                <span
+                  style={{
+                    fontSize: 32,
+                    fontWeight: 800,
+                    color: moodColor,
+                    textShadow: `0 0 16px ${moodColor}`,
+                  }}
+                >
+                  {logoJoiner}
+                </span>
+              )}
+            </React.Fragment>
+          ))}
+        </div>
+      )}
+
+      {/* Official Channel Logo Spotlight inside Intro & CTA scenes */}
+      {logoSrc && (scene.id === "intro" || scene.id === "cta") && (
+        <div
+          style={{
+            position: "absolute",
+            top: scene.id === "cta" ? 344 : 836,
+            left: "50%",
+            transform: `translateX(-50%) scale(${interpolate(headSpring, [0, 1], [0.8, 1])})`,
+            opacity: headSpring,
+            zIndex: 15,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+          }}
+        >
+          <Img
+            src={logoSrc}
+            style={{
+              width: scene.id === "cta" ? 132 : 96,
+              height: scene.id === "cta" ? 132 : 96,
+              borderRadius: "50%",
+              objectFit: "cover",
+              border: `3.5px solid ${channel.accent_primary}`,
+              boxShadow: `0 16px 42px rgba(0,0,0,0.68), 0 0 36px ${channel.accent_primary}55`,
+            }}
+          />
+        </div>
+      )}
+
+      {/* Motion Graphics Story Visual Stage */}
       <div
         style={{
           position: "absolute",
-          top: layout === "focus_data" ? 372 : 396,
+          top:
+            scene.id === "cta"
+              ? 496
+              : companyLogos.length > 0
+              ? layout === "focus_data"
+                ? 422
+                : 432
+              : layout === "focus_data"
+              ? 392
+              : 412,
           left: 58,
           right: 58,
-          height: layout === "focus_data" ? 580 : 520,
+          height: layout === "focus_data" ? 560 : 490,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -374,11 +450,11 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
         />
       </div>
 
-      {/* Kinetic Netflix / Hormozi Captions (Clean, bold, zero chunky capsule!) */}
+      {/* Kinetic Netflix / Hormozi Captions */}
       <div
         style={{
           position: "absolute",
-          top: layout === "focus_data" ? 992 : 956,
+          top: layout === "focus_data" ? 1002 : 966,
           left: 52,
           right: 52,
           display: "flex",
@@ -404,7 +480,7 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
         glowColor={moodColor}
       />
 
-      {/* Clean seamless bottom vignette + discreet grounded disclaimer */}
+      {/* Seamless bottom vignette + subtle grounded disclaimer */}
       <div
         style={{
           position: "absolute",
@@ -427,7 +503,7 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
             textAlign: "center",
             fontSize: 18,
             fontWeight: 600,
-            color: "rgba(226, 232, 240, 0.65)",
+            color: "rgba(226, 232, 240, 0.72)",
             letterSpacing: 0.4,
             zIndex: 22,
             textShadow: "0 2px 10px rgba(0,0,0,0.95)",
@@ -436,10 +512,28 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
           {channel.disclaimer}
         </div>
       )}
+
+      {/* Single ultra-thin continuous cinema progress bar along bottom edge (NOT WhatsApp-style dashes!) */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: 5,
+          background: "rgba(255,255,255,0.12)",
+          zIndex: 30,
+        }}
+      >
+        <div
+          style={{
+            width: `${totalProgressPct}%`,
+            height: "100%",
+            background: `linear-gradient(90deg, ${channel.accent_secondary}, ${channel.accent_primary})`,
+            boxShadow: `0 0 12px ${channel.accent_primary}`,
+          }}
+        />
+      </div>
     </AbsoluteFill>
   );
 };
-
-function themeOrMood(idx: number, activeIdx: number, secondary: string): string {
-  return idx < activeIdx ? "#FFFFFF" : secondary;
-}
