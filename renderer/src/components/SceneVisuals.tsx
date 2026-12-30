@@ -231,25 +231,25 @@ export const SceneVisualCard: React.FC<Props> = ({
     const n = visual.items.length;
     const arcProg = Math.min(1, Math.max(0, localFrame / Math.max(18, sceneDurationFrames * 0.45)));
     const arcLen = 420;
-    const p0x = 560, p0y = 104, p1x = 375, p1y = -4, p2x = 190, p2y = 88;
+    const p0x = 560, p0y = 96, p1x = 375, p1y = -8, p2x = 190, p2y = 96;
     const dx = (1 - arcProg) * (1 - arcProg) * p0x + 2 * (1 - arcProg) * arcProg * p1x + arcProg * arcProg * p2x;
     const dy = (1 - arcProg) * (1 - arcProg) * p0y + 2 * (1 - arcProg) * arcProg * p1y + arcProg * arcProg * p2y;
 
     return (
       <div style={{ width: "100%", fontFamily, opacity: enter }}>
         {visual.show_map_route && (
-          <div style={{ marginBottom: 14, position: "relative", height: 122 }}>
-            <svg viewBox="0 0 760 132" style={{ width: "100%", height: "100%", overflow: "visible" }}>
+          <div style={{ marginBottom: 14, position: "relative", height: 128 }}>
+            <svg viewBox="0 0 760 140" style={{ width: "100%", height: "100%", overflow: "visible" }}>
               <line x1="60" y1="96" x2="700" y2="96" stroke="rgba(255,255,255,0.12)" strokeDasharray="5 7" />
               <path
-                d="M 560 104 Q 375 -4 190 88"
+                d="M 560 96 Q 375 -8 190 96"
                 fill="none"
                 stroke="rgba(255,255,255,0.20)"
                 strokeWidth="2.5"
                 strokeDasharray="7 7"
               />
               <path
-                d="M 560 104 Q 375 -4 190 88"
+                d="M 560 96 Q 375 -8 190 96"
                 fill="none"
                 stroke={moodColor}
                 strokeWidth="4"
@@ -258,16 +258,16 @@ export const SceneVisualCard: React.FC<Props> = ({
                 strokeDashoffset={arcLen * (1 - arcProg)}
               />
               <circle cx={dx} cy={dy} r="6.5" fill="#FFFFFF" stroke={moodColor} strokeWidth="2.5" />
-              <circle cx="560" cy="104" r="6" fill={theme.accent_primary} />
-              <text x="560" y="136" fill="#F8FAFC" fontSize="18" fontWeight="800" textAnchor="middle" letterSpacing="1.6">
+              <circle cx="560" cy="96" r="6" fill={theme.accent_primary} />
+              <text x="560" y="130" fill="#F8FAFC" fontSize="18" fontWeight="800" textAnchor="middle" letterSpacing="1.6">
                 {visual.route_from || "INDIA"}
               </text>
-              <circle cx="190" cy="88" r="6" fill={moodColor} />
-              <text x="190" y="122" fill="#F8FAFC" fontSize="18" fontWeight="800" textAnchor="middle" letterSpacing="1.6">
+              <circle cx="190" cy="96" r="6" fill={moodColor} />
+              <text x="190" y="130" fill="#F8FAFC" fontSize="18" fontWeight="800" textAnchor="middle" letterSpacing="1.6">
                 {visual.route_to || "UK"}
               </text>
-              <rect x="294" y="16" width="164" height="30" rx="4" fill="rgba(10,16,22,0.92)" stroke={moodColor} strokeWidth="1.5" />
-              <text x="376" y="37" fill="#FFFFFF" fontSize="15" fontWeight="800" textAnchor="middle" letterSpacing="1">
+              <rect x="294" y="14" width="164" height="30" rx="4" fill="rgba(10,16,22,0.92)" stroke={moodColor} strokeWidth="1.5" />
+              <text x="376" y="35" fill="#FFFFFF" fontSize="15" fontWeight="800" textAnchor="middle" letterSpacing="1">
                 {(visual as { route_badge?: string }).route_badge || "2012 CHERY JV"}
               </text>
             </svg>

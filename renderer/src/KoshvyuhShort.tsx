@@ -267,7 +267,7 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
         </div>
         <div
           style={{
-            fontSize: props.language === "ta" ? 42 : props.language === "hi" ? 52 : 56,
+            fontSize: props.language === "ta" ? 36 : props.language === "hi" ? 44 : 50,
             fontWeight: 800,
             color: "#FFFFFF",
             lineHeight: props.language === "en" ? 1.08 : 1.24,
@@ -285,7 +285,7 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
         <div
           style={{
             position: "absolute",
-            top: 348,
+            top: 358,
             left: 54,
             right: 54,
             display: "flex",
@@ -328,7 +328,7 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
         <div
           style={{
             position: "absolute",
-            top: scene.id === "cta" ? 340 : 756,
+            top: scene.id === "cta" ? 340 : 750,
             left: "50%",
             transform: "translateX(-50%)",
             display: "flex",
@@ -377,14 +377,14 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
               ? 534
               : companyLogos.length > 0
               ? layout === "focus_data"
-                ? 422
-                : 432
+                ? 432
+                : 442
               : layout === "focus_data"
-              ? 392
-              : 412,
+              ? 402
+              : 422,
           left: 54,
           right: 54,
-          height: scene.id === "intro" ? 310 : layout === "focus_data" ? 555 : 495,
+          height: scene.id === "intro" ? 290 : layout === "focus_data" ? 510 : 468,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -407,7 +407,7 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
         <div
           style={{
             position: "absolute",
-            top: layout === "focus_data" ? 966 : 918,
+            top: layout === "focus_data" ? 948 : 926,
             left: 54,
             right: 54,
             textAlign: layout === "hero" ? "center" : "left",
@@ -427,7 +427,7 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
       <div
         style={{
           position: "absolute",
-          top: layout === "focus_data" ? 1006 : 982,
+          top: layout === "focus_data" ? 996 : 982,
           left: 48,
           right: 48,
           display: "flex",
@@ -448,8 +448,8 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
         <div
           style={{
             position: "absolute",
-            bottom: 132,
-            left: 54,
+            bottom: 108,
+            left: 48,
             background: "rgba(7, 14, 18, 0.92)",
             borderLeft: `5px solid ${channel.accent_primary}`,
             padding: "10px 22px",
