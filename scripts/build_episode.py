@@ -28,7 +28,10 @@ import wave
 from pathlib import Path
 from typing import Any
 
-import edge_tts
+try:
+    import edge_tts
+except ImportError:
+    edge_tts = None
 import numpy as np
 import requests
 
@@ -154,7 +157,7 @@ def synth_scene_gemini_tts(
     for model in GEMINI_TTS_MODELS:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         try:
-            resp = requests.post(url, headers=headers, json=payload, timeout=60)
+            resp = requests.post(url, headers=headers, json=payload, timeout=180)
             if resp.status_code >= 400:
                 print(f"GEMINI_TTS_FALLBACK model={model} status={resp.status_code} body={resp.text[:220]}", flush=True)
                 continue
@@ -201,6 +204,8 @@ async def synth_clause_edge_tts(
     pitch: str,
     out_mp3: Path,
 ) -> tuple[list[dict[str, Any]], str]:
+    if edge_tts is None:
+        raise RuntimeError("edge_tts is not installed")
     candidates = [preferred_voice] + [v for v in fallback_voices if v != preferred_voice]
     last_err: Exception | None = None
     for idx, v in enumerate(candidates):
@@ -448,6 +453,135 @@ def make_silence_wav(path: Path, dur_sec: float) -> None:
     )
 
 
+def _load_rms_frames(wav_path: Path, frame_ms: int = 20) -> tuple[np.ndarray, float, float]:
+    with wave.open(str(wav_path), "rb") as wf:
+        sr = wf.getframerate()
+        raw = wf.readframes(wf.getnframes())
+    samples = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+    total_dur = len(samples) / float(sr)
+    hop = max(1, int(sr * frame_ms / 1000.0))
+    n_frames = max(1, len(samples) // hop)
+    trimmed = samples[: n_frames * hop].reshape(n_frames, hop)
+    rms = np.sqrt(np.mean(trimmed * trimmed, axis=1))
+    return rms, frame_ms / 1000.0, total_dur
+
+
+def split_full_wav_by_dp(full_wav: Path, scene_texts: list[str]) -> list[float]:
+    """Align N scene boundaries to real silence gaps using dynamic programming."""
+    n = len(scene_texts)
+    rms, dt, total_dur = _load_rms_frames(full_wav, frame_ms=20)
+    if n <= 1:
+        return [0.0, total_dur]
+
+    char_lens = [max(1, len(re.sub(r"\s+", " ", t.strip()))) for t in scene_texts]
+    total_chars = float(sum(char_lens))
+    expected_ratios: list[float] = []
+    acc = 0.0
+    for cl in char_lens[:-1]:
+        acc += cl
+        expected_ratios.append(acc / total_chars)
+
+    active = rms[rms > 0.012]
+    thresh = max(0.010, float(np.percentile(active, 70)) * 0.14) if active.size else 0.012
+    is_sil = rms < thresh
+
+    gaps: list[tuple[float, float]] = []  # (midpoint_sec, dur_sec)
+    i = 0
+    while i < len(is_sil):
+        if not is_sil[i]:
+            i += 1
+            continue
+        j = i
+        while j < len(is_sil) and is_sil[j]:
+            j += 1
+        dur = (j - i) * dt
+        mid = ((i + j) * 0.5) * dt
+        if dur >= 0.22 and 0.8 < mid < total_dur - 0.8:
+            gaps.append((mid, dur))
+        i = j
+
+    k = n - 1
+    if len(gaps) < k:
+        # Rare fallback if audio has almost no pauses
+        return [0.0] + [round(r * total_dur, 3) for r in expected_ratios] + [round(total_dur, 3)]
+
+    m = len(gaps)
+    inf = 1e18
+    dp = [[inf] * m for _ in range(k)]
+    parent = [[-1] * m for _ in range(k)]
+
+    def gap_cost(bi: int, gi: int) -> float:
+        mid, dur = gaps[gi]
+        ratio = mid / max(0.1, total_dur)
+        dist = abs(ratio - expected_ratios[bi])
+        # Strongly reward genuine paragraph breaks (~0.8s-1.2s) near expected character proportion
+        return (dist * 75.0) ** 2 - min(1.3, dur) * 28.0
+
+    for gi in range(m - (k - 1)):
+        dp[0][gi] = gap_cost(0, gi)
+
+    for bi in range(1, k):
+        for gi in range(bi, m - (k - 1 - bi)):
+            best_val = inf
+            best_p = -1
+            for pj in range(bi - 1, gi):
+                if dp[bi - 1][pj] < best_val:
+                    best_val = dp[bi - 1][pj]
+                    best_p = pj
+            if best_p != -1:
+                dp[bi][gi] = best_val + gap_cost(bi, gi)
+                parent[bi][gi] = best_p
+
+    last_gi = min(range(k - 1, m), key=lambda g: dp[k - 1][g])
+    picked: list[int] = [0] * k
+    cur = last_gi
+    for bi in range(k - 1, -1, -1):
+        picked[bi] = cur
+        cur = parent[bi][cur]
+
+    bounds = [0.0] + [round(gaps[g][0], 3) for g in picked] + [round(total_dur, 3)]
+    return bounds
+
+
+def distribute_words_on_speech(
+    text: str,
+    full_wav: Path,
+    start_sec: float,
+    end_sec: float,
+) -> list[dict[str, Any]]:
+    """Distribute word timestamps proportionally over actual voiced frames inside [start_sec, end_sec]."""
+    tokens = [t for t in text.split() if t.strip()]
+    if not tokens:
+        return []
+    rms, dt, _ = _load_rms_frames(full_wav, frame_ms=20)
+    a = max(0, int(start_sec / dt))
+    b = min(len(rms), max(a + 1, int(end_sec / dt)))
+    seg = rms[a:b]
+    active = seg[seg > 0.012]
+    thresh = max(0.010, float(np.percentile(active, 65)) * 0.16) if active.size else 0.012
+    voiced_idx = np.where(seg >= thresh)[0]
+    if voiced_idx.size < len(tokens):
+        base = fallback_distribute_words(text, max(0.4, end_sec - start_sec))
+        return [
+            {"word": w["word"], "startSec": round(start_sec + w["startSec"], 3), "endSec": round(start_sec + w["endSec"], 3)}
+            for w in base
+        ]
+
+    weights = [max(1, len(t)) for t in tokens]
+    total_w = float(sum(weights))
+    cum = 0.0
+    out: list[dict[str, Any]] = []
+    nv = len(voiced_idx)
+    for tok, w in zip(tokens, weights):
+        f0 = int((cum / total_w) * nv)
+        cum += w
+        f1 = min(nv - 1, max(f0, int((cum / total_w) * nv) - 1))
+        ws = start_sec + voiced_idx[f0] * dt
+        we = start_sec + (voiced_idx[f1] + 1) * dt
+        out.append({"word": tok, "startSec": round(ws, 3), "endSec": round(max(ws + 0.08, we), 3)})
+    return out
+
+
 def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
     channels = json.loads((CONFIG_DIR / "channels.json").read_text(encoding="utf-8"))
     if lang not in channels["channels"]:
@@ -475,43 +609,67 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
     concat_inputs: list[Path] = []
     scene_starts: list[float] = []
     voices_seen: list[str] = []
+    voice_raw_wav = tmp_audio_dir / "voice_raw.wav"
     cursor_sec = 0.0
+    single_shot_ok = False
 
-    scene_silence = tmp_audio_dir / "scene_silence.wav"
-    make_silence_wav(scene_silence, PAUSE_BETWEEN_SCENES_SEC)
-
-    for idx, scene in enumerate(ep_lang["scenes"]):
-        pose = scene.get("pose", "explain")
-        acting = POSE_ACTING.get(pose, POSE_ACTING["explain"])
-        scene_wav = tmp_audio_dir / f"scene_{idx:02d}.wav"
-        print(f"SYNTH [{lang}] scene {idx + 1}/{len(ep_lang['scenes'])} ({scene['id']}, pose={pose})...", flush=True)
-
-        scene_words: list[dict[str, Any]] = []
-        used_voice = ""
-        gemini_ok = False
-
-        if use_gemini:
-            gemini_ok, used_voice = synth_scene_gemini_tts(
-                text=scene["narration"],
-                pose=pose,
-                lang=lang,
-                voice_name=gemini_voice,
-                api_key=gemini_key,
-                out_wav=scene_wav,
-            )
-            if not gemini_ok and idx == 0:
-                print("GEMINI_TTS_DISABLED_FOR_EPISODE -> falling back to prosody Edge-TTS", flush=True)
-                use_gemini = False
-            elif not gemini_ok:
-                # Never mix Gemini & Edge mid-episode; fail cleanly so retry stays consistent
-                raise RuntimeError(f"GEMINI_TTS_FAILED_MID_EPISODE at scene {idx + 1}")
-
-        if gemini_ok:
-            dur = ffprobe_duration(scene_wav)
-            scene_words = fallback_distribute_words(scene["narration"], dur)
+    # 1. PREFERRED: Single-call whole-episode Gemini TTS so narrator timbre is 100% IDENTICAL start-to-end!
+    if use_gemini:
+        full_text = "\n\n".join(s["narration"].strip() for s in ep_lang["scenes"])
+        full_wav = tmp_audio_dir / "gemini_full_episode.wav"
+        print(f"SYNTH [{lang}] SINGLE-CALL whole episode ({len(ep_lang['scenes'])} scenes, {len(full_text)} chars)...", flush=True)
+        single_shot_ok, used_voice = synth_scene_gemini_tts(
+            text=full_text,
+            pose="explain",
+            lang=lang,
+            voice_name=gemini_voice,
+            api_key=gemini_key,
+            out_wav=full_wav,
+        )
+        if single_shot_ok:
             voices_seen.append(used_voice)
+            bounds = split_full_wav_by_dp(full_wav, [s["narration"] for s in ep_lang["scenes"]])
+            print(f"DP_SCENE_BOUNDARIES [{lang}]={bounds}", flush=True)
+            for idx, scene in enumerate(ep_lang["scenes"]):
+                s0 = bounds[idx]
+                s1 = bounds[idx + 1]
+                scene_starts.append(s0)
+                words = distribute_words_on_speech(scene["narration"], full_wav, s0, s1)
+                rendered_scenes.append(
+                    {
+                        "id": scene["id"],
+                        "pose": scene.get("pose", "explain"),
+                        "kicker": scene["kicker"],
+                        "headline": scene["headline"],
+                        "narration": scene["narration"],
+                        "visual": scene["visual"],
+                        "backdrop": scene.get("backdrop"),
+                        "backdropVideo": fetch_scene_broll(scene, episode["id"], RENDERER_PUBLIC / "broll"),
+                        "mood": scene.get("mood"),
+                        "layout": scene.get("layout"),
+                        "startSec": round(s0, 3),
+                        "endSec": round(s1 + (0.55 if idx == len(ep_lang["scenes"]) - 1 else 0.0), 3),
+                        "words": words,
+                    }
+                )
+            subprocess.run(
+                ["ffmpeg", "-y", "-v", "error", "-i", str(full_wav), "-ar", "44100", "-ac", "1", "-af", "apad=pad_dur=0.55", str(voice_raw_wav)],
+                check=True,
+            )
+            cursor_sec = bounds[-1] + 0.55
         else:
-            # Prosody-modulated Edge-TTS split by natural clauses with human breath pauses
+            print("GEMINI_SINGLE_CALL_FAILED -> falling back to single-voice Edge-TTS", flush=True)
+
+    # 2. FALLBACK: Single-voice locked Edge-TTS per scene
+    if not single_shot_ok:
+        scene_silence = tmp_audio_dir / "scene_silence.wav"
+        make_silence_wav(scene_silence, PAUSE_BETWEEN_SCENES_SEC)
+        for idx, scene in enumerate(ep_lang["scenes"]):
+            pose = scene.get("pose", "explain")
+            acting = POSE_ACTING.get(pose, POSE_ACTING["explain"])
+            scene_wav = tmp_audio_dir / f"scene_{idx:02d}.wav"
+            print(f"SYNTH_EDGE [{lang}] scene {idx + 1}/{len(ep_lang['scenes'])} ({scene['id']}, pose={pose})...", flush=True)
+            scene_words: list[dict[str, Any]] = []
             rate_val = max(-10, min(22, base_rate + acting["rate_delta"]))
             rate_str = f"{rate_val:+d}%"
             pitch_str = f"{acting['pitch_hz']:+d}Hz"
@@ -569,67 +727,66 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
             )
             dur = ffprobe_duration(scene_wav)
 
-        scene_starts.append(cursor_sec)
-        shifted_words = [
-            {
-                "word": w["word"],
-                "startSec": round(cursor_sec + w["startSec"], 3),
-                "endSec": round(cursor_sec + w["endSec"], 3),
-            }
-            for w in scene_words
-        ]
-        tail = 0.55 if idx == len(ep_lang["scenes"]) - 1 else PAUSE_BETWEEN_SCENES_SEC
-        scene_end = cursor_sec + dur + tail
-        rendered_scenes.append(
-            {
-                "id": scene["id"],
-                "pose": pose,
-                "kicker": scene["kicker"],
-                "headline": scene["headline"],
-                "narration": scene["narration"],
-                "visual": scene["visual"],
-                "backdrop": scene.get("backdrop"),
-                "backdropVideo": fetch_scene_broll(scene, episode["id"], RENDERER_PUBLIC / "broll"),
-                "mood": scene.get("mood"),
-                "layout": scene.get("layout"),
-                "startSec": round(cursor_sec, 3),
-                "endSec": round(scene_end, 3),
-                "words": shifted_words,
-            }
-        )
-        concat_inputs.append(scene_wav)
-        if idx < len(ep_lang["scenes"]) - 1:
-            concat_inputs.append(scene_silence)
-        cursor_sec = scene_end
+            scene_starts.append(cursor_sec)
+            shifted_words = [
+                {
+                    "word": w["word"],
+                    "startSec": round(cursor_sec + w["startSec"], 3),
+                    "endSec": round(cursor_sec + w["endSec"], 3),
+                }
+                for w in scene_words
+            ]
+            tail = 0.55 if idx == len(ep_lang["scenes"]) - 1 else PAUSE_BETWEEN_SCENES_SEC
+            scene_end = cursor_sec + dur + tail
+            rendered_scenes.append(
+                {
+                    "id": scene["id"],
+                    "pose": pose,
+                    "kicker": scene["kicker"],
+                    "headline": scene["headline"],
+                    "narration": scene["narration"],
+                    "visual": scene["visual"],
+                    "backdrop": scene.get("backdrop"),
+                    "backdropVideo": fetch_scene_broll(scene, episode["id"], RENDERER_PUBLIC / "broll"),
+                    "mood": scene.get("mood"),
+                    "layout": scene.get("layout"),
+                    "startSec": round(cursor_sec, 3),
+                    "endSec": round(scene_end, 3),
+                    "words": shifted_words,
+                }
+            )
+            concat_inputs.append(scene_wav)
+            if idx < len(ep_lang["scenes"]) - 1:
+                concat_inputs.append(scene_silence)
+            cursor_sec = scene_end
 
-    concat_txt = tmp_audio_dir / "concat.txt"
-    concat_txt.write_text(
-        "\n".join(f"file '{p.resolve().as_posix()}'" for p in concat_inputs) + "\n",
-        encoding="utf-8",
-    )
-    voice_raw_wav = tmp_audio_dir / "voice_raw.wav"
-    subprocess.run(
-        [
-            "ffmpeg",
-            "-y",
-            "-v",
-            "error",
-            "-f",
-            "concat",
-            "-safe",
-            "0",
-            "-i",
-            str(concat_txt),
-            "-ar",
-            "44100",
-            "-ac",
-            "1",
-            "-af",
-            "apad=pad_dur=0.55",
-            str(voice_raw_wav),
-        ],
-        check=True,
-    )
+        concat_txt = tmp_audio_dir / "concat.txt"
+        concat_txt.write_text(
+            "\n".join(f"file '{p.resolve().as_posix()}'" for p in concat_inputs) + "\n",
+            encoding="utf-8",
+        )
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-v",
+                "error",
+                "-f",
+                "concat",
+                "-safe",
+                "0",
+                "-i",
+                str(concat_txt),
+                "-ar",
+                "44100",
+                "-ac",
+                "1",
+                "-af",
+                "apad=pad_dur=0.55",
+                str(voice_raw_wav),
+            ],
+            check=True,
+        )
 
     total_dur = max(cursor_sec, ffprobe_duration(voice_raw_wav))
     mouth_open = compute_mouth_open_envelope(voice_raw_wav, total_dur, fps=FPS)
