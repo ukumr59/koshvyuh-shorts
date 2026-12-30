@@ -44,7 +44,7 @@
             "count_to": 2.3,
             "count_prefix": "$",
             "count_suffix": "B",
-            "label": "Jaguar ~$2.5B (1989) + Land Rover $2.7B (2000) = ~$5.2B",
+            "label": "Jaguar ~$2.5B (1989) + Land Rover $2.7B (2000)\nTotal paid by Ford: ~$5.2B",
             "sub": "Sold all-cash to Tata Motors for $2.3B"
           }
         },
@@ -461,7 +461,7 @@
             "count_to": 2.3,
             "count_prefix": "$",
             "count_suffix": "B",
-            "label": "ஜாகுவார் ~$2.5B (1989) + லேண்ட் ரோவர் $2.7B (2000) = ~$5.2B",
+            "label": "ஜாகுவார் ~$2.5B (1989) + லேண்ட் ரோவர் $2.7B (2000)\nமொத்த செலவு: ~$5.2B",
             "sub": "டாடாவுக்கு $2.3B ரொக்கத்திற்கு விற்கப்பட்டது"
           }
         },

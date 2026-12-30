@@ -119,7 +119,8 @@ export const SceneVisualCard: React.FC<Props> = ({
             fontWeight: 700,
             color: "#F8FAFC",
             lineHeight: 1.28,
-            maxWidth: 820,
+            maxWidth: 860,
+            whiteSpace: "pre-line",
             textShadow: "0 4px 18px rgba(0,0,0,0.88)",
           }}
         >

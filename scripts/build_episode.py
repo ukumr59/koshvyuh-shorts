@@ -141,71 +141,91 @@ def synth_scene_gemini_tts(
     voice_name: str,
     api_key: str,
     out_wav: Path,
+    style: str = "",
 ) -> tuple[bool, str]:
     """Call Gemini Native Expressive TTS (3.8 Flash -> 3.1 Flash -> 2.5 Flash).
 
-    IMPORTANT: Send ONLY raw narration inside `contents` — Gemini 3.8 TTS reads
-    inline stage directions aloud if placed inside the text prompt!
+    IMPORTANT:
+    - Send ONLY raw verbatim narration inside `text` — Gemini 3.8 TTS reads inline
+      stage directions aloud if placed inside `text`!
+    - For Gemini 3.8 / 3.1, pass accent/pace/tone via `parts[].speechMetadata.style`
+      (top-level `systemInstruction` returns HTTP 400 on TTS models).
+    - If a model rejects `speechMetadata` with HTTP 400, retry that same model cleanly
+      without `speechMetadata`.
     """
-    payload = {
-        "contents": [{"parts": [{"text": text.strip()}]}],
-        "generationConfig": {
-            "responseModalities": ["AUDIO"],
-            "speechConfig": {
-                "voiceConfig": {
-                    "prebuiltVoiceConfig": {
-                        "voiceName": voice_name,
-                    }
-                }
-            },
-        },
-    }
     headers = {"Content-Type": "application/json", "x-goog-api-key": api_key}
     for model in GEMINI_TTS_MODELS:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        for attempt in range(2):
-            try:
-                resp = requests.post(url, headers=headers, json=payload, timeout=180)
-                if resp.status_code == 429 and attempt == 0:
-                    print(f"GEMINI_TTS_429_RETRY model={model} waiting 15s...", flush=True)
-                    import time
-                    time.sleep(15)
-                    continue
-                if resp.status_code >= 400:
-                    print(f"GEMINI_TTS_FALLBACK model={model} status={resp.status_code} body={resp.text[:220]}", flush=True)
-                    break
-                data = resp.json()
-                parts = data["candidates"][0]["content"]["parts"]
-                inline = next((p["inlineData"] for p in parts if "inlineData" in p), None)
-                if not inline or not inline.get("data"):
-                    print(f"GEMINI_TTS_FALLBACK model={model} missing inlineData", flush=True)
-                    break
-                audio_bytes = base64.b64decode(inline["data"])
-                if len(audio_bytes) < 4000:
-                    print(f"GEMINI_TTS_FALLBACK model={model} audio too short", flush=True)
-                    break
+        use_meta_options = [True, False] if (style and "2.5" not in model) else [False]
+        for use_meta in use_meta_options:
+            part: dict[str, Any] = {"text": text.strip()}
+            if use_meta:
+                part["speechMetadata"] = {"style": style.strip()}
+            payload = {
+                "contents": [{"role": "user", "parts": [part]}],
+                "generationConfig": {
+                    "responseModalities": ["AUDIO"],
+                    "speechConfig": {
+                        "voiceConfig": {
+                            "prebuiltVoiceConfig": {
+                                "voiceName": voice_name,
+                            }
+                        }
+                    },
+                },
+            }
+            for attempt in range(2):
+                try:
+                    resp = requests.post(url, headers=headers, json=payload, timeout=180)
+                    if resp.status_code == 429 and attempt == 0:
+                        print(f"GEMINI_TTS_429_RETRY model={model} waiting 15s...", flush=True)
+                        import time
+                        time.sleep(15)
+                        continue
+                    if resp.status_code == 400 and use_meta:
+                        print(f"GEMINI_TTS_META_UNSUPPORTED model={model} body={resp.text[:200]} -> retrying without speechMetadata", flush=True)
+                        break
+                    if resp.status_code >= 400:
+                        print(f"GEMINI_TTS_FALLBACK model={model} status={resp.status_code} body={resp.text[:220]}", flush=True)
+                        use_meta_options = []
+                        break
+                    data = resp.json()
+                    parts = data["candidates"][0]["content"]["parts"]
+                    inline = next((p["inlineData"] for p in parts if "inlineData" in p), None)
+                    if not inline or not inline.get("data"):
+                        print(f"GEMINI_TTS_FALLBACK model={model} missing inlineData", flush=True)
+                        break
+                    audio_bytes = base64.b64decode(inline["data"])
+                    if len(audio_bytes) < 4000:
+                        print(f"GEMINI_TTS_FALLBACK model={model} audio too short", flush=True)
+                        break
 
-                mime = str(inline.get("mimeType", "")).lower()
-                pcm_wav = out_wav.with_suffix(".src.wav")
-                if "wav" in mime or audio_bytes[:4] == b"RIFF":
-                    pcm_wav.write_bytes(audio_bytes)
-                else:
-                    sr_match = re.search(r"rate=(\d+)", mime)
-                    sr = int(sr_match.group(1)) if sr_match else 24000
-                    with wave.open(str(pcm_wav), "wb") as wf:
-                        wf.setnchannels(1)
-                        wf.setsampwidth(2)
-                        wf.setframerate(sr)
-                        wf.writeframes(audio_bytes)
-                subprocess.run(
-                    ["ffmpeg", "-y", "-v", "error", "-i", str(pcm_wav), "-ar", "44100", "-ac", "1", str(out_wav)],
-                    check=True,
-                )
-                pcm_wav.unlink(missing_ok=True)
-                print(f"GEMINI_TTS_OK model={model} voice={voice_name} mime={mime} bytes={len(audio_bytes)}", flush=True)
-                return True, f"gemini:{voice_name}"
-            except Exception as exc:
-                print(f"GEMINI_TTS_FALLBACK model={model} err={exc}", flush=True)
+                    mime = str(inline.get("mimeType", "")).lower()
+                    pcm_wav = out_wav.with_suffix(".src.wav")
+                    if "wav" in mime or audio_bytes[:4] == b"RIFF":
+                        pcm_wav.write_bytes(audio_bytes)
+                    else:
+                        sr_match = re.search(r"rate=(\d+)", mime)
+                        sr = int(sr_match.group(1)) if sr_match else 24000
+                        with wave.open(str(pcm_wav), "wb") as wf:
+                            wf.setnchannels(1)
+                            wf.setsampwidth(2)
+                            wf.setframerate(sr)
+                            wf.writeframes(audio_bytes)
+                    subprocess.run(
+                        ["ffmpeg", "-y", "-v", "error", "-i", str(pcm_wav), "-ar", "44100", "-ac", "1", str(out_wav)],
+                        check=True,
+                    )
+                    pcm_wav.unlink(missing_ok=True)
+                    print(
+                        f"GEMINI_TTS_OK model={model} voice={voice_name} style_meta={use_meta} mime={mime} bytes={len(audio_bytes)}",
+                        flush=True,
+                    )
+                    return True, f"gemini:{voice_name}"
+                except Exception as exc:
+                    print(f"GEMINI_TTS_FALLBACK model={model} err={exc}", flush=True)
+                    break
+            if not use_meta_options:
                 break
     return False, ""
 
@@ -613,6 +633,7 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
 
     gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
     gemini_voice = ch.get("gemini_voice", "Orus")
+    gemini_style = str(ch.get("gemini_style", "")).strip()
     use_gemini = bool(gemini_key)
 
     base_rate = parse_base_rate(ch.get("tts_rate", "+8%"))
@@ -639,8 +660,38 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
             voice_name=gemini_voice,
             api_key=gemini_key,
             out_wav=full_wav,
+            style=gemini_style,
         )
         if single_shot_ok:
+            # Gentle pitch-preserving tempo guard ONLY when channel sets max_speech_wpm/max_speech_cps
+            # and TTS still came back noticeably faster than the calm broadcast target.
+            raw_dur = ffprobe_duration(full_wav)
+            total_words = len(full_text.split())
+            total_chars = len(re.sub(r"\s+", " ", full_text).strip())
+            wpm = (total_words / max(1.0, raw_dur)) * 60.0
+            cps = total_chars / max(1.0, raw_dur)
+            tempo = 1.0
+            if ch.get("max_speech_wpm") and wpm > float(ch["max_speech_wpm"]):
+                target_wpm = float(ch.get("target_speech_wpm", ch["max_speech_wpm"]))
+                tempo = max(0.84, min(1.0, target_wpm / wpm))
+            elif ch.get("max_speech_cps") and cps > float(ch["max_speech_cps"]):
+                target_cps = float(ch.get("target_speech_cps", ch["max_speech_cps"]))
+                tempo = max(0.84, min(1.0, target_cps / cps))
+            if tempo < 0.98:
+                slowed_wav = tmp_audio_dir / "gemini_full_episode_paced.wav"
+                subprocess.run(
+                    ["ffmpeg", "-y", "-v", "error", "-i", str(full_wav), "-af", f"atempo={tempo:.3f}", "-ar", "44100", "-ac", "1", str(slowed_wav)],
+                    check=True,
+                )
+                slowed_wav.replace(full_wav)
+                new_dur = ffprobe_duration(full_wav)
+                print(
+                    f"PACE_GUARD [{lang}] applied atempo={tempo:.3f} (raw={raw_dur:.2f}s wpm={wpm:.1f} cps={cps:.2f} -> paced={new_dur:.2f}s)",
+                    flush=True,
+                )
+            else:
+                print(f"PACE_CHECK [{lang}] native pace OK (dur={raw_dur:.2f}s wpm={wpm:.1f} cps={cps:.2f})", flush=True)
+
             voices_seen.append(used_voice)
             bounds = split_full_wav_by_dp(full_wav, [s["narration"] for s in ep_lang["scenes"]])
             print(f"DP_SCENE_BOUNDARIES [{lang}]={bounds}", flush=True)
