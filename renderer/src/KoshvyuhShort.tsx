@@ -138,7 +138,7 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
               height: "calc(100% + 48px)",
               objectFit: "cover",
               transform: `scale(${kenScale * 0.98})`,
-              filter: "brightness(0.68) contrast(1.06) saturate(0.92)",
+              filter: "brightness(1.03) contrast(1.06) saturate(1.15)",
             }}
           />
         </Loop>
@@ -152,18 +152,28 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
             height: "calc(100% + 48px)",
             objectFit: "cover",
             transform: `scale(${kenScale}) translate(${kenX}px, ${kenY}px)`,
-            filter: "brightness(0.70) contrast(1.06) saturate(0.92)",
+            filter: "brightness(1.06) contrast(1.06) saturate(1.18)",
           }}
         />
       )}
 
-      {/* Clean matte readability scrim (neutral slate, no AI neon tint) */}
+      {/* Light, tasteful cinema readability scrim — lets the vivid photography shine through! */}
       <div
         style={{
           position: "absolute",
           inset: 0,
           background:
-            "linear-gradient(180deg, rgba(8, 12, 17, 0.88) 0%, rgba(8, 12, 17, 0.42) 32%, rgba(8, 12, 17, 0.34) 60%, rgba(7, 10, 14, 0.92) 100%)",
+            "linear-gradient(180deg, rgba(10, 18, 28, 0.52) 0%, rgba(10, 18, 28, 0.20) 26%, rgba(10, 18, 28, 0.06) 54%, rgba(10, 18, 28, 0.18) 80%, rgba(7, 12, 18, 0.68) 100%)",
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* Subtle warm editorial color wash tied to scene mood (non-AI, lifts flat shadows) */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: `radial-gradient(ellipse at 50% 42%, ${moodColor}24 0%, rgba(0,0,0,0) 68%)`,
           pointerEvents: "none",
         }}
       />
@@ -191,7 +201,7 @@ export const KoshvyuhShort: React.FC<EpisodeManifest> = (props) => {
           right: 0,
           height: 152,
           padding: "56px 48px 16px",
-          background: "linear-gradient(180deg, rgba(7, 14, 18, 0.98) 0%, rgba(7, 14, 18, 0.92) 100%)",
+          background: "linear-gradient(90deg, #0B2E2B 0%, #0F3B36 52%, #0C2533 100%)",
           borderBottom: `3px solid ${channel.accent_primary}`,
           display: "flex",
           justifyContent: "space-between",

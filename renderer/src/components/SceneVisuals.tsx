@@ -115,11 +115,11 @@ export const SceneVisualCard: React.FC<Props> = ({
 
         <div
           style={{
-            fontSize: 31,
+            fontSize: theme.code === "ta" ? 26 : 31,
             fontWeight: 700,
             color: "#F8FAFC",
             lineHeight: 1.28,
-            maxWidth: 860,
+            maxWidth: 940,
             whiteSpace: "pre-line",
             textShadow: "0 4px 18px rgba(0,0,0,0.88)",
           }}

@@ -45,7 +45,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install Python dependencies
-        run: pip install -r requirements.txt
+        run: |
+          pip install -r requirements.txt
+          pip install -q "faster-whisper>=1.1.0"
       - name: Select episode (or auto-generate if curated queue finished)
         id: pick
         env:
@@ -95,7 +97,9 @@ jobs:
           sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-ui-core
           fc-cache -f
       - name: Install Python dependencies
-        run: pip install -r requirements.txt
+        run: |
+          pip install -r requirements.txt
+          pip install -q "faster-whisper>=1.1.0"
       - name: Install Remotion renderer dependencies
         working-directory: renderer
         run: npm install --no-audit --no-fund
@@ -138,6 +142,7 @@ jobs:
             --video "$out_mp4" \
             --manifest "${work_dir}/manifest.json" \
             --report "output/koshvyuh-${ep_id}-${lang}.qa.json"
+          cp "${work_dir}/manifest.json" "output/koshvyuh-${ep_id}-${lang}.manifest.json"
       - name: Upload rendered artifact for [${{ matrix.lang }}]
         if: always()
         uses: actions/upload-artifact@v4
@@ -146,6 +151,7 @@ jobs:
           path: |
             output/*.mp4
             output/*.qa.json
+            output/*.manifest.json
           retention-days: 14
 
   release-and-publish:
@@ -173,7 +179,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install Python dependencies
-        run: pip install -r requirements.txt
+        run: |
+          pip install -r requirements.txt
+          pip install -q "faster-whisper>=1.1.0"
       - name: Download all 3 language artifacts
         uses: actions/download-artifact@v4
         with:

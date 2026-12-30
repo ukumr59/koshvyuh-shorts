@@ -278,7 +278,7 @@ def fallback_distribute_words(text: str, duration_sec: float) -> list[dict[str, 
     tokens = [t for t in text.split() if t.strip()]
     if not tokens:
         return []
-    weights = [max(1, len(t)) for t in tokens]
+    weights = [_spoken_char_weight(t) for t in tokens]
     total_w = sum(weights)
     cursor = 0.05
     usable = max(0.4, duration_sec - 0.15)
@@ -500,6 +500,210 @@ def _load_rms_frames(wav_path: Path, frame_ms: int = 20) -> tuple[np.ndarray, fl
     return rms, frame_ms / 1000.0, total_dur
 
 
+def _spoken_char_weight(token: str) -> float:
+    """Estimate realistic spoken duration weight when falling back without acoustic timestamps."""
+    raw = token.strip()
+    if not raw:
+        return 1.0
+    digits = sum(1 for c in raw if c.isdigit())
+    letters = sum(1 for c in raw if c.isalpha())
+    # Digits take much longer to pronounce than their glyph count (e.g. '1999' -> 'nineteen ninety-nine')
+    extra = 0.0
+    if "%" in raw:
+        extra += 7.0
+    if "$" in raw or "£" in raw or "₹" in raw:
+        extra += 6.0
+    return max(1.5, letters * 1.0 + digits * 4.5 + extra)
+
+
+def _norm_align_tok(token: str) -> str:
+    """Normalize a word for SequenceMatcher alignment across EN/HI/TA without stripping Indic combining marks."""
+    t = token.strip().lower()
+    t = re.sub(r"[\"'“”‘’.,!?;:()\[\]{}—–\-।/\\]+", "", t)
+    return t
+
+
+def _snap_boundary_to_silence(
+    rms: np.ndarray,
+    dt: float,
+    prev_end: float,
+    next_start: float,
+) -> float:
+    """Snap a scene cut to the quietest 40ms frame between prev scene's last word and next scene's first word."""
+    lo_t = max(0.0, min(prev_end, next_start - 0.08))
+    hi_t = max(lo_t + 0.02, max(next_start, prev_end + 0.02))
+    # Search window centered strictly inside the inter-scene pause (with small slack if Whisper overlapped slightly)
+    if next_start - prev_end >= 0.08:
+        lo_t = prev_end
+        hi_t = next_start
+    else:
+        lo_t = max(0.0, next_start - 0.45)
+        hi_t = max(lo_t + 0.04, next_start + 0.05)
+    a = max(0, int(lo_t / dt))
+    b = min(len(rms) - 1, max(a, int(hi_t / dt)))
+    if b <= a:
+        return round(0.5 * (prev_end + next_start), 3)
+    best_i = a + int(np.argmin(rms[a : b + 1]))
+    return round(best_i * dt, 3)
+
+
+def align_script_with_whisper(
+    full_wav: Path,
+    scene_texts: list[str],
+    lang: str,
+) -> tuple[list[float], list[list[dict[str, Any]]]] | None:
+    """Force-align canonical script tokens onto real acoustic word timestamps via faster-whisper (CPU INT8, $0).
+
+    Returns (scene_bounds, per_scene_words) or None if faster-whisper is unavailable or match ratio is too low.
+    """
+    try:
+        from faster_whisper import WhisperModel
+    except Exception as exc:
+        print(f"WHISPER_ALIGN_SKIP unavailable err={exc}", flush=True)
+        return None
+
+    import difflib
+
+    model_size = "base" if lang == "en" else "small"
+    print(f"WHISPER_ALIGN_START lang={lang} model={model_size}", flush=True)
+    try:
+        model = WhisperModel(model_size, device="cpu", compute_type="int8")
+        segments, _ = model.transcribe(
+            str(full_wav),
+            language=lang,
+            word_timestamps=True,
+            vad_filter=False,
+            beam_size=1,
+            condition_on_previous_text=True,
+        )
+        hyp_words: list[dict[str, Any]] = []
+        for seg in segments:
+            for w in getattr(seg, "words", None) or []:
+                wn = _norm_align_tok(w.word)
+                if not wn:
+                    continue
+                hyp_words.append(
+                    {
+                        "raw": w.word.strip(),
+                        "norm": wn,
+                        "start": float(w.start),
+                        "end": max(float(w.start) + 0.04, float(w.end)),
+                    }
+                )
+    except Exception as exc:
+        print(f"WHISPER_ALIGN_FAIL err={exc}", flush=True)
+        return None
+
+    if len(hyp_words) < 10:
+        print(f"WHISPER_ALIGN_SKIP too few hypothesis words ({len(hyp_words)})", flush=True)
+        return None
+
+    rms, dt, total_dur = _load_rms_frames(full_wav, frame_ms=20)
+
+    # Flatten canonical script words across all scenes
+    canon: list[tuple[int, int, str, str]] = []  # (scene_idx, word_idx, raw, norm)
+    scene_word_counts: list[int] = []
+    for si, txt in enumerate(scene_texts):
+        toks = [t for t in txt.split() if t.strip()]
+        scene_word_counts.append(len(toks))
+        for wi, tok in enumerate(toks):
+            canon.append((si, wi, tok, _norm_align_tok(tok)))
+
+    if not canon:
+        return None
+
+    ref_norms = [c[3] for c in canon]
+    hyp_norms = [h["norm"] for h in hyp_words]
+
+    sm = difflib.SequenceMatcher(None, ref_norms, hyp_norms, autojunk=False)
+    anchors: list[tuple[float, float] | None] = [None] * len(canon)
+    matched = 0
+    for block in sm.get_matching_blocks():
+        for k in range(block.size):
+            ri = block.a + k
+            hi = block.b + k
+            anchors[ri] = (hyp_words[hi]["start"], hyp_words[hi]["end"])
+            matched += 1
+
+    match_ratio = matched / max(1, len(canon))
+    print(f"WHISPER_ALIGN_MATCH lang={lang} matched={matched}/{len(canon)} ({match_ratio*100:.1f}%) hyp={len(hyp_words)}", flush=True)
+    if match_ratio < 0.30:
+        print("WHISPER_ALIGN_SKIP match ratio too low -> falling back to DP silence alignment", flush=True)
+        return None
+
+    # Interpolate unmatched tokens strictly between neighboring acoustic anchors
+    timed: list[tuple[float, float]] = [(0.0, 0.0)] * len(canon)
+    idx = 0
+    n_c = len(canon)
+    while idx < n_c:
+        if anchors[idx] is not None:
+            timed[idx] = anchors[idx]  # type: ignore[assignment]
+            idx += 1
+            continue
+        run_start = idx
+        while idx < n_c and anchors[idx] is None:
+            idx += 1
+        run_end = idx  # exclusive
+        left_t = anchors[run_start - 1][1] if run_start > 0 and anchors[run_start - 1] is not None else max(0.0, hyp_words[0]["start"] - 0.15)
+        right_t = anchors[run_end][0] if run_end < n_c and anchors[run_end] is not None else total_dur
+        if right_t <= left_t:
+            right_t = left_t + 0.10 * (run_end - run_start)
+        weights = [_spoken_char_weight(canon[r][2]) for r in range(run_start, run_end)]
+        tw = sum(weights)
+        cur = left_t
+        for r, wgt in zip(range(run_start, run_end), weights):
+            span = (right_t - left_t) * (wgt / tw)
+            timed[r] = (cur, cur + max(0.05, span))
+            cur += span
+
+    # Compute exact scene boundaries directly from scene start/end acoustic word timestamps
+    scene_ranges: list[tuple[int, int]] = []
+    pos = 0
+    for cnt in scene_word_counts:
+        scene_ranges.append((pos, pos + cnt))
+        pos += cnt
+
+    bounds: list[float] = [0.0]
+    for si in range(1, len(scene_texts)):
+        p_a, p_b = scene_ranges[si - 1]
+        c_a, _ = scene_ranges[si]
+        prev_end = timed[p_b - 1][1] if p_b > p_a else bounds[-1]
+        next_start = timed[c_a][0] if c_a < n_c else total_dur
+        b_sec = _snap_boundary_to_silence(rms, dt, prev_end, next_start)
+        b_sec = max(bounds[-1] + 0.5, min(total_dur - 0.5, b_sec))
+        bounds.append(round(b_sec, 3))
+    bounds.append(round(total_dur, 3))
+
+    per_scene_words: list[list[dict[str, Any]]] = []
+    for si, (a_i, b_i) in enumerate(scene_ranges):
+        s_lo = bounds[si]
+        s_hi = bounds[si + 1]
+        words_out: list[dict[str, Any]] = []
+        last_end = s_lo
+        for ci in range(a_i, b_i):
+            ws, we = timed[ci]
+            ws = max(last_end, min(s_hi - 0.04, ws))
+            we = max(ws + 0.05, min(s_hi, we))
+            words_out.append(
+                {
+                    "word": canon[ci][2],
+                    "startSec": round(ws, 3),
+                    "endSec": round(we, 3),
+                }
+            )
+            last_end = ws + 0.02
+        per_scene_words.append(words_out)
+
+    # Diagnostic summary so we can verify every cut aligns to the exact opening words!
+    preview = [
+        f"s{si}@{bounds[si]:.2f}s:'{' '.join(w['word'] for w in per_scene_words[si][:3])}'"
+        for si in range(len(scene_texts))
+    ]
+    print(f"WHISPER_ALIGN_OK boundaries={bounds}", flush=True)
+    print("WHISPER_SCENE_HEADS " + " | ".join(preview), flush=True)
+    return bounds, per_scene_words
+
+
 def split_full_wav_by_dp(full_wav: Path, scene_texts: list[str]) -> list[float]:
     """Align N scene boundaries to real silence gaps using dynamic programming."""
     n = len(scene_texts)
@@ -507,7 +711,10 @@ def split_full_wav_by_dp(full_wav: Path, scene_texts: list[str]) -> list[float]:
     if n <= 1:
         return [0.0, total_dur]
 
-    char_lens = [max(1, len(re.sub(r"\s+", " ", t.strip()))) for t in scene_texts]
+    char_lens = [
+        max(1.0, sum(_spoken_char_weight(tok) for tok in t.split()))
+        for t in scene_texts
+    ]
     total_chars = float(sum(char_lens))
     expected_ratios: list[float] = []
     acc = 0.0
@@ -601,7 +808,7 @@ def distribute_words_on_speech(
             for w in base
         ]
 
-    weights = [max(1, len(t)) for t in tokens]
+    weights = [_spoken_char_weight(t) for t in tokens]
     total_w = float(sum(weights))
     cum = 0.0
     out: list[dict[str, Any]] = []
@@ -693,13 +900,22 @@ def build_episode(episode_path: Path, lang: str, work_dir: Path) -> Path:
                 print(f"PACE_CHECK [{lang}] native pace OK (dur={raw_dur:.2f}s wpm={wpm:.1f} cps={cps:.2f})", flush=True)
 
             voices_seen.append(used_voice)
-            bounds = split_full_wav_by_dp(full_wav, [s["narration"] for s in ep_lang["scenes"]])
-            print(f"DP_SCENE_BOUNDARIES [{lang}]={bounds}", flush=True)
+            scene_texts = [s["narration"] for s in ep_lang["scenes"]]
+            aligned = align_script_with_whisper(full_wav, scene_texts, lang)
+            if aligned is not None:
+                bounds, aligned_words_per_scene = aligned
+            else:
+                bounds = split_full_wav_by_dp(full_wav, scene_texts)
+                aligned_words_per_scene = [
+                    distribute_words_on_speech(s["narration"], full_wav, bounds[i], bounds[i + 1])
+                    for i, s in enumerate(ep_lang["scenes"])
+                ]
+                print(f"DP_SCENE_BOUNDARIES [{lang}]={bounds}", flush=True)
             for idx, scene in enumerate(ep_lang["scenes"]):
                 s0 = bounds[idx]
                 s1 = bounds[idx + 1]
                 scene_starts.append(s0)
-                words = distribute_words_on_speech(scene["narration"], full_wav, s0, s1)
+                words = aligned_words_per_scene[idx]
                 rendered_scenes.append(
                     {
                         "id": scene["id"],
