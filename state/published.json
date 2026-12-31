@@ -1,7 +1,8 @@
 {
   "published_episodes": [
     "001-tata-jlr-acquisition",
-    "002-foreign-brand-india-entry"
+    "002-foreign-brand-india-entry",
+    "003-upi-zero-fee-economics"
   ],
   "history": [
     {
@@ -18,6 +19,14 @@
       "results": {
         "run_id": "52790421134",
         "tag": "ep-002-foreign-brand-india-entry-52790421134"
+      }
+    },
+    {
+      "episode_id": "003-upi-zero-fee-economics",
+      "timestamp_utc": "2026-12-31T16:44:13.200432+00:00",
+      "results": {
+        "run_id": "53000828522",
+        "tag": "ep-003-upi-zero-fee-economics-53000828522"
       }
     }
   ]
