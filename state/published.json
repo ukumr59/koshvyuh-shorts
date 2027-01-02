@@ -3,7 +3,8 @@
     "001-tata-jlr-acquisition",
     "002-foreign-brand-india-entry",
     "003-upi-zero-fee-economics",
-    "004-dmart-real-estate-moat"
+    "004-dmart-real-estate-moat",
+    "005-zerodha-zero-ad-engine"
   ],
   "history": [
     {
@@ -36,6 +37,14 @@
       "results": {
         "run_id": "53168717875",
         "tag": "ep-004-dmart-real-estate-moat-53168717875"
+      }
+    },
+    {
+      "episode_id": "005-zerodha-zero-ad-engine",
+      "timestamp_utc": "2027-01-02T15:43:01.871253+00:00",
+      "results": {
+        "run_id": "53318473029",
+        "tag": "ep-005-zerodha-zero-ad-engine-53318473029"
       }
     }
   ]
